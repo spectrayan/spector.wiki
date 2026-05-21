@@ -236,6 +236,6 @@ Clients include `X-API-Key: my-secret-key` in requests. Without a key configured
 ## 🔗 See Also
 
 - [[Getting Started]] — Quick start guide
-- [[What is Spector Search]] — Product overview
+- [What is Spector Search](about.md) — Product overview
 - [[Configuration Guide]] — All parameters
 - [[Performance Tuning]] — Optimization strategies

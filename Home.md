@@ -28,7 +28,7 @@ Welcome to the Spector Search wiki — your central hub for everything about the
 | Page | Description |
 |------|-------------|
 | [[Getting Started]] | Build, run, and search in 5 minutes |
-| [[What is Spector Search]] | Product overview, use cases, and comparisons |
+| [What is Spector Search](about.md) | Product overview, use cases, and comparisons |
 | [[FAQ]] | Common questions answered |
 
 ### 🏗️ Architecture & Concepts
