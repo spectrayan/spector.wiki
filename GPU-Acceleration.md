@@ -11,8 +11,8 @@ graph TD
     Q["How many concurrent queries?"] --> Single["Single query<br/>Low concurrency"]
     Q --> Batch["Batch queries<br/>High concurrency"]
     
-    Single --> CPU["✅ CPU SIMD<br/>0.05ms, zero overhead"]
-    Batch --> GPU["✅ GPU CUDA<br/>14.6× speedup at 1024 batch"]
+    Single --> CPU["✅ CPU SIMD<br/>Best for HNSW traversal"]
+    Batch --> GPU["✅ GPU CUDA<br/>4× speedup at 100K+ vectors"]
     
     style CPU fill:#d4edda
     style GPU fill:#d4edda
@@ -203,17 +203,15 @@ graph TD
 
 ### Batch Queries (GPU shines)
 
-| Batch Size | CPU SIMD | GPU | GPU Speedup |
-|-----------|----------|-----|-------------|
-| 1 | 0.05 ms | 0.5 ms | 0.1× (CPU wins) |
-| 8 | 0.4 ms | 0.6 ms | 0.7× |
-| 32 | 1.6 ms | 0.8 ms | **2×** |
-| 128 | 6.4 ms | 1.2 ms | **5.3×** |
-| 512 | 25.6 ms | 2.1 ms | **12.2×** |
-| 1024 | 51.2 ms | 3.5 ms | **14.6×** |
+| Batch Size | CPU SIMD | GPU (resident) | GPU Speedup |
+|-----------|----------|----------------|-------------|
+| 10K | 0.35 ms | 0.21 ms | **1.7×** |
+| 100K | 9.13 ms | 2.24 ms | **4.1×** |
+| 500K | 45.75 ms | 11.31 ms | **4.0×** |
+| 1M | 90.77 ms | 22.09 ms | **4.1×** |
 
 > [!IMPORTANT]
-> Results at 384 dimensions, 100K document vectors, RTX 4090. GPU breakeven point is around batch size 16–32.
+> GPU acceleration benchmarked on RTX 4060 Ti 16GB, 384-dim vectors, with database persistently resident in VRAM. The one-time upload cost is ~464ms for 1M vectors (1.5GB). Per-query cost only includes uploading the query vector (~1.5KB) and downloading results. GPU provides consistent 4× speedup for brute-force search at scale.
 
 ---
 

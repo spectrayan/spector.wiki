@@ -56,13 +56,24 @@ Unlike most vector databases that rely on C++, Rust, or Python bindings, Spector
 
 ### ⚡ Sub-Millisecond at Scale
 
-At 100K documents (128 dimensions, top-10):
+At 100K documents (128 dimensions, top-10, HNSW M=16, efSearch=64):
 
 | Search Type | Average Latency | Throughput |
 |-------------|----------------|------------|
-| Vector | **0.05 ms** | 20,246 QPS |
-| Keyword | **0.60 ms** | 1,679 QPS |
-| Hybrid | **0.47 ms** | 2,143 QPS |
+| Vector | **0.13 ms** | 7,556 QPS |
+| Keyword | **0.98 ms** | 1,019 QPS |
+| Hybrid | **1.01 ms** | 994 QPS |
+
+At 10K documents (same config):
+
+| Search Type | Average Latency | Throughput |
+|-------------|----------------|------------|
+| Vector | **0.05 ms** | 18,824 QPS |
+| Keyword | **0.19 ms** | 5,194 QPS |
+| Hybrid | **0.17 ms** | 5,828 QPS |
+
+> [!NOTE]
+> Latency scales with dataset size and vector dimensions. 384-dim vectors take ~2.5× longer than 128-dim due to SIMD distance computation cost. All numbers measured on 24-core x86, AVX2, Java 25, ZGC with realistic clustered vectors.
 
 ### 🏠 Dual Deployment Modes
 
@@ -86,13 +97,16 @@ Product quantization provides **32× memory compression** for billion-scale data
 
 | Engine | Language | Vector Avg | Vector P99 |
 |--------|----------|-----------|-----------|
-| **⚡ Spector Search** | **Java 25** | **0.05 ms** | **0.06 ms** |
+| **⚡ Spector Search** | **Java 25** | **0.13 ms** | **0.26 ms** |
 | hnswlib | C++ | 0.1–0.5 ms | ~1 ms |
 | FAISS | C++ | 0.2–0.8 ms | 1–2 ms |
 | Lucene 9+ | Java | 1–5 ms | 5–10 ms |
 | Elasticsearch 8+ | Java | 2–10 ms | 10–25 ms |
 | Qdrant | Rust | 2–5 ms | 10–25 ms |
 | Milvus | Go/C++ | 3–10 ms | 10–35 ms |
+
+> [!NOTE]
+> Spector's vector search latency is competitive with native C++ implementations (hnswlib, FAISS) for in-process workloads. Numbers for external systems are from published benchmarks and ann-benchmarks.com. Hardware and configuration differences apply — these are directional comparisons, not controlled A/B tests.
 
 ### Feature Comparison
 
