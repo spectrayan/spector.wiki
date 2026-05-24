@@ -230,5 +230,7 @@ Error: Cannot connect to badhost:9999 — Connection refused
 ## 🔗 See Also
 
 - [[REST API Reference]] — The API that spectorctl uses
+
 - [[Getting Started]] — Server setup before using CLI
+
 - [[Configuration Guide]] — Server configuration

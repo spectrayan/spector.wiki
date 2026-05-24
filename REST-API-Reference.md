@@ -401,6 +401,9 @@ curl -X POST http://localhost:7070/api/v1/index \
 ## 🔗 See Also
 
 - [[Getting Started]] — Quick start with curl examples
+
 - [[Java SDK Guide]] — Type-safe programmatic access
+
 - [[CLI Reference]] — Command-line access to the API
+
 - [[Configuration Guide]] — Server and auth configuration

@@ -172,6 +172,9 @@ Drop Spector Search into existing Java applications without infrastructure chang
 ## 🚀 Next Steps
 
 - [[Getting Started]] — Build and run your first search in 5 minutes
+
 - [[Architecture Overview]] — Understand how it works under the hood
+
 - [[REST API Reference]] — Full API documentation
+
 - [[Core Concepts]] — Deep dive into the algorithms

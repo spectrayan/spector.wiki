@@ -328,6 +328,9 @@ public class SearchApp {
 ## 🔗 See Also
 
 - [[Java SDK Guide]] — Direct SDK usage
+
 - [[RAG Pipeline]] — How the RAG pipeline works internally
+
 - [[REST API Reference]] — Underlying REST endpoints
+
 - [[Configuration Guide]] — All configurable parameters
