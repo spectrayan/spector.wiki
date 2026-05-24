@@ -6,7 +6,7 @@
 
 ## 📊 Benchmark Summary
 
-> All benchmarks measured on a 24-core x86 machine (Windows 11, AMD), AVX2 256-bit, Java 25, ZGC, using clustered vectors (realistic distribution). Numbers represent actual measured results — run `mvn -pl spector-bench exec:java` to reproduce on your hardware.
+> All benchmarks measured on a 24-core x86 machine (Windows 11, Intel Core Ultra 9 285K), AVX2 256-bit, Java 25, ZGC, using clustered vectors (realistic distribution). Numbers represent actual measured results — run `mvn -pl spector-bench exec:java` to reproduce on your hardware.
 
 > [!NOTE]
 > **Methodology:** Benchmarks use 200 measurement iterations with 50 warmup iterations per scenario. Vectors are generated with realistic cluster structure (50 clusters with Gaussian noise). Documents contain 200–1500 words with paragraph structure. Recall is measured against brute-force ground truth. Your results may vary ±20% depending on CPU model, OS scheduling, background load, and thermal throttling.
@@ -228,6 +228,9 @@ SpectorIndex uses IVF partitioning with adaptive HNSW shards. The two key parame
 > [!TIP]
 > With real embeddings (not random vectors), SpectorIndex achieves **perfect recall at nProbe=4** because real embeddings form natural semantic clusters that K-Means captures effectively. Start with `nProbe=4` and only increase if your recall target isn't met.
 
+> [!NOTE]
+> For the complete, empirical sweeps across multiple partition configurations ($C \in \{32, 64, 128, 256\}$) and detailed HNSW shard promotion benchmarks, see the dedicated [Large-Scale Benchmarks deep dive](../deep-dives/real-embedding-benchmarks.md).
+
 **Ingestion throughput** (SpectorIndex vs standalone HNSW):
 
 | Dataset Size | SpectorIndex | Standalone HNSW | Speedup |
@@ -295,6 +298,8 @@ java \
 - [[Core Concepts]] — How algorithms affect performance
 
 - [SpectorIndex Architecture](../deep-dives/spector-index-architecture.md) — IVF-HNSW-VASQ design and tuning
+
+- [Large-Scale Benchmarks](../deep-dives/real-embedding-benchmarks.md) — Empirical sweeps for real embeddings and shard promotions
 
 - [VASQ Quantization](../deep-dives/vasq-deep-dive.md) — How VASQ compression works
 
