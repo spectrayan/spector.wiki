@@ -372,10 +372,10 @@ The `/api/v1/search/stream` endpoint uses Server-Sent Events to emit results pro
 
 ## 🔗 See Also
 
-- [[Core Concepts]] — Algorithms and data structures in detail
+- [Core Concepts](core-concepts.md) — Algorithms and data structures in detail
 
-- [[Distributed Mode]] — Multi-node clustering architecture
+- [Distributed Mode](distributed-mode.md) — Multi-node clustering architecture
 
-- [[GPU Acceleration]] — CUDA kernel integration via Panama
+- [GPU Acceleration](gpu-acceleration.md) — CUDA kernel integration via Panama
 
-- [[Performance Tuning]] — Optimizing for your workload
+- [Performance Tuning](../operations/performance-tuning.md) — Optimizing for your workload

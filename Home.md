@@ -28,10 +28,10 @@ Welcome to the Spector documentation — your central hub for the high-performan
 
 | Page | Description |
 |------|-------------|
-| [[Getting Started]] | Build, run, and search in 5 minutes |
+| [Getting Started](getting-started/quickstart.md) | Build, run, and search in 5 minutes |
 | [What is Spector](about.md) | Product overview, use cases, and comparisons |
 | [JDK API Status](getting-started/jdk-api-status.md) | Vector API, Panama FFM, and preview feature compatibility |
-| [[FAQ]] | Common questions answered |
+| [FAQ](faq.md) | Common questions answered |
 
 ### 🤖 Agent Integration (MCP)
 
@@ -44,29 +44,29 @@ Welcome to the Spector documentation — your central hub for the high-performan
 
 | Page | Description |
 |------|-------------|
-| [[Architecture Overview]] | Module diagram, data flow, threading model |
-| [[Core Concepts]] | HNSW, IVF-PQ, BM25, RRF, SIMD deep-dives |
+| [Architecture Overview](architecture/overview.md) | Module diagram, data flow, threading model |
+| [Core Concepts](architecture/core-concepts.md) | HNSW, IVF-PQ, BM25, RRF, SIMD deep-dives |
 | [Ingestion Pipeline](architecture/ingestion-pipeline.md) | Document → chunk → embed → index pipeline |
-| [[RAG Pipeline]] | End-to-end retrieval-augmented generation |
-| [[Distributed Mode]] | Clustering, sharding, and replication |
-| [[GPU Acceleration]] | CUDA setup and kernel details |
+| [RAG Pipeline](architecture/rag-pipeline.md) | End-to-end retrieval-augmented generation |
+| [Distributed Mode](architecture/distributed-mode.md) | Clustering, sharding, and replication |
+| [GPU Acceleration](architecture/gpu-acceleration.md) | CUDA setup and kernel details |
 
 ### 📖 Reference
 
 | Page | Description |
 |------|-------------|
-| [[REST API Reference]] | All endpoints with curl examples |
-| [[Java SDK Guide]] | Programmatic usage (client + embedded) |
-| [[Spring AI Integration]] | Spring AI VectorStore adapter |
-| [[CLI Reference]] | `spectorctl` commands |
-| [[Configuration Guide]] | All parameters with tuning advice |
+| [REST API Reference](api-reference/rest-endpoints.md) | All endpoints with curl examples |
+| [Java SDK Guide](sdk-usage/java-client.md) | Programmatic usage (client + embedded) |
+| [Spring AI Integration](sdk-usage/spring-ai.md) | Spring AI VectorStore adapter |
+| [CLI Reference](cli-reference/spectorctl.md) | `spectorctl` commands |
+| [Configuration Guide](configuration/parameters.md) | All parameters with tuning advice |
 
 ### ⚙️ Operations & Community
 
 | Page | Description |
 |------|-------------|
-| [[Performance Tuning]] | Benchmarks and optimization strategies |
-| [[Contributing]] | Development setup and PR process |
+| [Performance Tuning](operations/performance-tuning.md) | Benchmarks and optimization strategies |
+| [Contributing](operations/contributing.md) | Development setup and PR process |
 
 ---
 
@@ -87,7 +87,7 @@ graph LR
 ```
 
 > [!TIP]
-> New here? Start with [[Getting Started]] to build and run your first search in under 5 minutes. Want to connect an AI agent? See the [MCP Server Guide](sdk-usage/mcp-server.md).
+> New here? Start with [Getting Started](getting-started/quickstart.md) to build and run your first search in under 5 minutes. Want to connect an AI agent? See the [MCP Server Guide](sdk-usage/mcp-server.md).
 
 ---
 

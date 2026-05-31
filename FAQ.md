@@ -17,7 +17,7 @@
 **Yes, completely.** GPU is optional. Without a GPU, Spector uses CPU SIMD acceleration (AVX2/AVX-512/NEON) which delivers sub-millisecond search at 100K documents. GPU helps primarily for high-concurrency batch workloads.
 
 > [!TIP]
-> See [[GPU Acceleration]] for details on when GPU adds value (spoiler: batch sizes > 32).
+> See [GPU Acceleration](architecture/gpu-acceleration.md) for details on when GPU adds value (spoiler: batch sizes > 32).
 
 ---
 
@@ -243,10 +243,10 @@ Clients include `X-API-Key: my-secret-key` in requests. Without a key configured
 
 ## 🔗 See Also
 
-- [[Getting Started]] — Quick start guide
+- [Getting Started](getting-started/quickstart.md) — Quick start guide
 
 - [What is Spector](about.md) — Product overview
 
-- [[Configuration Guide]] — All parameters
+- [Configuration Guide](configuration/parameters.md) — All parameters
 
-- [[Performance Tuning]] — Optimization strategies
+- [Performance Tuning](operations/performance-tuning.md) — Optimization strategies
