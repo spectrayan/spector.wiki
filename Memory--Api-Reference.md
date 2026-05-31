@@ -1,5 +1,7 @@
-title: API Reference
-description: "Complete API reference for SpectorMemory, RecallOptions, CognitiveResult, and related types."
+
+# 📖 API Reference
+
+---
 
 ## SpectorMemory
 
@@ -33,6 +35,42 @@ SpectorMemory memory = SpectorMemory.builder()
 | `introspect()` | `MemoryIntrospector` | Memory health analytics |
 | `close()` | `void` | Releases all off-heap memory and file handles |
 
+---
+
+## RecallOptions
+
+Builder for recall query configuration.
+
+```java
+RecallOptions options = RecallOptions.builder()
+    .topK(int)                              // Max results (default: 10)
+    .synapticFilter(String... tags)         // Bloom filter pre-screen
+    .minImportance(float)                   // Minimum importance [0.0-1.0] (default: 0.0)
+    .memoryTypes(MemoryType... types)       // Tier filter (default: all)
+    .minValence(byte)                       // Min emotional valence (default: -128)
+    .maxValence(byte)                       // Max emotional valence (default: +127)
+    .alpha(float)                           // Similarity weight (default: 0.6)
+    .beta(float)                            // Importance × decay weight (default: 0.4)
+    .build();
+```
+
+### Default Options
+
+```java
+RecallOptions.DEFAULT  // topK=10, no filters, alpha=0.6, beta=0.4
+```
+
+### Scoring Formula
+
+$$\text{FinalScore} = \alpha \cdot \text{Similarity} + \beta \cdot \text{Importance} \cdot \text{Decay}$$
+
+Where:
+
+- **Similarity** = `1 / (1 + L2_distance)` — semantic relevance
+- **Importance** = `[0.0 - 1.0]` — computed by SurpriseDetector at ingestion
+- **Decay** = precomputed bucket lookup based on memory age
+
+---
 
 ## CognitiveResult
 
@@ -55,6 +93,22 @@ public record CognitiveResult(
 ) {}
 ```
 
+---
+
+## MemoryType
+
+Enum representing the four cognitive tiers:
+
+```java
+public enum MemoryType {
+    WORKING,      // Prefrontal Cortex — volatile circular buffer
+    EPISODIC,     // Hippocampus — time-partitioned mmap
+    SEMANTIC,     // Neocortex — permanent knowledge
+    PROCEDURAL    // Basal Ganglia — learned procedures
+}
+```
+
+---
 
 ## MemorySource
 
@@ -70,6 +124,25 @@ public enum MemorySource {
 }
 ```
 
+---
+
+## SynapticTagEncoder
+
+64-bit inline Bloom filter encoder:
+
+```java
+// Encode tags into a Bloom filter
+long mask = SynapticTagEncoder.encode("java", "debugging", "performance");
+
+// Check if a record matches (containment check)
+long recordTags = layout.readSynapticTags(segment, offset);
+boolean matches = (recordTags & mask) == mask;
+
+// Match individual tag
+boolean hasJava = SynapticTagEncoder.matches(recordTags, "java");
+```
+
+---
 
 ## CognitiveRecordLayout
 
@@ -108,6 +181,22 @@ public record CognitiveHeader(
 ) {}
 ```
 
+---
+
+## ReflectReport
+
+Summary of a sleep consolidation cycle:
+
+```java
+public record ReflectReport(
+    int partitionsProcessed,
+    int memoriesConsolidated,
+    int semanticMemoriesCreated,
+    long durationMs
+) {}
+```
+
+---
 
 ## EpisodicPartition
 
@@ -141,3 +230,10 @@ public enum PartitionState {
 }
 ```
 
+---
+
+## Next Steps
+
+- :material-rocket: [**Getting Started**](getting-started.md) — set up in 5 minutes
+- :material-brain: [**Architecture**](architecture.md) — how it all fits together
+- :material-speedometer: [**Performance**](performance.md) — benchmark results

@@ -1,5 +1,12 @@
-title: "Labs — Experimental Features"
-description: "Research roadmap for Spector's experimental cognitive features: Neuromodulatory Gain Control, Executive Dysfunction Profile, Two-Factor Memory Strength, and Dynamic Quantization Stepping."
+
+# 🔬 Labs — Experimental Features
+
+> **Status**: Research / Future Work
+>
+> These features are under active research and planned for implementation
+> in the `labs` branch. They are not yet available in the main release.
+
+---
 
 ## Neuromodulatory Gain Control
 
@@ -148,6 +155,104 @@ public final class NeuromodulatoryState {
 - **Complexity:** High — requires runtime state management, thread-safe neuromodulatory state, and careful calibration of decay constants and spike magnitudes
 - **Risk:** Over-tuning can create oscillatory behavior (agent flip-flops between modes)
 
+---
+
+## Executive Dysfunction Profile
+
+### Concept
+
+A Hebbian-first recall path that bypasses vector similarity entirely. When the agent can't formulate a clear query (analogous to executive dysfunction), it falls back to associative recall: "what have I been thinking about recently?"
+
+### Biological Basis
+
+In executive dysfunction, the prefrontal cortex struggles with **top-down, goal-directed retrieval** — the ability to say "I need to find X" and systematically search for it. However, **bottom-up, associative recall** remains intact — memories surface via association chains rather than directed search.
+
+This is common in ADHD: you can't remember the specific thing you were looking for, but a tangential mention triggers a cascade of related memories. The [STDP infrastructure](../memory/hebbian.md#offheapedgetable--directed-stdp-edges) now makes this possible — directed causal edges encode "thinking about A leads to thinking about B."
+
+### Proposed Architecture
+
+```mermaid
+flowchart TD
+    Q["Query: 'I was working on something...'"] --> D{"Executive<br/>Dysfunction<br/>Profile?"}
+    D -->|No| VS["Standard: Vector Search"]
+    D -->|Yes| STDP["STDP Edge Lookup"]
+    
+    STDP --> CT["Get context tags from<br/>recent recall history"]
+    CT --> CE["Follow causal edges<br/>(predictive strength > 0.3)"]
+    CE --> R1["Memory: database config"]
+    CE --> R2["Memory: connection pool tuning"]
+    CE --> R3["Memory: timeout settings"]
+    
+    VS --> S["6-Phase Scoring Pipeline"]
+    
+    R1 --> M["Merge & Rank"]
+    R2 --> M
+    R3 --> M
+    S --> M
+    M --> F["Final Results"]
+
+    style STDP fill:#e74c3c,color:white
+    style CE fill:#e74c3c,color:white
+```
+
+### Recall Algorithm
+
+1. **Collect context tags** from the last N recall results (default N=10)
+2. **Query STDP edges** for all causal predictions from those context tags
+3. **Filter edges** by predictive strength threshold (default > 0.3)
+4. **Retrieve memories** whose synaptic tags match the predicted tags
+5. **Rank by STDP weight** instead of vector similarity
+6. **Optionally blend** with a low-weight vector search for hybrid results
+
+### Key Differences from Standard Recall
+
+| Aspect | Standard Recall | Executive Dysfunction |
+|:---|:---|:---|
+| Primary signal | Vector similarity | STDP causal edges |
+| Query requirement | Clear, specific query | Vague or absent query |
+| Scoring formula | $\alpha \cdot sim + \beta \cdot imp \cdot decay$ | $stdp\_weight \cdot recency$ |
+| Tag usage | Bloom filter pre-screen | Primary retrieval key |
+| Lateral mode | Optional (DIVERGENT) | Always enabled |
+
+### Implementation Sketch
+
+```java
+public List<CognitiveResult> recallAssociative(RecallOptions options) {
+    // Step 1: Collect recent context tags
+    Set<String> contextTags = recallHistory.recentTags(10);
+    
+    // Step 2: Query STDP for causal predictions
+    Map<String, Float> predictions = new LinkedHashMap<>();
+    for (String tag : contextTags) {
+        tracker.getStdpEdgesFrom(tag).forEach((targetTag, weight) -> {
+            if (weight.weight() > 0.3f) {
+                predictions.merge(targetTag, weight.weight(), Math::max);
+            }
+        });
+    }
+    
+    // Step 3: Encode predicted tags as a synaptic mask
+    long predictedMask = SynapticTagEncoder.encode(
+        predictions.keySet().toArray(String[]::new));
+    
+    // Step 4: Scan with STDP-weighted scoring
+    var modifiedOptions = options.toBuilder()
+        .synapticTagMask(predictedMask)
+        .alpha(0.1f)   // minimal vector similarity
+        .beta(0.9f)    // importance-dominated
+        .build();
+    
+    return recallPipeline.execute(queryVector, modifiedOptions);
+}
+```
+
+### Dependencies & Complexity
+
+- **Dependencies:** Full STDP (Stage 3) ✅ **Complete** — directed, timestamped edges are live in `CoActivationTracker`
+- **Complexity:** Medium — the STDP infrastructure is the hard part (done). Remaining work is the bypass routing logic and recall history tracking.
+- **Risk:** Cold-start problem — STDP edges are empty until the agent has sufficient recall history
+
+---
 
 ## Two-Factor Memory Strength (Bjork & Bjork, 1992)
 
@@ -284,6 +389,145 @@ These need empirical calibration with real agent workloads. The key question: ho
 - **Complexity:** Medium — formula is simple, calibration is the hard part
 - **Risk:** Miscalibrated S_gain can cause "immortal" memories that never decay
 
+---
+
+## Dynamic Quantization Stepping
+
+### Concept
+
+Auto-downgrade vector precision under memory pressure. When off-heap memory usage exceeds a configurable threshold, the system progressively reduces vector quantization from SQ8 (8-bit scalar) to SQ4 (4-bit scalar), trading a small amount of recall accuracy for 2× memory savings.
+
+### Biological Basis
+
+The brain performs a similar optimization — older memories are stored with less perceptual detail (lower precision) but retain their gist (semantic meaning). You remember *that* you had a great dinner, but not the exact flavors. The gist is sufficient for retrieval; the sensory detail is pruned.
+
+### Quantization Precision Impact
+
+| Format | Bits/Dim | Memory/Vector (768d) | Recall@10 Impact |
+|:---|:---:|:---:|:---|
+| FP32 | 32 | 3,072 bytes | Baseline |
+| SQ8 (current) | 8 | 768 bytes | ~0.5% degradation |
+| SQ4 (proposed) | 4 | 384 bytes | ~2-3% degradation |
+| Binary | 1 | 96 bytes | ~8-12% degradation |
+
+### Pressure-Based Stepping
+
+```mermaid
+flowchart TD
+    M["Monitor: off-heap usage"] --> C{"Usage > threshold?"}
+    C -->|"< 70%"| OK["Phase 0: Normal (SQ8)"]
+    C -->|"70-85%"| P1["Phase 1: SQ4 oldest 25%"]
+    C -->|"85-95%"| P2["Phase 2: SQ4 all non-pinned"]
+    C -->|"> 95%"| P3["Phase 3: Deep Sleep + aggressive prune"]
+
+    P1 -.- S1["~12% memory saved<br/>~0.5% recall impact"]
+    P2 -.- S2["~50% memory saved<br/>~2% recall impact"]
+    P3 -.- S3["Variable savings<br/>memories permanently lost"]
+
+    style OK fill:#27ae60,color:white
+    style P1 fill:#f39c12,color:white
+    style P2 fill:#e67e22,color:white
+    style P3 fill:#e74c3c,color:white
+```
+
+### SQ4 Encoding
+
+SQ4 packs two dimensions into a single byte using 4-bit uniform quantization:
+
+$$
+q_4(x) = \text{round}\left(\frac{x - \min}{\max - \min} \times 15\right)
+$$
+
+```java
+/**
+ * Encodes two float values into a single byte (4 bits each).
+ */
+static byte encodeSQ4Pair(float v1, float v2, float min, float scale) {
+    int q1 = Math.clamp(Math.round((v1 - min) / scale * 15f), 0, 15);
+    int q2 = Math.clamp(Math.round((v2 - min) / scale * 15f), 0, 15);
+    return (byte) ((q1 << 4) | q2);
+}
+
+/**
+ * Decodes a byte back to two approximate float values.
+ */
+static float[] decodeSQ4Pair(byte packed, float min, float scale) {
+    int q1 = (packed >> 4) & 0x0F;
+    int q2 = packed & 0x0F;
+    return new float[]{
+        min + (q1 / 15f) * scale,
+        min + (q2 / 15f) * scale
+    };
+}
+```
+
+### Online Re-Quantization
+
+The critical engineering challenge: re-quantizing vectors **without locking the store**. The proposed approach:
+
+1. **Shadow copy:** Create a parallel SQ4 segment alongside the existing SQ8 segment
+2. **Background conversion:** A background Virtual Thread re-quantizes records in batches of 1,000
+3. **Atomic swap:** Once complete, atomically update the `CognitiveRecordLayout` stride to use SQ4 offsets
+4. **Lazy cleanup:** The old SQ8 bytes become dead space, reclaimed at next compaction
+
+```java
+/**
+ * Re-quantizes a batch of records from SQ8 to SQ4 in-place.
+ * 
+ * Thread safety: uses compare-and-swap on a "quantization version" byte
+ * in the header flags to prevent double-conversion.
+ */
+public int requantizeBatch(MemorySegment segment, int startRecord, 
+                            int batchSize, CognitiveRecordLayout layout) {
+    int converted = 0;
+    for (int i = startRecord; i < startRecord + batchSize; i++) {
+        long offset = (long) i * layout.stride();
+        byte flags = segment.get(LAYOUT_FLAGS, offset + OFFSET_FLAGS);
+        
+        // Skip pinned, already-SQ4, or tombstoned
+        if (isPinned(flags) || isSQ4(flags) || isTombstoned(flags)) continue;
+        
+        // Read SQ8 vector, re-quantize to SQ4
+        byte[] sq8 = readVector(segment, offset, layout);
+        byte[] sq4 = convertSQ8toSQ4(sq8);
+        
+        // Write SQ4 in-place (half the space)
+        writeVectorSQ4(segment, offset, layout, sq4);
+        
+        // Mark as SQ4 in flags (atomic CAS)
+        setQuantizationFlag(segment, offset, QUANT_SQ4);
+        converted++;
+    }
+    return converted;
+}
+```
+
+### Mixed-Precision Scoring
+
+The `CognitiveScorer` must handle mixed SQ8/SQ4 segments:
+
+```java
+// Phase 5: Vector distance — check quantization format per-record
+byte flags = segment.get(LAYOUT_FLAGS, offset + OFFSET_FLAGS);
+float l2dist;
+if (isSQ4(flags)) {
+    l2dist = SimilarityFunction.EUCLIDEAN.computeSQ4FromSegment(
+        queryVector, segment, layout.vectorOffset(offset),
+        effectiveMins, effectiveScales, layout.quantizedVecBytes() / 2);
+} else {
+    l2dist = SimilarityFunction.EUCLIDEAN.computeQuantizedFromSegment(
+        queryVector, segment, layout.vectorOffset(offset),
+        effectiveMins, effectiveScales, layout.quantizedVecBytes());
+}
+```
+
+### Dependencies & Complexity
+
+- **Dependencies:** ReflectDaemon Phase 0 (memory pressure monitoring), ScalarQuantizer SQ4 support (new)
+- **Complexity:** High — online re-quantization without locking, mixed-precision scoring in the hot loop, SIMD kernel for SQ4 distance computation
+- **Risk:** SQ4 distance computation is not yet SIMD-optimized; 4-bit unpacking adds ~30% overhead per distance call until a dedicated SIMD kernel is written
+
+---
 
 ## Priority Matrix
 
@@ -294,3 +538,14 @@ These need empirical calibration with real agent workloads. The key question: ho
 | Neuromodulatory Gain | 🟡 Medium | High | ⏳ | 3-4 weeks |
 | Dynamic Quantization | 🟡 Medium | High | ⏳ | 4-6 weeks |
 
+---
+
+## Contributing to Labs
+
+Labs features are developed on `labs/*` branches and are not merged to `main` until they graduate from experimental status. If you're interested in contributing:
+
+1. Check the [Contributing Guide](../operations/contributing.md)
+2. Open an issue with the `labs` label describing which feature and your proposed approach
+3. Branch from `main` as `labs/feature-name`
+4. Labs branches have relaxed test coverage requirements (60% vs 80% for main)
+5. Features graduate to `main` after passing a design review + benchmark validation

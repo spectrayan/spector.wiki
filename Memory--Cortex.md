@@ -1,5 +1,11 @@
-title: "Cortex — Tier Stores"
-description: "The 4-tier cognitive memory architecture: Working, Episodic, Semantic, and Procedural — each modeled after a brain region."
+
+# 🧠 Cortex — Tier Stores
+
+> **Package**: `com.spectrayan.spector.memory.cortex`
+>
+> **Biological Analog**: The **Cerebral Cortex** — the outer layer of the brain responsible for higher-order cognitive functions. Different cortical regions specialize in different types of memory.
+
+---
 
 ## The 4-Tier Architecture
 
@@ -23,6 +29,34 @@ graph TB
     style PR fill:#9b59b6,color:white
 ```
 
+---
+
+## TierStore Interface
+
+All four stores implement a common `TierStore` interface, enabling polymorphic dispatch in the router:
+
+```java
+public interface TierStore extends AutoCloseable {
+    MemoryType type();
+    int size();
+    CognitiveRecordLayout layout();
+    MemorySegment primarySegment();
+    long write(CognitiveHeader header, byte[] quantizedVec);
+}
+```
+
+The `TierRouter` holds an `EnumMap<MemoryType, TierStore>` and dispatches all operations polymorphically:
+
+```java
+// Zero switch statements — polymorphic dispatch
+public long write(MemoryType type, CognitiveHeader header, byte[] quantized) {
+    return get(type).write(header, quantized);
+}
+```
+
+> Adding a new tier (e.g., `FLASH` for ultra-fast scratch memory) requires only: (1) implement `TierStore`, (2) register in `TierRouter`. No changes needed in `SpectorMemory`, `RecallPipeline`, or `CognitiveIngestionTarget`.
+
+---
 
 ## AbstractTierStore
 
@@ -36,6 +70,35 @@ Three of the four stores (Working, Semantic, Procedural) extend `AbstractTierSto
 
 `EpisodicMemoryStore` implements `TierStore` directly because it uses mmap-backed partitions rather than a single Arena-allocated segment.
 
+---
+
+## 🧪 Working Memory (Prefrontal Cortex)
+
+**Biological Analog**: The **Prefrontal Cortex** maintains a limited workspace for active processing. It holds ~7±2 items in biological systems.
+
+| Property | Value |
+|---|---|
+| Storage | `Arena.ofShared()` volatile segment |
+| Capacity | Configurable (default: 100) |
+| Eviction | Circular buffer — oldest entries overwritten |
+| Persistence | **None** — lost on JVM shutdown |
+| Use case | Current task context, recent conversation |
+
+```java
+// Circular buffer write
+public long write(CognitiveHeader header, byte[] quantizedVec) {
+    long offset = (long) (count % capacity) * layout.stride();
+    layout.writeHeader(segment, offset, header);
+    MemorySegment.copy(MemorySegment.ofArray(quantizedVec), 0,
+        segment, layout.vectorOffset(offset), quantizedVec.length);
+    count++;
+    return offset;
+}
+```
+
+**Special capability**: Synaptic tag search without vector math. WorkingMemoryStore supports a `findByTag(mask)` method that scans only the 64-bit Bloom filter field — useful for fast context lookups.
+
+---
 
 ## 📝 Episodic Memory (Hippocampus)
 
@@ -82,6 +145,29 @@ stateDiagram-v2
     COMPACTED --> [*]: Old partition swapped out
 ```
 
+---
+
+## 🧬 Semantic Memory (Neocortex)
+
+**Biological Analog**: The **Neocortex** stores distilled, permanent world knowledge — facts, concepts, and generalized rules extracted from repeated experience.
+
+| Property | Value |
+|---|---|
+| Storage | Header-only slab (`Arena.ofShared()`) |
+| Capacity | Configurable (default: 5,000) |
+| Eviction | None (permanent) |
+| Persistence | Via WAL replay |
+| Use case | "The user prefers dark mode", "Java uses garbage collection" |
+
+> **info:** Header-Only Storage
+    Semantic memories store only the 32-byte synaptic header, not the full quantized vector. This enables fast metadata scans (tag match, importance, valence) at minimal memory cost. For vector similarity, the text is re-embedded at query time when needed.
+
+**Creation**: Semantic memories are created either:
+
+1. **Directly** by the user (`MemoryType.SEMANTIC`)
+2. **By consolidation** — the `ReflectDaemon` clusters similar episodic memories during "sleep" and promotes the cluster centroid to semantic memory
+
+---
 
 ## ⚙️ Procedural Memory (Basal Ganglia)
 
@@ -97,6 +183,34 @@ stateDiagram-v2
 
 Procedural memories represent **rules and patterns** that the agent has internalized. They are typically higher-importance, persistent, and rarely forgotten.
 
+---
+
+## TierRouter
+
+The `TierRouter` dispatches all operations to the appropriate store via an `EnumMap`:
+
+```java
+public final class TierRouter implements AutoCloseable {
+    private final EnumMap<MemoryType, TierStore> stores = new EnumMap<>(MemoryType.class);
+    
+    // Polymorphic dispatch — zero switch statements
+    public long write(MemoryType type, CognitiveHeader header, byte[] quantized) {
+        return get(type).write(header, quantized);
+    }
+    
+    public MemorySegment segmentFor(MemoryType type) {
+        return get(type).primarySegment();
+    }
+    
+    public static boolean shouldScan(MemoryType type, MemoryType[] targetTypes) {
+        if (targetTypes == null || targetTypes.length == 0) return true;
+        for (MemoryType t : targetTypes) if (t == type) return true;
+        return false;
+    }
+}
+```
+
+---
 
 ## Next Steps
 

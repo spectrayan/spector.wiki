@@ -8,7 +8,7 @@ Spector is under active development. This page details planned improvements, the
 
 ### ✅ SVASQ-4 — Half-Precision SVASQ (INT4 Codes) {#svasq-4}
 
-!!! success "Completed"
+> **success:** Completed
     Implemented and merged. Available via `SpectorEngine.builder().svasq4()` or `QuantizedHnswIndex.svasq4(...)`.
 
 Replace INT8 `[-127, 127]` codes with INT4 `[-7, 7]` codes in the SVASQ pipeline. The FWHT rotation still equalizes variance, so INT4 quantization error remains uniformly distributed — just at a coarser granularity (15 levels vs 255).
@@ -40,7 +40,7 @@ Replace INT8 `[-127, 127]` codes with INT4 `[-7, 7]` codes in the SVASQ pipeline
 
 ### 🔜 Padding-Aware Storage — Skip Zero Dimensions {#padding-aware}
 
-> **Info:** Status: Planned (next)
+> **info:** Status: Planned (next)
     Low effort, zero recall loss for L2 distance. Highest ROI pending improvement.
 
 SVASQ pads vectors to the next power-of-two dimensionality (e.g., 768 → 1024), adding wasted bytes. The padded dimensions are zero-filled before FWHT, so their rotated codes are predictable. We can **store only the first `originalDim` codes** and reconstruct padded codes at query time.
@@ -54,7 +54,7 @@ SVASQ pads vectors to the next power-of-two dimensionality (e.g., 768 → 1024),
 
 **Recall impact:** **None** for L2 distance — padded dimensions contribute a constant offset that doesn't affect ranking.
 
-> **Warning:** SIMD Tail Loop
+> **warning:** SIMD Tail Loop
     The current SIMD kernel exploits `paddedDim % VL == 0` to avoid tail loops. Storing only `originalDim` codes breaks this, requiring either a scalar tail loop or alignment padding to the next SIMD boundary (e.g., round up to multiple of 16 bytes).
 
 **Changes required:**
@@ -66,7 +66,7 @@ SVASQ pads vectors to the next power-of-two dimensionality (e.g., 768 → 1024),
 
 ### 🔜 Norm Header Compression — float32 → float16 {#norm-f16}
 
-> **Info:** Status: Planned (next)
+> **info:** Status: Planned (next)
     Very low effort. Negligible recall impact.
 
 The 4-byte `float32 exactNormSq` header can be compressed to 2 bytes using `float16` (half-precision). Java 21+ provides `Float.floatToFloat16()` and `Float.float16ToFloat()` for lossless conversion.
@@ -90,7 +90,7 @@ The 4-byte `float32 exactNormSq` header can be compressed to 2 bytes using `floa
 
 ### 🔬 SVASQ-PQ Hybrid — Product Quantization of SVASQ Residuals {#svasq-pq}
 
-> **Note:** Status: Future Research
+> **note:** Status: Future Research
     Very high implementation effort. Most aggressive compression option.
 
 After FWHT rotation, instead of scalar INT8/INT4 quantization, apply **Product Quantization** to the rotated coordinates. The FWHT rotation makes coordinates near-independent (isotropized), which is the ideal input distribution for PQ — similar to how Optimized PQ (OPQ) works with learned rotations, but using FWHT instead of an expensive SVD-based rotation matrix.
@@ -122,14 +122,14 @@ With M=16 subspaces, K=256 centroids:
 - New SIMD kernel for PQ distance computation
 - Integration with existing `ProductQuantizer` in `spector-index`
 
-> **Danger:** Complexity Warning
+> **danger:** Complexity Warning
     This is essentially building a new quantization mode. The existing `ProductQuantizer` could be adapted, but integrating it with the FWHT rotation pipeline is non-trivial. Estimated effort: 2–4 weeks.
 
 ---
 
 ### 🔬 Flat-Mode SVASQ — Compress Flat-Shard Storage {#flat-svasq}
 
-> **Note:** Status: Future Research
+> **note:** Status: Future Research
     Medium effort, good payoff for large flat shards.
 
 In `SpectorShard`'s flat mode, residuals are stored as raw `float32[]`. Since all residuals in a shard share the same centroid, they have similar statistical distributions. **SVASQ quantization of flat residuals** could compress flat-mode storage by ~3× without changing the shard architecture.
@@ -156,7 +156,7 @@ In `SpectorShard`'s flat mode, residuals are stored as raw `float32[]`. Since al
 
 ### 🔴 Adaptive Bit-Width SVASQ {#adaptive-bw}
 
-> **Warning:** Status: Not Recommended
+> **warning:** Status: Not Recommended
     Very high effort, marginal benefit due to FWHT already equalizing variance.
 
 Instead of uniform INT8 across all dimensions, assign more bits to high-variance dimensions and fewer to low-variance ones (after FWHT rotation):
@@ -177,7 +177,7 @@ Instead of uniform INT8 across all dimensions, assign more bits to high-variance
 
 ### ✅ Native MCP Server {#mcp-server}
 
-!!! success "Completed"
+> **success:** Completed
     Implemented in `spector-mcp` module. 6 tools, stdio transport, agent-native search.
 
 Built-in [Model Context Protocol](https://modelcontextprotocol.io/) server that gives AI agents (Claude Desktop, Cursor, autonomous agents) direct, in-process access to Spector’s search engine. Zero network overhead — tool handlers call `SpectorEngine` directly via virtual threads.
@@ -195,7 +195,7 @@ Built-in [Model Context Protocol](https://modelcontextprotocol.io/) server that 
 
 ### 🔜 Streamable HTTP Transport {#mcp-http}
 
-> **Info:** Status: Planned (next)
+> **info:** Status: Planned (next)
     Stdio covers Claude Desktop, Cursor, and all local agents. HTTP needed for cloud/remote deployments.
 
 Add HTTP-based MCP transport for scenarios where the agent and Spector run on different machines. The official MCP SDK supports Streamable HTTP transport — Spector would expose the same 6 tools over an HTTP endpoint.
@@ -206,7 +206,7 @@ Add HTTP-based MCP transport for scenarios where the agent and Spector run on di
 
 ### 🔬 LoRA Adapter Routing {#lora-routing}
 
-> **Note:** Status: Future Research
+> **note:** Status: Future Research
     Requires LoRA weight format specification and SIMD matrix multiply implementation.
 
 Multi-tenant query projection via SIMD matrix multiply. Instead of creating separate indexes per tenant, store one base index and apply per-tenant LoRA weight matrices at query time using Panama FMA loops.
@@ -223,7 +223,7 @@ Multi-tenant query projection via SIMD matrix multiply. Instead of creating sepa
 
 ### 🔬 ColBERT Late Interaction Reranking {#colbert}
 
-> **Note:** Status: Future Research
+> **note:** Status: Future Research
     Requires token-level vector storage and MaxSim SIMD kernel.
 
 Native ColBERT reranking using Panama FMA loops. ColBERT stores a vector for every token in a document, then computes relevance via MaxSim (maximum similarity per query token). Python struggles with this due to GIL contention when routing massive matrices between C++ and Python memory.
@@ -236,7 +236,7 @@ Native ColBERT reranking using Panama FMA loops. ColBERT stores a vector for eve
 
 ### ✅ 3-Layer Cognitive Graph {#cognitive-graph}
 
-!!! success "Completed"
+> **success:** Completed
     All four phases implemented and merged. 357 tests pass, 0 failures.
 
 Full graph augmentation layer for `spector-memory` — three biologically-inspired graph structures that augment vector recall with associative, temporal, and relational signals.
@@ -280,7 +280,7 @@ RecallPipeline
 
 ### 🔜 Temporal Chain Pruning {#temporal-pruning}
 
-> **Info:** Status: Planned (next)
+> **info:** Status: Planned (next)
     Low effort. Prevents unbounded temporal chain growth.
 
 Temporal chain links are permanent — unlike Hebbian edges which decay via `decayEdges(0.9f)`, temporal links have no homeostasis mechanism. Old session-local links waste slots indefinitely.
@@ -298,7 +298,7 @@ Temporal chain links are permanent — unlike Hebbian edges which decay via `dec
 
 ### 🔜 Cross-Layer Promotion (Hebbian → Entity) {#cross-layer-promotion}
 
-> **Info:** Status: Planned (next)
+> **info:** Status: Planned (next)
     Medium effort. Enables automatic knowledge graph construction from statistical patterns.
 
 Promote strong statistical Hebbian associations into explicit entity relations during sleep consolidation — analogous to hippocampal replay.
@@ -317,7 +317,7 @@ Promote strong statistical Hebbian associations into explicit entity relations d
 
 ### 🔜 Entity Graph Decay + Node Merging {#entity-decay}
 
-> **Info:** Status: Planned
+> **info:** Status: Planned
     Medium effort. Prevents entity graph bloat.
 
 Entity graph edges accumulate without decay. Near-duplicate entities (e.g., "John Smith" and "J. Smith") should be merged during consolidation.
@@ -335,7 +335,7 @@ Entity graph edges accumulate without decay. Near-duplicate entities (e.g., "Joh
 
 ### 🔜 Graph-Aware Scoring Weights {#graph-scoring}
 
-> **Info:** Status: Planned
+> **info:** Status: Planned
     Low effort. Highest ROI among remaining graph improvements.
 
 Extract hardcoded graph score attenuation factors into a configurable `GraphScoringPolicy`.
@@ -374,7 +374,7 @@ public record GraphScoringPolicy(
 
 ### 🔜 GPU Kernel Dispatch {#gpu-dispatch}
 
-> **Info:** Status: Infrastructure Ready
+> **info:** Status: Infrastructure Ready
     CUDA context management and Panama FFM bridge are implemented. The compute kernel dispatch is pending.
 
 Ship actual CUDA compute kernels for batch cosine similarity and HNSW neighbor selection. The existing `spector-gpu` module provides context management, memory allocation, and kernel loading via Panama FFM — the remaining work is the CUDA kernel code itself.
@@ -387,7 +387,7 @@ Ship actual CUDA compute kernels for batch cosine similarity and HNSW neighbor s
 
 ### 🔬 NPU Acceleration {#npu}
 
-> **Note:** Status: Exploratory
+> **note:** Status: Exploratory
     Depends on Intel/AMD NPU SDK maturity.
 
 Leverage Intel NPU (via OpenVINO) or AMD XDNA (via DirectML) for INT8 batch operations. NPUs are optimized for low-precision matrix operations, making them ideal for quantized SVASQ distance computation.
@@ -400,7 +400,7 @@ Leverage Intel NPU (via OpenVINO) or AMD XDNA (via DirectML) for INT8 batch oper
 
 ### 🔬 WASM Runtime for Edge Deployment {#wasm}
 
-> **Note:** Status: Exploratory
+> **note:** Status: Exploratory
     Depends on GraalWasm or Chicory maturity for JVM → WASM compilation.
 
 Compile the core SIMD kernels and HNSW index to WebAssembly for browser-based or edge deployment. This would enable client-side semantic search without a server round-trip.
@@ -409,7 +409,7 @@ Compile the core SIMD kernels and HNSW index to WebAssembly for browser-based or
 
 ### 🔬 Project Valhalla Value Classes {#valhalla}
 
-> **Note:** Status: Future Research
+> **note:** Status: Future Research
     Exploratory evaluation of JEP 401 (Value Classes and Objects). Requires Project Valhalla Early-Access builds.
 
 Migrate hot-path intermediate records (e.g., `CognitiveResult`, candidate pairs, search options) to `value class` (or `value record`). This will allow the JVM JIT compiler to perform aggressive scalar replacement and store value arrays contiguously in memory, eliminating garbage collection overhead and pointer-chasing latency during HNSW index traversals.
@@ -423,7 +423,7 @@ Migrate hot-path intermediate records (e.g., `CognitiveResult`, candidate pairs,
 
 ### ✅ Structured Concurrency (JEP 505) {#structured-concurrency}
 
-!!! success "Completed"
+> **success:** Completed
     Implemented via `ConcurrentTasks` in `spector-commons`. Dual-mode: structured concurrency (default) with classic `ExecutorService` fallback via `-Dspector.concurrency.structured=false`.
 
 Migrated all 6 concurrency sites from unstructured `ExecutorService` + `Future` to the JEP 505 `StructuredTaskScope` API, centralized in `ConcurrentTasks`:

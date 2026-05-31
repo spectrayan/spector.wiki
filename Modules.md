@@ -113,7 +113,7 @@ graph TD
 
 > **Legend:** Solid arrows = compile dependency. Dotted arrow (`gpu`) = optional dependency.
 
-> **Important:** Architecture
+> **important:** Architecture
     `spector-ingestion` defines the `IngestionPipeline` and `IngestionTarget` interface. Both `spector-engine` and `spector-memory` depend on it to implement their `IngestionTarget`. `spector-memory` is fully independent of `spector-engine` — they are peers, wired together only at the `SpectorRuntime` composition root.
 
 ---

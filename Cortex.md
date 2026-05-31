@@ -1,8 +1,37 @@
-title: "🧬 Spector Cortex — Neural Dashboard"
-description: "Real-time visualization dashboard for Spector's cognitive memory engine — neural graphs, vector spaces, SIMD lanes, memory heatmaps, and live cognitive metrics."
+
+# 🧬 Spector Cortex — Neural Dashboard
+
+> **quote:** The Vision
+    What if you could **watch your AI's brain think?** Spector Cortex is a real-time neural dashboard that visualizes the cognitive memory engine — from SIMD lanes firing to Hebbian edges strengthening to memories decaying along the Ebbinghaus curve. It's the difference between a black box and a living brain.
+
+---
 
 ![Spector Cortex Dashboard](spector-cortex-dashboard.png)
 
+---
+
+## Overview
+
+Spector Cortex is an Angular 21 standalone application that provides a real-time, interactive visualization of Spector's cognitive memory engine. It connects to a running Spector Node via SSE (Server-Sent Events) and renders every cognitive event — queries, recalls, consolidation cycles, graph mutations — as they happen.
+
+The dashboard is built around **12 panels** organized in a responsive 3-column grid, each visualizing a different aspect of the cognitive pipeline:
+
+| Panel | Visualization | What It Shows |
+|:------|:--------------|:--------------|
+| **Neural Graph** | Three.js 3D graph | 200-node cognitive network with Hebbian, temporal, and entity edges — particles flow along connections during query spreading activation |
+| **Vector Space** | Three.js point cloud | 300-point PCA-projected embedding space with query dot and nearest-neighbor lines |
+| **Scoring Pipeline** | Animated funnel bars | The 6-phase cognitive scoring funnel — from total records → tombstone → tags → valence → decay → distance → final top-K |
+| **Live Metrics** | Canvas time-series | Real-time recall/remember/reinforce/forget rates plotted as multi-line chart |
+| **Cognitive Profile** | Canvas radar chart | 6-axis radar showing current thalamic modulation parameters (α, β, strictness, hyperfocus, lateral, valence range) |
+| **SIMD & Hardware** | Canvas register grid | 16-lane SIMD register heatmap showing vector processing utilization |
+| **Memory Heatmap** | Canvas segment bars | Off-heap memory segment utilization across all 4 tier stores + graph structures |
+| **Decay Curve** | Canvas overlay chart | Ebbinghaus forgetting curve (dashed) vs. LTP reconsolidation curve (solid) — shows how recall events boost retention |
+| **Query History** | Scrollable timeline | Chronological query traces with profile, latency, and augmented result counts |
+| **Zeigarnik Effect** | Tension gauge | Unresolved memory count and cognitive tension percentage — the Zeigarnik effect biases recall toward incomplete tasks |
+| **Habituation** | IoR/satiation bars | Inhibition of Return, semantic satiation, and habituation penalty gauges — the anti-filter-bubble mechanisms |
+| **Query Input** | Search bar | Submit queries to see the full pipeline execute in real time |
+
+---
 
 ## Architecture
 
@@ -71,6 +100,34 @@ Mock data includes:
 - **Habituation metrics** — IoR, satiation, and penalty values evolving over time
 - **Zeigarnik tracking** — unresolved/total task counts with tension percentage
 
+---
+
+## Quick Start
+
+### Prerequisites
+
+- **Node.js** ≥ 20
+- **npm** ≥ 10
+
+### Run Locally
+
+```bash
+cd spector-cortex
+npm install
+npx ng serve --port 4300
+```
+
+Open [http://localhost:4300](http://localhost:4300) — the dashboard starts immediately with mock data.
+
+### Connect to a Running Spector Node
+
+By default, the dashboard uses mock data. To connect to a real Spector Node:
+
+1. Ensure your Spector Node is running with SSE events enabled
+2. Update the SSE endpoint in the environment configuration
+3. Set `useMockData` to `false` in `CortexStateService`
+
+---
 
 ## Panel Deep Dives
 
@@ -144,6 +201,47 @@ Visualizes the Ebbinghaus forgetting curve alongside LTP (Long-Term Potentiation
 
 The radar morphs smoothly when the active profile changes (BALANCED → HYPERFOCUS → PARANOID → etc.).
 
+---
+
+## Project Structure
+
+```
+spector-cortex/
+├── src/
+│   ├── app/
+│   │   ├── core/
+│   │   │   ├── models/
+│   │   │   │   ├── cortex-events.ts      # SSE event type interfaces
+│   │   │   │   ├── graph-types.ts         # Graph pulse interfaces
+│   │   │   │   └── memory-types.ts        # CognitiveProfile, PROFILE_PARAMS
+│   │   │   └── services/
+│   │   │       ├── cortex-state.service.ts # Signal store (single source of truth)
+│   │   │       ├── mock-data.service.ts    # Simulated event generator
+│   │   │       └── theme.service.ts        # Dark/light theme toggle
+│   │   ├── features/
+│   │   │   ├── dashboard/                  # Main layout (3-col grid)
+│   │   │   ├── header/                     # Toolbar with status & controls
+│   │   │   ├── neural-graph/               # Three.js neural graph
+│   │   │   ├── vector-space/               # Three.js vector space
+│   │   │   ├── pipeline-funnel/            # Scoring pipeline funnel
+│   │   │   ├── simd-panel/                 # SIMD lane heatmap
+│   │   │   ├── memory-heatmap/             # Off-heap segment visualization
+│   │   │   ├── profile-radar/              # Cognitive profile radar chart
+│   │   │   ├── metrics-chart/              # Live metrics time-series
+│   │   │   ├── decay-curve/                # Ebbinghaus + LTP chart
+│   │   │   ├── query-input/                # Search bar
+│   │   │   ├── query-history/              # Query timeline
+│   │   │   ├── zeigarnik-tracker/          # Incomplete tension gauge
+│   │   │   └── habituation-meter/          # Anti-loop mechanism gauges
+│   │   └── app.component.ts                # Root component
+│   ├── styles.scss                          # Global M3 theme
+│   └── index.html
+├── angular.json
+├── package.json
+└── tsconfig.json
+```
+
+---
 
 ## Design Principles
 
@@ -185,6 +283,25 @@ The dashboard uses CSS Grid with breakpoints:
 | 768–1200px | 2 columns | Neural Graph spans full width |
 | < 768px | 1 column | Single column, stacked |
 
+---
+
+## Connecting to Real Data
+
+Spector Cortex is designed to consume SSE events from `spector-node`. The event types map directly to signals:
+
+| SSE Event Type | Signal | Panel |
+|:---------------|:-------|:------|
+| `query.trace` | `currentQueryTrace` | Neural Graph, Pipeline, History |
+| `query.vector` | `queryVector` | Vector Space |
+| `graph.pulse` | `graphPulses` | Neural Graph edges |
+| `reflect.complete` | `lastReflect` | Neural Graph consolidation |
+| `profile.change` | `activeProfile` | Profile Radar, Neural Graph |
+| `metrics.snapshot` | `metricsHistory` | Metrics Chart |
+| `habituation.update` | `habituation` | Habituation Meter |
+
+When `useMockData` is `false`, the `EventStreamService` connects to the configured SSE endpoint and pushes events into `CortexStateService` signals.
+
+---
 
 ## Future Roadmap
 

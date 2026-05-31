@@ -169,7 +169,7 @@ The `memory_reinforce` tool reports when feedback is recorded for a lateral resu
 | Lateral heap | O(N log N) where N = lateralMaxResults (typically 3-5) |
 | Auto-tuning | O(1) atomic increments, evaluated every `evaluationWindow` returns |
 
-> **Note:** Zero Overhead When Disabled
+> **note:** Zero Overhead When Disabled
     The lateral code path is gated by `lateralMode == true`. When `lateralMode` is false (the default for all profiles except DIVERGENT), no lateral detection or heap management occurs.
 
 ---

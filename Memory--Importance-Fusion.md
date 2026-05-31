@@ -174,5 +174,5 @@ When using the MCP tools, importance fusion happens automatically if the ingesti
 }
 ```
 
-> **Note:** Backward Compatibility
+> **note:** Backward Compatibility
     The `hints` field is optional. When omitted, importance is computed using novelty-only mode — identical to the pre-ICNU behavior.

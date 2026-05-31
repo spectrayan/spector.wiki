@@ -74,7 +74,7 @@ memory.hyperfocusState().remainingMs();    // milliseconds remaining
 memory.hyperfocusState().deactivate();
 ```
 
-> **Tip:** Agent Self-Extension
+> **tip:** Agent Self-Extension
     The `extend()` method is designed to be called by the agent itself. When the agent detects that the conversation is still focused on the same topic, it extends the TTL. When the topic naturally shifts, the TTL expires and Focus Mode deactivates automatically.
 
 ---
@@ -126,7 +126,7 @@ When the quota is reached, the oldest pinned records are eligible for tombstonin
 
 ## Performance Impact
 
-> **Note:** Zero Overhead When Disabled
+> **note:** Zero Overhead When Disabled
     All Focus Mode mechanics are gated by `hyperfocusMask != 0` in the hot loop. When no focus is active (the default), the code paths are identical to standard scoring — zero additional cost.
 
 | Mechanic | Hot-Loop Cost | When Active |

@@ -65,7 +65,7 @@ PARANOID_SENTINEL(0.2f, 0.8f, Byte.MIN_VALUE, (byte) -1)
 - **α=0.2, β=0.8:** Importance-dominated — the severity of the past failure matters more than how closely it matches the current query.
 - **Valence alignment:** Query valence is set to -128 (maximum threat), triggering mood-congruent recall amplification.
 
-!!! example "Scenario"
+> **example:** Scenario
     Agent query: "deployment configuration" → BALANCED returns general config docs. PARANOID_SENTINEL returns only the config-related incidents: the time a bad config caused a 4-hour outage, the security CVE from an exposed config file, the memory leak from misconfigured thread pool.
 
 ### THE_EXECUTOR — Prefrontal Executive Function
@@ -111,7 +111,7 @@ HIGHLY_SENSITIVE(0.7f, 0.3f, Byte.MIN_VALUE, Byte.MAX_VALUE)
 - **minImportance=0.01:** Nothing is too small to remember. Subtle signals that other profiles would round down to zero are preserved.
 - **α=0.7:** Similarity-leaning — captures nuanced matches that importance-dominated profiles would miss.
 
-> **Tip:** Ideal for
+> **tip:** Ideal for
     Medical reasoning, quality assurance, code review, accessibility testing — anywhere subtle signals could be critical.
 
 ### DEFAULT_MODE_NETWORK — "Shower Thoughts"
@@ -130,7 +130,7 @@ DEFAULT_MODE_NETWORK(0.2f, 0.8f, Byte.MIN_VALUE, Byte.MAX_VALUE)
 - **α=0.2, β=0.8:** Importance-dominated. The DMN isn't looking for direct matches — it surfaces whatever the agent "knows deeply" about a topic.
 - **No recency bias:** Since Episodic is skipped, all results are from long-term consolidated memory. No "what happened today" noise.
 
-!!! example "Scenario"
+> **example:** Scenario
     Agent is stuck on a performance problem → switches to DEFAULT_MODE_NETWORK → surfaces a deep architectural principle from 3 months ago that reframes the problem entirely. This is the computational equivalent of "sleeping on it."
 
 ---

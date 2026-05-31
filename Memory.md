@@ -1,5 +1,10 @@
-title: "🧠 Cognitive Memory"
-description: "The biologically-inspired memory engine that gives AI agents the ability to remember, forget, consolidate, and associate — at microsecond latency."
+
+# 🧠 Cognitive Memory
+
+> **quote:** The Vision
+    Legacy AI frameworks bolt memory onto flat vector databases. Spector Memory is designed from the ground up as a **cognitive memory engine** — a biologically-inspired system where memories have importance, emotions, temporal decay, and contextual tags. It's the difference between a filing cabinet and a brain.
+
+---
 
 ## What Makes This Different
 
@@ -21,6 +26,59 @@ Spector Memory collapses the entire cognitive stack onto a **zero-GC, off-heap P
 
 † *Measured on Intel Core Ultra 9 285K, Java 25, AVX2. See [Benchmarks](performance.md).*
 
+---
+
+## The Biological Metaphor
+
+Spector Memory maps every major cognitive subsystem from neuroscience to a dedicated Java package:
+
+```mermaid
+graph TB
+    subgraph "🧠 Spector Memory"
+        SM[SpectorMemory<br/>Façade] --> CT[CognitiveIngestionTarget<br/>Cognitive remember]
+        SM --> RP[RecallPipeline<br/>Parallel recall]
+        
+        subgraph "Cortex — Tier Stores"
+            TR[TierRouter] --> WM[Working<br/>Prefrontal Cortex]
+            TR --> EM[Episodic<br/>Hippocampus]
+            TR --> SE[Semantic<br/>Neocortex]
+            TR --> PR[Procedural<br/>Basal Ganglia]
+        end
+        
+        subgraph "Synapse — Scoring"
+            CS[CognitiveScorer<br/>6-phase SIMD] --> STE[SynapticTagEncoder<br/>Bloom Filter]
+            CS --> DS[DecayStrategy<br/>Temporal Decay]
+        end
+        
+        subgraph "Neuromodulators"
+            SD[SurpriseDetector<br/>Dopamine] --> FP[FlashbulbPolicy]
+            VT[ValenceTracker<br/>Amygdala]
+            HP[HabituationPenalty<br/>Anti-filter bubble]
+            SS[SuppressionSet<br/>Inhibition]
+        end
+        
+        subgraph "3-Layer Cognitive Graph"
+            HG[HebbianGraph<br/>Layer 1: Association]
+            EG[EntityGraph<br/>Layer 2: Knowledge]
+            TC[TemporalChain<br/>Layer 3: Causal]
+            CA[CoActivationTracker<br/>STDP Learning]
+        end
+        
+        subgraph "Consolidation"
+            RD[ReflectDaemon<br/>Sleep Consolidation]
+            TCC[TombstoneCompactor<br/>Synaptic Pruning]
+        end
+        
+        CT --> TR
+        RP --> CS
+        RP --> TR
+        RP --> HG
+        RP --> TC
+        RP --> EG
+    end
+```
+
+---
 
 ## The 4-Tier Memory Architecture
 
@@ -66,3 +124,66 @@ Just as the human brain has distinct memory systems, Spector organizes memories 
     - **Storage**: In-memory `Arena.ofShared()` segment
     - **Use case**: "Always use exponential backoff for retries."
 
+---
+
+## Explore the Documentation
+
+<div class="grid cards" markdown>
+
+-   :material-brain:{ .lg .middle } **System Architecture**
+
+    ---
+
+    Package hierarchy, data flow diagrams, and extensibility model
+
+    [:octicons-arrow-right-24: Architecture](architecture.md)
+
+-   :material-lightning-bolt:{ .lg .middle } **6-Phase Scoring Pipeline**
+
+    ---
+
+    Deep dive into the SIMD hot-loop: tombstone → tags → valence → importance → L2 → fused score
+
+    [:octicons-arrow-right-24: Scoring Pipeline](scoring-pipeline.md)
+
+-   :material-share-variant:{ .lg .middle } **3-Layer Cognitive Graph**
+
+    ---
+
+    Hebbian association, entity-relationship knowledge, and temporal causal chains — three off-heap graph structures that augment vector recall
+
+    [:octicons-arrow-right-24: Cognitive Graph](hebbian.md)
+
+-   :material-head-cog:{ .lg .middle } **Biological Systems**
+
+    ---
+
+    Each brain region mapped to code: Cortex, Hippocampus, Synapse, Dopamine, Amygdala, Habituation, Inhibition
+
+    [:octicons-arrow-right-24: Start with Cortex](cortex.md)
+
+-   :material-speedometer:{ .lg .middle } **Performance & SIMD**
+
+    ---
+
+    Benchmark results, SIMD kernel throughput, optimization techniques, virtual thread scaling
+
+    [:octicons-arrow-right-24: Performance](performance.md)
+
+-   :material-memory:{ .lg .middle } **Off-Heap Panama Design**
+
+    ---
+
+    Zero-GC architecture, MemorySegment lifecycle, mmap partitions, 32-byte CognitiveRecord binary format
+
+    [:octicons-arrow-right-24: Panama Design](panama-design.md)
+
+-   :material-api:{ .lg .middle } **API Reference**
+
+    ---
+
+    SpectorMemory.Builder, RecallOptions, CognitiveResult, MemoryType — full method signatures
+
+    [:octicons-arrow-right-24: API Reference](api-reference.md)
+
+</div>
