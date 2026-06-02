@@ -118,6 +118,6 @@ for (int i = 0; i < allResults.size(); i++) {
 
 ## Next Steps
 
-- :material-cancel: [**Inhibition — Suppression**](inhibition.md) — explicit memory blocking
-- :material-link: [**Hebbian — Association Learning**](hebbian.md) — how co-activation creates associations
-- :material-lightning-bolt: [**6-Phase Scoring Pipeline**](scoring-pipeline.md) — the full recall pipeline
+- :material-cancel: [[**Inhibition — Suppression**|Memory--Inhibition]] — explicit memory blocking
+- :material-link: [[**Hebbian — Association Learning**|Memory--Hebbian]] — how co-activation creates associations
+- :material-lightning-bolt: [[**6-Phase Scoring Pipeline**|Memory--Scoring-Pipeline]] — the full recall pipeline

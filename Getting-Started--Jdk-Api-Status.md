@@ -194,6 +194,6 @@ Not currently — the Vector API is fundamental to Spector's SIMD acceleration. 
 
 ## See Also
 
-- [Quick Start](quickstart.md) — Build and run with all required JVM flags
-- [Installation](installation.md) — JDK setup and verification
-- [Architecture Overview](../architecture/overview.md) — How these APIs fit into the architecture
+- [[Quick Start|Getting-Started--Quickstart]] — Build and run with all required JVM flags
+- [[Installation|Getting-Started--Installation]] — JDK setup and verification
+- [[Architecture Overview|Architecture--Overview]] — How these APIs fit into the architecture

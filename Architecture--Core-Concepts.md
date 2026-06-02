@@ -275,10 +275,10 @@ SIMD kernels achieve sub-microsecond latency:
 
 ## 🔗 See Also
 
-- [Architecture Overview](overview.md) — How these components fit together
+- [[Architecture Overview|Architecture--Overview]] — How these components fit together
 
-- [GPU Acceleration](gpu-acceleration.md) — CUDA kernels for batch operations
+- [[GPU Acceleration|Architecture--Gpu-Acceleration]] — CUDA kernels for batch operations
 
-- [Performance Tuning](../operations/performance-tuning.md) — How to tune these parameters
+- [[Performance Tuning|Operations--Performance-Tuning]] — How to tune these parameters
 
-- [Configuration Guide](../configuration/parameters.md) — All parameter defaults and ranges
+- [[Configuration Guide|Configuration--Parameters]] — All parameter defaults and ranges

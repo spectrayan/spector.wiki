@@ -28,45 +28,45 @@ Welcome to the Spector documentation — your central hub for the high-performan
 
 | Page | Description |
 |------|-------------|
-| [Getting Started](getting-started/quickstart.md) | Build, run, and search in 5 minutes |
-| [What is Spector](about.md) | Product overview, use cases, and comparisons |
-| [JDK API Status](getting-started/jdk-api-status.md) | Vector API, Panama FFM, and preview feature compatibility |
-| [FAQ](faq.md) | Common questions answered |
+| [[Getting Started|Getting-Started--Quickstart]] | Build, run, and search in 5 minutes |
+| [[What is Spector|About]] | Product overview, use cases, and comparisons |
+| [[JDK API Status|Getting-Started--Jdk-Api-Status]] | Vector API, Panama FFM, and preview feature compatibility |
+| [[FAQ]] | Common questions answered |
 
 ### 🤖 Agent Integration (MCP)
 
 | Page | Description |
 |------|-------------|
-| [MCP Integration Architecture](architecture/mcp-integration.md) | How the MCP server works under the hood |
-| [MCP Server Guide](sdk-usage/mcp-server.md) | Setup for Claude Desktop, Cursor, and custom agents |
+| [[MCP Integration Architecture|Architecture--Mcp-Integration]] | How the MCP server works under the hood |
+| [[MCP Server Guide|Sdk-Usage--Mcp-Server]] | Setup for Claude Desktop, Cursor, and custom agents |
 
 ### 🏗️ Architecture & Concepts
 
 | Page | Description |
 |------|-------------|
-| [Architecture Overview](architecture/overview.md) | Module diagram, data flow, threading model |
-| [Core Concepts](architecture/core-concepts.md) | HNSW, IVF-PQ, BM25, RRF, SIMD deep-dives |
-| [Ingestion Pipeline](architecture/ingestion-pipeline.md) | Document → chunk → embed → index pipeline |
-| [RAG Pipeline](architecture/rag-pipeline.md) | End-to-end retrieval-augmented generation |
-| [Distributed Mode](architecture/distributed-mode.md) | Clustering, sharding, and replication |
-| [GPU Acceleration](architecture/gpu-acceleration.md) | CUDA setup and kernel details |
+| [[Architecture Overview|Architecture--Overview]] | Module diagram, data flow, threading model |
+| [[Core Concepts|Architecture--Core-Concepts]] | HNSW, IVF-PQ, BM25, RRF, SIMD deep-dives |
+| [[Ingestion Pipeline|Architecture--Ingestion-Pipeline]] | Document → chunk → embed → index pipeline |
+| [[RAG Pipeline|Architecture--Rag-Pipeline]] | End-to-end retrieval-augmented generation |
+| [[Distributed Mode|Architecture--Distributed-Mode]] | Clustering, sharding, and replication |
+| [[GPU Acceleration|Architecture--Gpu-Acceleration]] | CUDA setup and kernel details |
 
 ### 📖 Reference
 
 | Page | Description |
 |------|-------------|
-| [REST API Reference](api-reference/rest-endpoints.md) | All endpoints with curl examples |
-| [Java SDK Guide](sdk-usage/java-client.md) | Programmatic usage (client + embedded) |
-| [Spring AI Integration](sdk-usage/spring-ai.md) | Spring AI VectorStore adapter |
-| [CLI Reference](cli-reference/spectorctl.md) | `spectorctl` commands |
-| [Configuration Guide](configuration/parameters.md) | All parameters with tuning advice |
+| [[REST API Reference|Api-Reference--Rest-Endpoints]] | All endpoints with curl examples |
+| [[Java SDK Guide|Sdk-Usage--Java-Client]] | Programmatic usage (client + embedded) |
+| [[Spring AI Integration|Sdk-Usage--Spring-Ai]] | Spring AI VectorStore adapter |
+| [[CLI Reference|Cli-Reference--Spectorctl]] | `spectorctl` commands |
+| [[Configuration Guide|Configuration--Parameters]] | All parameters with tuning advice |
 
 ### ⚙️ Operations & Community
 
 | Page | Description |
 |------|-------------|
-| [Performance Tuning](operations/performance-tuning.md) | Benchmarks and optimization strategies |
-| [Contributing](operations/contributing.md) | Development setup and PR process |
+| [[Performance Tuning|Operations--Performance-Tuning]] | Benchmarks and optimization strategies |
+| [[Contributing|Operations--Contributing]] | Development setup and PR process |
 
 ---
 
@@ -87,7 +87,7 @@ graph LR
 ```
 
 > [!TIP]
-> New here? Start with [Getting Started](getting-started/quickstart.md) to build and run your first search in under 5 minutes. Want to connect an AI agent? See the [MCP Server Guide](sdk-usage/mcp-server.md).
+> New here? Start with [[Getting Started|Getting-Started--Quickstart]] to build and run your first search in under 5 minutes. Want to connect an AI agent? See the [[MCP Server Guide|Sdk-Usage--Mcp-Server]].
 
 ---
 

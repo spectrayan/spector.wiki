@@ -217,7 +217,7 @@ With `memory.enabled: true`, the MCP server registers all 13 tools (6 search + 7
 
 ## Next Steps
 
-- :material-brain: [**System Architecture**](architecture.md) — understand the full package hierarchy
-- :material-lightning-bolt: [**6-Phase Scoring Pipeline**](scoring-pipeline.md) — how recall actually works under the hood
-- :material-head-cog: [**Biological Systems**](cortex.md) — explore each brain region
-- :material-speedometer: [**Performance**](performance.md) — benchmarks and optimization techniques
+- :material-brain: [[**System Architecture**|Memory--Architecture]] — understand the full package hierarchy
+- :material-lightning-bolt: [[**6-Phase Scoring Pipeline**|Memory--Scoring-Pipeline]] — how recall actually works under the hood
+- :material-head-cog: [[**Biological Systems**|Memory--Cortex]] — explore each brain region
+- :material-speedometer: [[**Performance**|Memory--Performance]] — benchmarks and optimization techniques

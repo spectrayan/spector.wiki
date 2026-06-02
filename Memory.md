@@ -24,7 +24,7 @@ Spector Memory collapses the entire cognitive stack onto a **zero-GC, off-heap P
 | Concurrent queries | GIL-limited | **61,000 QPS** (Virtual Threads) † |
 | Memory per record | ~500B (Python objects) | **32B header + quantized vector** |
 
-† *Measured on Intel Core Ultra 9 285K, Java 25, AVX2. See [Benchmarks](performance.md).*
+† *Measured on Intel Core Ultra 9 285K, Java 25, AVX2. See [[Benchmarks|Memory--Performance]].*
 
 ---
 
@@ -136,7 +136,7 @@ Just as the human brain has distinct memory systems, Spector organizes memories 
 
     Package hierarchy, data flow diagrams, and extensibility model
 
-    [:octicons-arrow-right-24: Architecture](architecture.md)
+    [[:octicons-arrow-right-24: Architecture|Memory--Architecture]]
 
 -   :material-lightning-bolt:{ .lg .middle } **6-Phase Scoring Pipeline**
 
@@ -144,7 +144,7 @@ Just as the human brain has distinct memory systems, Spector organizes memories 
 
     Deep dive into the SIMD hot-loop: tombstone → tags → valence → importance → L2 → fused score
 
-    [:octicons-arrow-right-24: Scoring Pipeline](scoring-pipeline.md)
+    [[:octicons-arrow-right-24: Scoring Pipeline|Memory--Scoring-Pipeline]]
 
 -   :material-share-variant:{ .lg .middle } **3-Layer Cognitive Graph**
 
@@ -152,7 +152,7 @@ Just as the human brain has distinct memory systems, Spector organizes memories 
 
     Hebbian association, entity-relationship knowledge, and temporal causal chains — three off-heap graph structures that augment vector recall
 
-    [:octicons-arrow-right-24: Cognitive Graph](hebbian.md)
+    [[:octicons-arrow-right-24: Cognitive Graph|Memory--Hebbian]]
 
 -   :material-head-cog:{ .lg .middle } **Biological Systems**
 
@@ -160,7 +160,7 @@ Just as the human brain has distinct memory systems, Spector organizes memories 
 
     Each brain region mapped to code: Cortex, Hippocampus, Synapse, Dopamine, Amygdala, Habituation, Inhibition
 
-    [:octicons-arrow-right-24: Start with Cortex](cortex.md)
+    [[:octicons-arrow-right-24: Start with Cortex|Memory--Cortex]]
 
 -   :material-speedometer:{ .lg .middle } **Performance & SIMD**
 
@@ -168,7 +168,7 @@ Just as the human brain has distinct memory systems, Spector organizes memories 
 
     Benchmark results, SIMD kernel throughput, optimization techniques, virtual thread scaling
 
-    [:octicons-arrow-right-24: Performance](performance.md)
+    [[:octicons-arrow-right-24: Performance|Memory--Performance]]
 
 -   :material-memory:{ .lg .middle } **Off-Heap Panama Design**
 
@@ -176,7 +176,7 @@ Just as the human brain has distinct memory systems, Spector organizes memories 
 
     Zero-GC architecture, MemorySegment lifecycle, mmap partitions, 32-byte CognitiveRecord binary format
 
-    [:octicons-arrow-right-24: Panama Design](panama-design.md)
+    [[:octicons-arrow-right-24: Panama Design|Memory--Panama-Design]]
 
 -   :material-api:{ .lg .middle } **API Reference**
 
@@ -184,6 +184,6 @@ Just as the human brain has distinct memory systems, Spector organizes memories 
 
     SpectorMemory.Builder, RecallOptions, CognitiveResult, MemoryType — full method signatures
 
-    [:octicons-arrow-right-24: API Reference](api-reference.md)
+    [[:octicons-arrow-right-24: API Reference|Memory--Api-Reference]]
 
 </div>

@@ -8,7 +8,7 @@ Two profiles use focus-oriented mechanics: **HYPERFOCUS** (strict retrieval tunn
 
 ## HYPERFOCUS — Strict Retrieval Tunnel
 
-When an agent activates Focus Mode, three things change in the [6-Phase Scoring Pipeline](scoring-pipeline.md):
+When an agent activates Focus Mode, three things change in the [[6-Phase Scoring Pipeline|Memory--Scoring-Pipeline]]:
 
 ### 1. Strict Tag Gate (Phase 2)
 
@@ -92,7 +92,7 @@ The Systematizer profile is designed for agents that need to build **comprehensi
 
 ### Persistent Memory Pinning
 
-The key feature of SYSTEMATIZER is **lossless consolidation**. During the [sleep consolidation cycle](hippocampus.md) (REM sleep), the system normally clusters similar episodic memories and promotes a summary to semantic memory. The source episodes may then be tombstoned.
+The key feature of SYSTEMATIZER is **lossless consolidation**. During the [[sleep consolidation cycle|Memory--Hippocampus]] (REM sleep), the system normally clusters similar episodic memories and promotes a summary to semantic memory. The source episodes may then be tombstoned.
 
 With SYSTEMATIZER, source episodes are **pinned** — they receive the `FLAG_PINNED` bit in their record header, which prevents tombstoning:
 

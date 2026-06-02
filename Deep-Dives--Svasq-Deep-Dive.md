@@ -351,9 +351,9 @@ The quantization error is now distributed uniformly across all dimensions (becau
 
 ## 🔗 See Also
 
-- [Large-Scale Benchmarks](real-embedding-benchmarks.md) — Empirical sweeps for real embeddings and HNSW shard promotions.
-- [Roadmap](../roadmap.md) — Future compression improvements (SVASQ-PQ, padding-aware storage, norm f16)
-- [Understanding Quantization](understanding-quantization.md) — All quantization techniques compared
-- [SpectorIndex Architecture](spector-index-architecture.md) — How SVASQ fits into the IVF-HNSW index
-- [SVASQ Whitepaper](svasq-spectorindex-whitepaper.md) — Academic treatment with proofs and benchmarks
-- [Quantization Comparison](quantization-comparison.md) — How Spector compares to other engines' quantization
+- [[Large-Scale Benchmarks|Deep-Dives--Real-Embedding-Benchmarks]] — Empirical sweeps for real embeddings and HNSW shard promotions.
+- [[Roadmap]] — Future compression improvements (SVASQ-PQ, padding-aware storage, norm f16)
+- [[Understanding Quantization|Deep-Dives--Understanding-Quantization]] — All quantization techniques compared
+- [[SpectorIndex Architecture|Deep-Dives--Spector-Index-Architecture]] — How SVASQ fits into the IVF-HNSW index
+- [[SVASQ Whitepaper|Deep-Dives--Svasq-Spectorindex-Whitepaper]] — Academic treatment with proofs and benchmarks
+- [[Quantization Comparison|Deep-Dives--Quantization-Comparison]] — How Spector compares to other engines' quantization

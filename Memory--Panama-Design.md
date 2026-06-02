@@ -122,7 +122,7 @@ MemorySegment headerSlab = arena.allocate(slabBytes, headerLayout.headerBytes())
 
 ### Versioned Header Layouts
 
-The cognitive record format uses a **versioned header** via the `HeaderLayout` sealed interface. The header version determines the record stride and available fields. See [Synapse — Tags & Scoring](synapse.md) for the full byte-level specification.
+The cognitive record format uses a **versioned header** via the `HeaderLayout` sealed interface. The header version determines the record stride and available fields. See [[Synapse — Tags & Scoring|Memory--Synapse]] for the full byte-level specification.
 
 ```mermaid
 graph LR
@@ -293,8 +293,8 @@ The entire data path from persistent storage to CPU computation operates on **ra
 
 ## Next Steps
 
-- :material-speedometer: [**Performance**](performance.md) — benchmark results
-- :material-brain: [**Architecture**](architecture.md) — system design
-- :material-lightning-bolt: [**6-Phase Scoring Pipeline**](scoring-pipeline.md) — the SIMD hot-loop
-- :material-tag: [**Synapse — Tags & Scoring**](synapse.md) — versioned header byte maps, arousal decay, Bloom filter
-- :material-flask: [**Labs — Research Roadmap**](../labs/roadmap.md) — Dynamic Quantization (SQ4), Two-Factor Memory
+- :material-speedometer: [[**Performance**|Memory--Performance]] — benchmark results
+- :material-brain: [[**Architecture**|Memory--Architecture]] — system design
+- :material-lightning-bolt: [[**6-Phase Scoring Pipeline**|Memory--Scoring-Pipeline]] — the SIMD hot-loop
+- :material-tag: [[**Synapse — Tags & Scoring**|Memory--Synapse]] — versioned header byte maps, arousal decay, Bloom filter
+- :material-flask: [[**Labs — Research Roadmap**|Labs--Roadmap]] — Dynamic Quantization (SQ4), Two-Factor Memory

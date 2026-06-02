@@ -229,7 +229,7 @@ SpectorIndex uses IVF partitioning with adaptive HNSW shards. The two key parame
 > With real embeddings (not random vectors), SpectorIndex achieves **perfect recall at nProbe=4** because real embeddings form natural semantic clusters that K-Means captures effectively. Start with `nProbe=4` and only increase if your recall target isn't met.
 
 > [!NOTE]
-> For the complete, empirical sweeps across multiple partition configurations ($C \in \{32, 64, 128, 256\}$) and detailed HNSW shard promotion benchmarks, see the dedicated [Large-Scale Benchmarks deep dive](../deep-dives/real-embedding-benchmarks.md).
+> For the complete, empirical sweeps across multiple partition configurations ($C \in \{32, 64, 128, 256\}$) and detailed HNSW shard promotion benchmarks, see the dedicated [[Large-Scale Benchmarks deep dive|Deep-Dives--Real-Embedding-Benchmarks]].
 
 **Ingestion throughput** (SpectorIndex vs standalone HNSW):
 
@@ -259,7 +259,7 @@ SpectorIndex uses IVF partitioning with adaptive HNSW shards. The two key parame
 
 - Rule of thumb: 100K–500K docs per shard
 
-- See [Distributed Mode](../architecture/distributed-mode.md) for cluster setup
+- See [[Distributed Mode|Architecture--Distributed-Mode]] for cluster setup
 
 ---
 
@@ -293,16 +293,16 @@ java \
 
 ## 🔗 See Also
 
-- [Configuration Guide](../configuration/parameters.md) — All parameters with ranges
+- [[Configuration Guide|Configuration--Parameters]] — All parameters with ranges
 
-- [Core Concepts](../architecture/core-concepts.md) — How algorithms affect performance
+- [[Core Concepts|Architecture--Core-Concepts]] — How algorithms affect performance
 
-- [SpectorIndex Architecture](../deep-dives/spector-index-architecture.md) — IVF-HNSW-SVASQ design and tuning
+- [[SpectorIndex Architecture|Deep-Dives--Spector-Index-Architecture]] — IVF-HNSW-SVASQ design and tuning
 
-- [Large-Scale Benchmarks](../deep-dives/real-embedding-benchmarks.md) — Empirical sweeps for real embeddings and shard promotions
+- [[Large-Scale Benchmarks|Deep-Dives--Real-Embedding-Benchmarks]] — Empirical sweeps for real embeddings and shard promotions
 
-- [SVASQ Quantization](../deep-dives/svasq-deep-dive.md) — How SVASQ compression works
+- [[SVASQ Quantization|Deep-Dives--Svasq-Deep-Dive]] — How SVASQ compression works
 
-- [GPU Acceleration](../architecture/gpu-acceleration.md) — GPU-specific performance
+- [[GPU Acceleration|Architecture--Gpu-Acceleration]] — GPU-specific performance
 
-- [Distributed Mode](../architecture/distributed-mode.md) — Scaling across nodes
+- [[Distributed Mode|Architecture--Distributed-Mode]] — Scaling across nodes

@@ -43,7 +43,7 @@ classDiagram
 
 ### V1 — Core Layout (32 bytes)
 
-The original layout, still supported for backward compatibility. Contains all fields required for the [6-Phase Scoring Pipeline](scoring-pipeline.md).
+The original layout, still supported for backward compatibility. Contains all fields required for the [[6-Phase Scoring Pipeline|Memory--Scoring-Pipeline]].
 
 ```
  Offset   Size   Field             Description
@@ -65,7 +65,7 @@ The original layout, still supported for backward compatibility. Contains all fi
 
 ### V2 — Extended Layout (48 bytes)
 
-Adds **arousal** and **storage strength** for emotional modulation and the future [Two-Factor Memory Strength](../labs/roadmap.md#two-factor-memory-strength-bjork-bjork-1992) model.
+Adds **arousal** and **storage strength** for emotional modulation and the future [[Two-Factor Memory Strength|Labs--Roadmap#two-factor-memory-strength-bjork-bjork-1992]] model.
 
 ```
  Offset   Size   Field             Description
@@ -85,7 +85,7 @@ Adds **arousal** and **storage strength** for emotional modulation and the futur
 | Field | Type | Range | Purpose |
 |:---|:---|:---|:---|
 | `arousal` | unsigned byte | 0 (calm) – 255 (extreme) | Modulates decay curve — high-arousal memories resist forgetting |
-| `storage_strength` | float | 0.0 – 5.0 | Two-Factor model durability (default: 1.0). Reserved for [Labs](../labs/roadmap.md) |
+| `storage_strength` | float | 0.0 – 5.0 | Two-Factor model durability (default: 1.0). Reserved for [[Labs|Labs--Roadmap]] |
 
 ### V3 — Full Cache-Line Layout (64 bytes) ⭐ Default
 
@@ -469,7 +469,7 @@ float baseScore = alpha * similarity + beta * importance * decay;
 
 ## Next Steps
 
-- :material-head-cog: [**Dopamine — Surprise Detection**](dopamine.md) — auto-importance scoring
-- :material-brain: [**Cortex — Tier Stores**](cortex.md) — the 4-tier architecture
-- :material-lightning-bolt: [**6-Phase Scoring Pipeline**](scoring-pipeline.md) — how scoring uses the header
-- :material-flask: [**Labs — Research Roadmap**](../labs/roadmap.md) — Two-Factor Memory, Dynamic Quantization
+- :material-head-cog: [[**Dopamine — Surprise Detection**|Memory--Dopamine]] — auto-importance scoring
+- :material-brain: [[**Cortex — Tier Stores**|Memory--Cortex]] — the 4-tier architecture
+- :material-lightning-bolt: [[**6-Phase Scoring Pipeline**|Memory--Scoring-Pipeline]] — how scoring uses the header
+- :material-flask: [[**Labs — Research Roadmap**|Labs--Roadmap]] — Two-Factor Memory, Dynamic Quantization

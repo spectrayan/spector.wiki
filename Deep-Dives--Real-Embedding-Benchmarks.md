@@ -141,7 +141,7 @@ Based on the empirical sweeps above, we recommend the following tuning strategie
 
 ## 🔗 Related Pages
 
-- [SVASQ Deep Dive](svasq-deep-dive.md) — The mathematics behind FWHT and affine quantization.
-- [SpectorIndex Architecture](spector-index-architecture.md) — The multi-level adaptive IVF-HNSW shard strategy.
-- [Spector + SVASQ Whitepaper](svasq-spectorindex-whitepaper.md) — Formal academic whitepaper detailing Spector's mathematical properties.
-- [Performance Tuning Guide](../operations/performance-tuning.md) — Fine-tuning system, SIMD, and index settings.
+- [[SVASQ Deep Dive|Deep-Dives--Svasq-Deep-Dive]] — The mathematics behind FWHT and affine quantization.
+- [[SpectorIndex Architecture|Deep-Dives--Spector-Index-Architecture]] — The multi-level adaptive IVF-HNSW shard strategy.
+- [[Spector + SVASQ Whitepaper|Deep-Dives--Svasq-Spectorindex-Whitepaper]] — Formal academic whitepaper detailing Spector's mathematical properties.
+- [[Performance Tuning Guide|Operations--Performance-Tuning]] — Fine-tuning system, SIMD, and index settings.

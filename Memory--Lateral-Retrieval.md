@@ -19,7 +19,7 @@ But some of the most valuable insights come from **cross-domain connections**:
 
 ### Dual-Heap Architecture
 
-When `lateralMode=true`, the [CognitiveScorer](scoring-pipeline.md) maintains **two priority queues** instead of one:
+When `lateralMode=true`, the [[CognitiveScorer|Memory--Scoring-Pipeline]] maintains **two priority queues** instead of one:
 
 ```mermaid
 flowchart LR

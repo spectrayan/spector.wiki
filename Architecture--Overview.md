@@ -245,7 +245,7 @@ sequenceDiagram
 The MCP path routes through `SpectorRuntime` — the single composition root that holds both the search engine and optional cognitive memory. The MCP server wraps runtime handler calls with JSON-RPC transport. There is **zero network overhead** because everything runs in the same JVM process.
 
 > [!TIP]
-> For full MCP architecture details, tool schemas, and design patterns, see the dedicated [MCP Integration](mcp-integration.md) page.
+> For full MCP architecture details, tool schemas, and design patterns, see the dedicated [[MCP Integration|Architecture--Mcp-Integration]] page.
 
 ---
 
@@ -372,10 +372,10 @@ The `/api/v1/search/stream` endpoint uses Server-Sent Events to emit results pro
 
 ## 🔗 See Also
 
-- [Core Concepts](core-concepts.md) — Algorithms and data structures in detail
+- [[Core Concepts|Architecture--Core-Concepts]] — Algorithms and data structures in detail
 
-- [Distributed Mode](distributed-mode.md) — Multi-node clustering architecture
+- [[Distributed Mode|Architecture--Distributed-Mode]] — Multi-node clustering architecture
 
-- [GPU Acceleration](gpu-acceleration.md) — CUDA kernel integration via Panama
+- [[GPU Acceleration|Architecture--Gpu-Acceleration]] — CUDA kernel integration via Panama
 
-- [Performance Tuning](../operations/performance-tuning.md) — Optimizing for your workload
+- [[Performance Tuning|Operations--Performance-Tuning]] — Optimizing for your workload

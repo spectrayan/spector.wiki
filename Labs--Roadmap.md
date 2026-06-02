@@ -1,10 +1,10 @@
 
 # 🔬 Labs — Experimental Features
 
-> **Status**: Research / Future Work
+> **Status**: Research / Future Work (partially implemented)
 >
-> These features are under active research and planned for implementation
-> in the `labs` branch. They are not yet available in the main release.
+> Some features have graduated from Labs into the main release. Others remain
+> under active research and planned for implementation in the `labs` branch.
 
 ---
 
@@ -18,7 +18,7 @@ Dynamic retrieval tuning via simulated neurotransmitter modulation. Rather than 
 
 The brain's retrieval characteristics aren't fixed — they shift moment-to-moment based on neuromodulatory tone. A developer who just encountered a production outage has elevated norepinephrine, which sharpens recency bias and narrows attention. A developer brainstorming during a design review has elevated serotonin, which broadens associative scope.
 
-Currently, Spector models this via discrete [Cognitive Profiles](../memory/cognitive-profiles.md) (DEBUGGING, EXPLORING, etc.). Neuromodulatory Gain Control would replace discrete switching with **continuous, gradient modulation**.
+Currently, Spector models this via discrete [[Cognitive Profiles|Memory--Cognitive-Profiles]] (DEBUGGING, EXPLORING, etc.). Neuromodulatory Gain Control would replace discrete switching with **continuous, gradient modulation**.
 
 ### Proposed Architecture
 
@@ -167,7 +167,7 @@ A Hebbian-first recall path that bypasses vector similarity entirely. When the a
 
 In executive dysfunction, the prefrontal cortex struggles with **top-down, goal-directed retrieval** — the ability to say "I need to find X" and systematically search for it. However, **bottom-up, associative recall** remains intact — memories surface via association chains rather than directed search.
 
-This is common in ADHD: you can't remember the specific thing you were looking for, but a tangential mention triggers a cascade of related memories. The [STDP infrastructure](../memory/hebbian.md#offheapedgetable--directed-stdp-edges) now makes this possible — directed causal edges encode "thinking about A leads to thinking about B."
+This is common in ADHD: you can't remember the specific thing you were looking for, but a tangential mention triggers a cascade of related memories. The [[STDP infrastructure|Memory--Hebbian#offheapedgetable--directed-stdp-edges]] now makes this possible — directed causal edges encode "thinking about A leads to thinking about B."
 
 ### Proposed Architecture
 
@@ -254,7 +254,10 @@ public List<CognitiveResult> recallAssociative(RecallOptions options) {
 
 ---
 
-## Two-Factor Memory Strength (Bjork & Bjork, 1992)
+## ✅ Two-Factor Memory Strength (Bjork & Bjork, 1992)
+
+> **success:** Graduated to Main Release
+    Implemented in `CognitiveScorer`, `LtpReconsolidationListener`, and `TwoFactorConfig`. Storage strength scoring uses a precomputed 64-entry LUT for `S(t)^0.3` (~50× faster than `Math.pow`).
 
 ### Concept
 
@@ -385,9 +388,14 @@ These need empirical calibration with real agent workloads. The key question: ho
 
 ### Dependencies & Complexity
 
-- **Dependencies:** V2+ header layout (`storage_strength` field) ✅ **Ready** — field exists and is read/written
-- **Complexity:** Medium — formula is simple, calibration is the hard part
-- **Risk:** Miscalibrated S_gain can cause "immortal" memories that never decay
+- **Dependencies:** V2+ header layout (`storage_strength` field) ✅ **Ready**
+- **Complexity:** Medium — ✅ **Implemented**
+- **Implementation details:**
+    - `TwoFactorConfig` record: `sGain=0.1`, `sMax=5.0`, `sExponent=0.3`, `enabled=true`
+    - `CognitiveScorer`: Reads `storageStrength` from V2+ header, applies `fastStorageBoost()` using precomputed 64-entry LUT (linear interpolation, <0.2% error)
+    - `LtpReconsolidationListener`: Updates `storage_strength` on `reinforce()` calls with `ΔS = S_gain × (1 - R(t))`
+    - `RecallOptions`: Includes `TwoFactorConfig` for per-query configuration
+    - `DefaultSpectorMemory.Builder`: Exposes `twoFactorConfig(TwoFactorConfig)` builder method
 
 ---
 
@@ -531,12 +539,12 @@ if (isSQ4(flags)) {
 
 ## Priority Matrix
 
-| Feature | Value | Complexity | Dependencies Ready? | Estimated Effort |
-|:---|:---:|:---:|:---:|:---|
-| Two-Factor Memory (R+S) | 🟢 High | Medium | ✅ | 1-2 weeks |
-| Executive Dysfunction | 🟡 Medium | Medium | ✅ | 1-2 weeks |
-| Neuromodulatory Gain | 🟡 Medium | High | ⏳ | 3-4 weeks |
-| Dynamic Quantization | 🟡 Medium | High | ⏳ | 4-6 weeks |
+| Feature | Value | Complexity | Dependencies Ready? | Estimated Effort | Status |
+|:---|:---:|:---:|:---:|:---|:---:|
+| Two-Factor Memory (R+S) | 🟢 High | Medium | ✅ | 1-2 weeks | ✅ Done |
+| Executive Dysfunction | 🟡 Medium | Medium | ✅ | 1-2 weeks | 🔜 Planned |
+| Neuromodulatory Gain | 🟡 Medium | High | ⏳ | 3-4 weeks | 🔬 Research |
+| Dynamic Quantization | 🟡 Medium | High | ⏳ | 4-6 weeks | 🔬 Research |
 
 ---
 
@@ -544,7 +552,7 @@ if (isSQ4(flags)) {
 
 Labs features are developed on `labs/*` branches and are not merged to `main` until they graduate from experimental status. If you're interested in contributing:
 
-1. Check the [Contributing Guide](../operations/contributing.md)
+1. Check the [[Contributing Guide|Operations--Contributing]]
 2. Open an issue with the `labs` label describing which feature and your proposed approach
 3. Branch from `main` as `labs/feature-name`
 4. Labs branches have relaxed test coverage requirements (60% vs 80% for main)

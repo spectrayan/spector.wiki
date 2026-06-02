@@ -84,5 +84,5 @@ public final class CrdtMergeStrategy {
 
 ## Next Steps
 
-- :material-memory: [**Off-Heap Panama Design**](panama-design.md) — how persistence interacts with mmap
-- :material-brain: [**Architecture**](architecture.md) — system overview
+- :material-memory: [[**Off-Heap Panama Design**|Memory--Panama-Design]] — how persistence interacts with mmap
+- :material-brain: [[**Architecture**|Memory--Architecture]] — system overview

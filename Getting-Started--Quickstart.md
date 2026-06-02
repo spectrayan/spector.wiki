@@ -242,9 +242,9 @@ In just a few minutes, you've:
 
 | What to explore | Page |
 |----------------|------|
-| Full API documentation | [REST API Reference](../api-reference/rest-endpoints.md) |
-| Type-safe Java client | [Java SDK Guide](../sdk-usage/java-client.md) |
-| Tune for your workload | [Configuration Guide](../configuration/parameters.md) |
-| Command-line management | [CLI Reference](../cli-reference/spectorctl.md) |
-| Understand the internals | [Architecture Overview](../architecture/overview.md) |
-| Spring AI integration | [Spring AI Integration](../sdk-usage/spring-ai.md) |
+| Full API documentation | [[REST API Reference|Api-Reference--Rest-Endpoints]] |
+| Type-safe Java client | [[Java SDK Guide|Sdk-Usage--Java-Client]] |
+| Tune for your workload | [[Configuration Guide|Configuration--Parameters]] |
+| Command-line management | [[CLI Reference|Cli-Reference--Spectorctl]] |
+| Understand the internals | [[Architecture Overview|Architecture--Overview]] |
+| Spring AI integration | [[Spring AI Integration|Sdk-Usage--Spring-Ai]] |

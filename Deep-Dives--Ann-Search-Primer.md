@@ -109,7 +109,7 @@ graph TD
 
 **Idea:** Build a navigable graph where each vector is connected to its neighbors. At search time, traverse the graph like walking through a social network.
 
-This is the most important ANN algorithm today. See our [HNSW Deep Dive](hnsw-explained.md) for the full story.
+This is the most important ANN algorithm today. See our [[HNSW Deep Dive|Deep-Dives--Hnsw-Explained]] for the full story.
 
 **Key properties:**
 - **High recall** (95-99%) out of the box
@@ -125,7 +125,7 @@ This is the most important ANN algorithm today. See our [HNSW Deep Dive](hnsw-ex
 
 **Idea:** Use IVF to partition the space, then build a small HNSW graph inside each partition. Best of both worlds.
 
-This is what Spector's flagship **SpectorIndex** implements. See our [SpectorIndex Deep Dive](spector-index-architecture.md) for the full architecture.
+This is what Spector's flagship **SpectorIndex** implements. See our [[SpectorIndex Deep Dive|Deep-Dives--Spector-Index-Architecture]] for the full architecture.
 
 ```mermaid
 graph TD
@@ -238,7 +238,7 @@ How long it takes to index all vectors. Matters for systems with frequent update
 
 ## 🔗 See Also
 
-- [HNSW Explained](hnsw-explained.md) — How the most popular ANN algorithm works, step by step
-- [SpectorIndex Architecture](spector-index-architecture.md) — Spector's IVF-HNSW-SVASQ hybrid index
-- [SVASQ Quantization](svasq-deep-dive.md) — How SVASQ compresses vectors with near-lossless quality
-- [Understanding Quantization](understanding-quantization.md) — All quantization techniques compared
+- [[HNSW Explained|Deep-Dives--Hnsw-Explained]] — How the most popular ANN algorithm works, step by step
+- [[SpectorIndex Architecture|Deep-Dives--Spector-Index-Architecture]] — Spector's IVF-HNSW-SVASQ hybrid index
+- [[SVASQ Quantization|Deep-Dives--Svasq-Deep-Dive]] — How SVASQ compresses vectors with near-lossless quality
+- [[Understanding Quantization|Deep-Dives--Understanding-Quantization]] — All quantization techniques compared

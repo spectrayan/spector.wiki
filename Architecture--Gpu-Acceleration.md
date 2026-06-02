@@ -251,10 +251,10 @@ java --add-modules jdk.incubator.vector \
 
 ## 🔗 See Also
 
-- [Core Concepts](core-concepts.md) — SIMD kernels that GPU extends
+- [[Core Concepts|Architecture--Core-Concepts]] — SIMD kernels that GPU extends
 
-- [Performance Tuning](../operations/performance-tuning.md) — When to use GPU vs CPU
+- [[Performance Tuning|Operations--Performance-Tuning]] — When to use GPU vs CPU
 
-- [Configuration Guide](../configuration/parameters.md) — GPU parameters
+- [[Configuration Guide|Configuration--Parameters]] — GPU parameters
 
-- [Architecture Overview](overview.md) — Where GPU fits in the system
+- [[Architecture Overview|Architecture--Overview]] — Where GPU fits in the system

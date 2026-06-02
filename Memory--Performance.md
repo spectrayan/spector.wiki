@@ -150,6 +150,6 @@ OLLAMA_LIVE=true mvn test -pl spector-memory -Dtest=OllamaRealEmbeddingTest
 
 ## Next Steps
 
-- :material-memory: [**Off-Heap Panama Design**](panama-design.md) — zero-GC architecture
-- :material-lightning-bolt: [**6-Phase Scoring Pipeline**](scoring-pipeline.md) — the SIMD hot-loop
-- :material-brain: [**Architecture**](architecture.md) — system-level design
+- :material-memory: [[**Off-Heap Panama Design**|Memory--Panama-Design]] — zero-GC architecture
+- :material-lightning-bolt: [[**6-Phase Scoring Pipeline**|Memory--Scoring-Pipeline]] — the SIMD hot-loop
+- :material-brain: [[**Architecture**|Memory--Architecture]] — system-level design

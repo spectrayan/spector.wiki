@@ -261,8 +261,8 @@ Use the [Feature Request template](https://github.com/spectrayan/spector/issues/
 
 ## 🔗 See Also
 
-- [Architecture Overview](../architecture/overview.md) — System design
+- [[Architecture Overview|Architecture--Overview]] — System design
 
-- [Core Concepts](../architecture/core-concepts.md) — Algorithms and data structures
+- [[Core Concepts|Architecture--Core-Concepts]] — Algorithms and data structures
 
-- [Performance Tuning](performance-tuning.md) — Benchmark methodology
+- [[Performance Tuning|Operations--Performance-Tuning]] — Benchmark methodology

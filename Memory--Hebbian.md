@@ -305,7 +305,7 @@ Traditional vector search treats each query independently. The 3-layer graph cre
 
 ## Next Steps
 
-- :material-lightning-bolt: [**6-Phase Scoring Pipeline**](scoring-pipeline.md) — the SIMD hot-loop that produces the seed set
-- :material-sleep: [**Habituation — Anti-Filter Bubble**](habituation.md) — preventing repetitive recall
-- :material-head-cog: [**Dopamine — Surprise Detection**](dopamine.md) — auto-importance scoring
-- :material-brain: [**Architecture**](architecture.md) — how graphs fit in the full pipeline
+- :material-lightning-bolt: [[**6-Phase Scoring Pipeline**|Memory--Scoring-Pipeline]] — the SIMD hot-loop that produces the seed set
+- :material-sleep: [[**Habituation — Anti-Filter Bubble**|Memory--Habituation]] — preventing repetitive recall
+- :material-head-cog: [[**Dopamine — Surprise Detection**|Memory--Dopamine]] — auto-importance scoring
+- :material-brain: [[**Architecture**|Memory--Architecture]] — how graphs fit in the full pipeline

@@ -552,12 +552,12 @@ curl -X PUT http://localhost:7070/api/v1/config \
 
 ## 🔗 See Also
 
-- [Core Concepts](../architecture/core-concepts.md) — HNSW, BM25, RRF, and SIMD fundamentals
+- [[Core Concepts|Architecture--Core-Concepts]] — HNSW, BM25, RRF, and SIMD fundamentals
 
-- [Quantization Comparison](quantization-comparison.md) — How different engines approach quantization
+- [[Quantization Comparison|Deep-Dives--Quantization-Comparison]] — How different engines approach quantization
 
-- [Performance Tuning](../operations/performance-tuning.md) — Tuning quantization parameters for your workload
+- [[Performance Tuning|Operations--Performance-Tuning]] — Tuning quantization parameters for your workload
 
-- [Architecture Overview](../architecture/overview.md) — How quantization fits into the storage layer
+- [[Architecture Overview|Architecture--Overview]] — How quantization fits into the storage layer
 
-- [Configuration Guide](../configuration/parameters.md) — All quantization parameters and defaults
+- [[Configuration Guide|Configuration--Parameters]] — All quantization parameters and defaults

@@ -234,6 +234,6 @@ public enum PartitionState {
 
 ## Next Steps
 
-- :material-rocket: [**Getting Started**](getting-started.md) — set up in 5 minutes
-- :material-brain: [**Architecture**](architecture.md) — how it all fits together
-- :material-speedometer: [**Performance**](performance.md) — benchmark results
+- :material-rocket: [[**Getting Started**|Memory--Getting-Started]] — set up in 5 minutes
+- :material-brain: [[**Architecture**|Memory--Architecture]] — how it all fits together
+- :material-speedometer: [[**Performance**|Memory--Performance]] — benchmark results

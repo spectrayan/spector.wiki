@@ -86,7 +86,7 @@ spector:
     persistence-path: .spector/memory
 ```
 
-See the [Configuration Guide](../configuration/parameters.md) for the complete list of settings.
+See the [[Configuration Guide|Configuration--Parameters]] for the complete list of settings.
 
 ### Choosing Dimensions
 
@@ -222,7 +222,7 @@ Once connected, your agent has access to these tools:
 | `working_memory_scratchpad` | Quick-write to working memory |
 
 > [!NOTE]
-> For full tool schemas and parameter details, see the [MCP Integration Architecture](../architecture/mcp-integration.md#tool-reference) page.
+> For full tool schemas and parameter details, see the [[MCP Integration Architecture|Architecture--Mcp-Integration#tool-reference]] page.
 
 ---
 
@@ -296,6 +296,6 @@ That's it — the tool is automatically available to all connected agents.
 
 ## See Also
 
-- [MCP Integration Architecture](../architecture/mcp-integration.md) — Module structure, data flow, and performance analysis
-- [Architecture Overview](../architecture/overview.md) — Full system architecture
-- [REST API Reference](../api-reference/rest-endpoints.md) — Alternative HTTP interface
+- [[MCP Integration Architecture|Architecture--Mcp-Integration]] — Module structure, data flow, and performance analysis
+- [[Architecture Overview|Architecture--Overview]] — Full system architecture
+- [[REST API Reference|Api-Reference--Rest-Endpoints]] — Alternative HTTP interface

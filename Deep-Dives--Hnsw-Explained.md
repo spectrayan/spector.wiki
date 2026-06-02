@@ -258,13 +258,13 @@ The flagship `SpectorIndex` (IVF-HNSW-SVASQ) uses HNSW graphs inside large IVF s
 - Shards above 20,000 vectors: automatically promoted to HNSW with SVASQ quantization
 - This **adaptive** approach avoids HNSW's overhead for small partitions while exploiting its efficiency for large ones
 
-See [SpectorIndex Architecture](spector-index-architecture.md) for the full design.
+See [[SpectorIndex Architecture|Deep-Dives--Spector-Index-Architecture]] for the full design.
 
 ---
 
 ## 📖 Further Reading
 
 - **Original Paper:** Malkov & Yashunin, ["Efficient and robust approximate nearest neighbor using Hierarchical Navigable Small World graphs"](https://arxiv.org/abs/1603.09320) (2016)
-- [ANN Search Primer](ann-search-primer.md) — Overview of all ANN algorithm families
-- [SpectorIndex Architecture](spector-index-architecture.md) — How HNSW fits into the IVF-HNSW-SVASQ design
-- [Performance Tuning](../operations/performance-tuning.md) — Tuning `M`, `efConstruction`, and `efSearch` in Spector
+- [[ANN Search Primer|Deep-Dives--Ann-Search-Primer]] — Overview of all ANN algorithm families
+- [[SpectorIndex Architecture|Deep-Dives--Spector-Index-Architecture]] — How HNSW fits into the IVF-HNSW-SVASQ design
+- [[Performance Tuning|Operations--Performance-Tuning]] — Tuning `M`, `efConstruction`, and `efSearch` in Spector

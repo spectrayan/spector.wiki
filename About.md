@@ -102,7 +102,7 @@ Unlike most vector databases that rely on C++, Rust, or Python bindings, Spector
 | nCentroids=128, nProbe=16 | **1.26 ms** | 792 QPS | **1.0000** |
 
 > [!NOTE]
-> SpectorIndex achieves **perfect recall while searching only 3.1% of the data** (nProbe=4 out of 128 centroids). Ingestion is 28–160× faster than standalone HNSW. Numbers measured on 24-core x86, AVX2, Java 25, ZGC with Qwen3-embedding real vectors. For comprehensive, multi-centroid sweeps and adaptive HNSW shard promotion benchmarks, see the dedicated [Large-Scale Real-Embedding Benchmarks page](deep-dives/real-embedding-benchmarks.md).
+> SpectorIndex achieves **perfect recall while searching only 3.1% of the data** (nProbe=4 out of 128 centroids). Ingestion is 28–160× faster than standalone HNSW. Numbers measured on 24-core x86, AVX2, Java 25, ZGC with Qwen3-embedding real vectors. For comprehensive, multi-centroid sweeps and adaptive HNSW shard promotion benchmarks, see the dedicated [[Large-Scale Real-Embedding Benchmarks page|Deep-Dives--Real-Embedding-Benchmarks]].
 
 ### 🏠 Dual Deployment Modes
 
@@ -119,7 +119,7 @@ Spector offers two quantization paths:
 - **IVF-PQ (Product Quantization):** Provides **32× memory compression** for billion-scale datasets.
 
 > [!IMPORTANT]
-> SVASQ gives INT8 the precision of INT12–16 by rotating vectors before quantization. See the [SVASQ Deep Dive](deep-dives/svasq-deep-dive.md) for the full theory.
+> SVASQ gives INT8 the precision of INT12–16 by rotating vectors before quantization. See the [[SVASQ Deep Dive|Deep-Dives--Svasq-Deep-Dive]] for the full theory.
 
 ---
 
@@ -209,12 +209,12 @@ Drop Spector into existing Java applications without infrastructure changes. Per
 
 ## 🚀 Next Steps
 
-- [Getting Started](getting-started/quickstart.md) — Build and run your first search in 5 minutes
+- [[Getting Started|Getting-Started--Quickstart]] — Build and run your first search in 5 minutes
 
-- [MCP Server Guide](sdk-usage/mcp-server.md) — Connect an AI agent in 3 steps
+- [[MCP Server Guide|Sdk-Usage--Mcp-Server]] — Connect an AI agent in 3 steps
 
-- [Architecture Overview](architecture/overview.md) — Understand how it works under the hood
+- [[Architecture Overview|Architecture--Overview]] — Understand how it works under the hood
 
-- [REST API Reference](api-reference/rest-endpoints.md) — Full API documentation
+- [[REST API Reference|Api-Reference--Rest-Endpoints]] — Full API documentation
 
-- [Core Concepts](architecture/core-concepts.md) — Deep dive into the algorithms
+- [[Core Concepts|Architecture--Core-Concepts]] — Deep dive into the algorithms

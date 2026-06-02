@@ -299,6 +299,6 @@ graph LR
 
 ## See Also
 
-- [MCP Server Usage Guide](../sdk-usage/mcp-server.md) — Practical setup for Claude Desktop, Cursor, and custom agents
-- [Architecture Overview](overview.md) — Full system architecture
-- [Core Concepts](core-concepts.md) — HNSW, BM25, RRF deep-dives
+- [[MCP Server Usage Guide|Sdk-Usage--Mcp-Server]] — Practical setup for Claude Desktop, Cursor, and custom agents
+- [[Architecture Overview|Architecture--Overview]] — Full system architecture
+- [[Core Concepts|Architecture--Core-Concepts]] — HNSW, BM25, RRF deep-dives

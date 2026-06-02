@@ -267,10 +267,10 @@ var config = SpectorConfig.DEFAULT
 
 ## 🔗 See Also
 
-- [Performance Tuning](../operations/performance-tuning.md) — Benchmarks and optimization strategies
+- [[Performance Tuning|Operations--Performance-Tuning]] — Benchmarks and optimization strategies
 
-- [Architecture Overview](../architecture/overview.md) — How configuration affects system behavior
+- [[Architecture Overview|Architecture--Overview]] — How configuration affects system behavior
 
-- [Distributed Mode](../architecture/distributed-mode.md) — Cluster-specific configuration
+- [[Distributed Mode|Architecture--Distributed-Mode]] — Cluster-specific configuration
 
-- [GPU Acceleration](../architecture/gpu-acceleration.md) — GPU setup requirements
+- [[GPU Acceleration|Architecture--Gpu-Acceleration]] — GPU setup requirements

@@ -130,6 +130,6 @@ This costs exactly **1 byte per memory** — negligible overhead for a powerful 
 
 ## Next Steps
 
-- :material-link: [**Hebbian — Association Learning**](hebbian.md) — "neurons that fire together wire together"
-- :material-head-cog: [**Dopamine — Surprise Detection**](dopamine.md) — auto-importance scoring
-- :material-lightning-bolt: [**6-Phase Scoring Pipeline**](scoring-pipeline.md) — where valence filtering happens
+- :material-link: [[**Hebbian — Association Learning**|Memory--Hebbian]] — "neurons that fire together wire together"
+- :material-head-cog: [[**Dopamine — Surprise Detection**|Memory--Dopamine]] — auto-importance scoring
+- :material-lightning-bolt: [[**6-Phase Scoring Pipeline**|Memory--Scoring-Pipeline]] — where valence filtering happens

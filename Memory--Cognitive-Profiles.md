@@ -32,13 +32,13 @@ A profile sets α, β, and optional modifiers (hyperfocus boost, lateral mode, e
 
 ### Advanced Profiles — Neurodivergent
 
-These profiles go beyond α/β tuning — they activate specialized scoring mechanics in the [6-Phase Pipeline](scoring-pipeline.md) and model specific neurocognitive patterns.
+These profiles go beyond α/β tuning — they activate specialized scoring mechanics in the [[6-Phase Pipeline|Memory--Scoring-Pipeline]] and model specific neurocognitive patterns.
 
 | Profile | α | β | Biological Analog | Special Mechanics |
 |:---|:---:|:---:|:---|:---|
-| `HYPERFOCUS` | 1.0 | 0.0 | Monotropism | [Focus Mode](focus-mode.md) — Zero decay, strict tag gate, boost multiplier |
-| `SYSTEMATIZER` | 0.3 | 0.7 | Bottom-up processing (autism) | [Systemizer](focus-mode.md#systemizer) — Pins source episodes during consolidation |
-| `DIVERGENT` | 0.8 | 0.2 | Reduced Latent Inhibition (ADHD) | [Explorer](lateral-retrieval.md) — Lateral cross-domain retrieval |
+| `HYPERFOCUS` | 1.0 | 0.0 | Monotropism | [[Focus Mode|Memory--Focus-Mode]] — Zero decay, strict tag gate, boost multiplier |
+| `SYSTEMATIZER` | 0.3 | 0.7 | Bottom-up processing (autism) | [[Systemizer|Memory--Focus-Mode#systemizer]] — Pins source episodes during consolidation |
+| `DIVERGENT` | 0.8 | 0.2 | Reduced Latent Inhibition (ADHD) | [[Explorer|Memory--Lateral-Retrieval]] — Lateral cross-domain retrieval |
 | `PARANOID_SENTINEL` | 0.2 | 0.8 | Amygdala threat-detection | Negative-only valence, mood-congruent threat recall |
 | `THE_EXECUTOR` | 0.3 | 0.7 | Prefrontal executive function | Heaviside Cliff (strictness=10.0), no lateral retrieval |
 | `HIGHLY_SENSITIVE` | 0.7 | 0.3 | Sensory Processing Sensitivity | Low flashbulb threshold, strong lateral inhibition |
@@ -258,9 +258,9 @@ for (CognitiveResult r : results) {
 
 ## What's Next
 
-- [Focus Mode](focus-mode.md) — Deep dive on HYPERFOCUS and SYSTEMATIZER
-- [Explorer — Lateral Retrieval](lateral-retrieval.md) — Cross-domain dual-heap mechanics
-- [Importance Fusion (ICNU)](importance-fusion.md) — Sigmoid-gated importance with dopaminergic I×N interaction
-- [Synapse — Tags & Scoring](synapse.md) — Versioned header layouts (V1/V2/V3) and arousal-modulated decay
-- [Hebbian — Association Learning](hebbian.md) — STDP with directed causal edges
-- [Labs — Research Roadmap](../labs/roadmap.md) — Neuromodulatory Gain, Executive Dysfunction Profile
+- [[Focus Mode|Memory--Focus-Mode]] — Deep dive on HYPERFOCUS and SYSTEMATIZER
+- [[Explorer — Lateral Retrieval|Memory--Lateral-Retrieval]] — Cross-domain dual-heap mechanics
+- [[Importance Fusion (ICNU)|Memory--Importance-Fusion]] — Sigmoid-gated importance with dopaminergic I×N interaction
+- [[Synapse — Tags & Scoring|Memory--Synapse]] — Versioned header layouts (V1/V2/V3) and arousal-modulated decay
+- [[Hebbian — Association Learning|Memory--Hebbian]] — STDP with directed causal edges
+- [[Labs — Research Roadmap|Labs--Roadmap]] — Neuromodulatory Gain, Executive Dysfunction Profile

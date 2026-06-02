@@ -200,10 +200,10 @@ This means:
 ## 🔗 See Also
 
 
-- [Understanding Quantization](understanding-quantization.md) — Quantization theory and tradeoffs
+- [[Understanding Quantization|Deep-Dives--Understanding-Quantization]] — Quantization theory and tradeoffs
 
-- [Quantization Comparison](quantization-comparison.md) — Benchmarks across all modes
+- [[Quantization Comparison|Deep-Dives--Quantization-Comparison]] — Benchmarks across all modes
 
-- [Architecture Overview](../architecture/overview.md) — How quantization fits in the stack
+- [[Architecture Overview|Architecture--Overview]] — How quantization fits in the stack
 
-- [Configuration Guide](../configuration/parameters.md) — Setting quantization parameters
+- [[Configuration Guide|Configuration--Parameters]] — Setting quantization parameters

@@ -551,7 +551,7 @@ Planned implementations:
 
 ## Next Steps
 
-- :material-memory: [**Off-Heap Panama Design**](panama-design.md) — how mmap partitions store cognitive records
-- :material-sleep: [**Hippocampus — Sleep Consolidation**](hippocampus.md) — the consolidation daemon that triggers snapshot + truncation
-- :material-brain: [**Architecture**](architecture.md) — system overview
-- :material-lightning-bolt: [**Synapse — Tags & Scoring**](synapse.md) — the synaptic header that WAL events serialize
+- :material-memory: [[**Off-Heap Panama Design**|Memory--Panama-Design]] — how mmap partitions store cognitive records
+- :material-sleep: [[**Hippocampus — Sleep Consolidation**|Memory--Hippocampus]] — the consolidation daemon that triggers snapshot + truncation
+- :material-brain: [[**Architecture**|Memory--Architecture]] — system overview
+- :material-lightning-bolt: [[**Synapse — Tags & Scoring**|Memory--Synapse]] — the synaptic header that WAL events serialize

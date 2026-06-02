@@ -30,6 +30,12 @@ graph LR
         memory["spector-memory<br/><i>Cognitive memory 🧠</i>"]
     end
 
+    subgraph "📡 Observability"
+        events["spector-events<br/><i>Telemetry event bus</i>"]
+        metrics["spector-metrics<br/><i>Micrometer + TelemetryBus</i>"]
+        cortex["spector-cortex<br/><i>Neural dashboard (Angular)</i>"]
+    end
+
     subgraph "🌐 Runtime & Interfaces"
         runtime["spector-runtime<br/><i>Composition root</i>"]
         node["spector-node<br/><i>Armeria: REST + gRPC + SSE</i>"]
@@ -40,7 +46,6 @@ graph LR
     end
 
     subgraph "📦 Distribution"
-        metrics["spector-metrics<br/><i>Prometheus + JVM</i>"]
         bench["spector-bench<br/><i>JMH benchmarks</i>"]
         dist["spector-dist<br/><i>Fat JAR</i>"]
     end
@@ -55,6 +60,7 @@ graph TD
     node["🌐 node"] --> runtime["⚡ runtime"]
     node --> mcp["🤖 mcp"]
     node --> metrics["📈 metrics"]
+    node --> events["📡 events"]
     mcp --> runtime
     mcp --> ingestion["📥 ingestion"]
     cli["🖥️ cli"] --> runtime
@@ -80,6 +86,11 @@ graph TD
 
     metrics --> engine
     metrics --> memory
+    metrics --> events
+
+    events --> commons["📄 commons"]
+
+    cortex["🧠 cortex"] -.->|SSE| node
 
     ingestion --> config["⚙️ config"]
     ingestion --> embedapi
@@ -96,7 +107,7 @@ graph TD
     storage --> core
     config --> core
 
-    embedapi --> commons["📄 commons"]
+    embedapi --> commons
     gpu --> core
     gpu --> storage
 
@@ -111,7 +122,7 @@ graph TD
     bench --> memory
 ```
 
-> **Legend:** Solid arrows = compile dependency. Dotted arrow (`gpu`) = optional dependency.
+> **Legend:** Solid arrows = compile dependency. Dotted arrows = optional/runtime dependency (`gpu` = optional Maven dep, `cortex` = connects via SSE at runtime).
 
 > **important:** Architecture
     `spector-ingestion` defines the `IngestionPipeline` and `IngestionTarget` interface. Both `spector-engine` and `spector-memory` depend on it to implement their `IngestionTarget`. `spector-memory` is fully independent of `spector-engine` — they are peers, wired together only at the `SpectorRuntime` composition root.
@@ -159,55 +170,57 @@ graph TD
 
 | Module | Description |
 |:---|:---|
-| [spector-commons](spector-commons.md) | Shared utilities — concurrent primitives, I/O helpers |
-| [spector-core](spector-core.md) | Core abstractions — quantization, SIMD, similarity functions |
-| [spector-config](spector-config.md) | Configuration — `SpectorProperties`, `SpectorConfigFactory`, YAML loading |
-| [spector-storage](spector-storage.md) | Persistent storage — memory-mapped files, arena management |
+| [[spector-commons|Modules--Spector-Commons]] | Shared utilities — concurrent primitives, I/O helpers |
+| [[spector-core|Modules--Spector-Core]] | Core abstractions — quantization, SIMD, similarity functions |
+| [[spector-config|Modules--Spector-Config]] | Configuration — `SpectorProperties`, `SpectorConfigFactory`, YAML loading |
+| [[spector-storage|Modules--Spector-Storage]] | Persistent storage — memory-mapped files, arena management |
 
 ### Embedding Layer
 
 | Module | Description |
 |:---|:---|
-| [spector-embed-api](spector-embed-api.md) | Embedding provider SPI — model-agnostic interface |
-| [spector-embed-ollama](spector-embed-ollama.md) | Ollama embedding implementation |
+| [[spector-embed-api|Modules--Spector-Embed-Api]] | Embedding provider SPI — model-agnostic interface |
+| [[spector-embed-ollama|Modules--Spector-Embed-Ollama]] | Ollama embedding implementation |
 
 ### Search Layer
 
 | Module | Description |
 |:---|:---|
-| [spector-index](spector-index.md) | Vector indexing — HNSW, IVF, brute-force |
-| [spector-query](spector-query.md) | Query processing — parsing, planning, execution |
-| [spector-gpu](spector-gpu.md) | GPU acceleration — Panama FFM bindings |
+| [[spector-index|Modules--Spector-Index]] | Vector indexing — HNSW, IVF, brute-force |
+| [[spector-query|Modules--Spector-Query]] | Query processing — parsing, planning, execution |
+| [[spector-gpu|Modules--Spector-Gpu]] | GPU acceleration — Panama FFM bindings |
 
 ### Intelligence Layer
 
 | Module | Description |
 |:---|:---|
-| [spector-rag](spector-rag.md) | RAG pipeline — retrieval-augmented generation |
-| [spector-engine](spector-engine.md) | Search engine — orchestrates index + RAG + storage |
-| [spector-ingestion](spector-ingestion.md) | Unified ingestion pipeline — `IngestionPipeline` (builder), `IngestionTarget` interface, `FileDiscoveryService` |
-| [spector-memory](spector-memory.md) | Cognitive memory — biologically-inspired agent memory |
+| [[spector-rag|Modules--Spector-Rag]] | RAG pipeline — retrieval-augmented generation |
+| [[spector-engine|Modules--Spector-Engine]] | Search engine — orchestrates index + RAG + storage |
+| [[spector-ingestion|Modules--Spector-Ingestion]] | Unified ingestion pipeline — `IngestionPipeline` (builder), `IngestionTarget` interface, `FileDiscoveryService` |
+| [[spector-memory|Modules--Spector-Memory]] | Cognitive memory — biologically-inspired agent memory |
 
 ### Runtime Layer
 
 | Module | Description |
 |:---|:---|
-| [spector-runtime](spector-runtime.md) | Composition root — wires engine + memory + ingestion pipeline, exposes `SearchHandler` and `IngestionHandler` |
-| [spector-mcp](spector-mcp.md) | MCP server — Model Context Protocol integration via stdio |
-| [spector-node](spector-node.md) | Unified node — Armeria HTTP REST + gRPC + SSE events + cluster coordination |
+| [[spector-runtime|Modules--Spector-Runtime]] | Composition root — wires engine + memory + ingestion pipeline, exposes `SearchHandler` and `IngestionHandler` |
+| [[spector-mcp|Modules--Spector-Mcp]] | MCP server — Model Context Protocol integration via stdio |
+| [[spector-node|Modules--Spector-Node]] | Unified node — Armeria HTTP REST + gRPC + SSE events + cluster coordination |
 
 ### Client Layer
 
 | Module | Description |
 |:---|:---|
-| [spector-cli](spector-cli.md) | CLI tool — `spectorctl` with remote (HTTP) and local batch (runtime) modes |
-| [spector-client](spector-client.md) | Java client — programmatic HTTP API access |
-| [spector-spring](spector-spring.md) | Spring AI integration — auto-configuration |
+| [[spector-cli|Modules--Spector-Cli]] | CLI tool — `spectorctl` with remote (HTTP) and local batch (runtime) modes |
+| [[spector-client|Modules--Spector-Client]] | Java client — programmatic HTTP API access |
+| [[spector-spring|Modules--Spector-Spring]] | Spring AI integration — auto-configuration |
 
 ### Infrastructure
 
 | Module | Description |
 |:---|:---|
-| [spector-metrics](spector-metrics.md) | Metrics — Prometheus + JVM instrumentation |
-| [spector-bench](spector-bench.md) | Benchmarks — JMH performance testing |
-| [spector-dist](spector-dist.md) | Distribution — single fat JAR packaging |
+| [[spector-events|Modules--Spector-Events]] | Telemetry — decoupled event bus (`TelemetryBus`, `TelemetryScope`, 12 event types) |
+| [[spector-metrics|Modules--Spector-Metrics]] | Metrics — Micrometer + TelemetryBus instrumentation |
+| [[spector-cortex|Modules--Spector-Cortex]] | Dashboard — Angular 21 real-time neural visualization (10+ cards, THREE.js + Canvas 2D) |
+| [[spector-bench|Modules--Spector-Bench]] | Benchmarks — JMH performance testing |
+| [[spector-dist|Modules--Spector-Dist]] | Distribution — single fat JAR packaging |

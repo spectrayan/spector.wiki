@@ -277,10 +277,10 @@ public class SpectorExample {
 
 ## 🔗 See Also
 
-- [REST API Reference](../api-reference/rest-endpoints.md) — Underlying API endpoints
+- [[REST API Reference|Api-Reference--Rest-Endpoints]] — Underlying API endpoints
 
-- [Spring AI Integration](spring-ai.md) — Spring AI VectorStore adapter
+- [[Spring AI Integration|Sdk-Usage--Spring-Ai]] — Spring AI VectorStore adapter
 
-- [Configuration Guide](../configuration/parameters.md) — All engine parameters
+- [[Configuration Guide|Configuration--Parameters]] — All engine parameters
 
-- [Getting Started](../getting-started/quickstart.md) — Quick start guide
+- [[Getting Started|Getting-Started--Quickstart]] — Quick start guide

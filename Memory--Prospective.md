@@ -90,5 +90,5 @@ for (Reminder r : dueReminders) {
 
 ## Next Steps
 
-- :material-mirror: [**Metamemory — Self-Reflection**](metamemory.md) — memory health analytics
-- :material-lightning-bolt: [**6-Phase Scoring Pipeline**](scoring-pipeline.md) — the full recall flow
+- :material-mirror: [[**Metamemory — Self-Reflection**|Memory--Metamemory]] — memory health analytics
+- :material-lightning-bolt: [[**6-Phase Scoring Pipeline**|Memory--Scoring-Pipeline]] — the full recall flow

@@ -246,8 +246,8 @@ graph TD
 
 ## 🔗 See Also
 
-- [Architecture Overview](overview.md) — Overall system architecture
+- [[Architecture Overview|Architecture--Overview]] — Overall system architecture
 
-- [Configuration Guide](../configuration/parameters.md) — Cluster parameters
+- [[Configuration Guide|Configuration--Parameters]] — Cluster parameters
 
-- [Performance Tuning](../operations/performance-tuning.md) — Optimizing distributed performance
+- [[Performance Tuning|Operations--Performance-Tuning]] — Optimizing distributed performance

@@ -68,5 +68,5 @@ Deduplication runs during the ingestion pipeline **after embedding but before wr
 
 ## Next Steps
 
-- :material-clock: [**Prospective — Future Intents**](prospective.md) — time-triggered reminders
-- :material-brain: [**Architecture**](architecture.md) — where deduplication fits in the pipeline
+- :material-clock: [[**Prospective — Future Intents**|Memory--Prospective]] — time-triggered reminders
+- :material-brain: [[**Architecture**|Memory--Architecture]] — where deduplication fits in the pipeline

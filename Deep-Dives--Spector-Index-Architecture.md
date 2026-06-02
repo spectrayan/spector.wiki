@@ -272,9 +272,9 @@ When combining FWHT with IVF, the order matters:
 
 ## 🔗 See Also
 
-- [Large-Scale Benchmarks](real-embedding-benchmarks.md) — Empirical sweeps for real embeddings and HNSW shard promotions.
-- [SVASQ Deep Dive](svasq-deep-dive.md) — How SVASQ quantization works in detail
-- [HNSW Explained](hnsw-explained.md) — How the graph search algorithm works
-- [ANN Search Primer](ann-search-primer.md) — Overview of all ANN algorithm families
-- [SVASQ + SpectorIndex Whitepaper](svasq-spectorindex-whitepaper.md) — Academic treatment
-- [Performance Tuning](../operations/performance-tuning.md) — Practical tuning advice
+- [[Large-Scale Benchmarks|Deep-Dives--Real-Embedding-Benchmarks]] — Empirical sweeps for real embeddings and HNSW shard promotions.
+- [[SVASQ Deep Dive|Deep-Dives--Svasq-Deep-Dive]] — How SVASQ quantization works in detail
+- [[HNSW Explained|Deep-Dives--Hnsw-Explained]] — How the graph search algorithm works
+- [[ANN Search Primer|Deep-Dives--Ann-Search-Primer]] — Overview of all ANN algorithm families
+- [[SVASQ + SpectorIndex Whitepaper|Deep-Dives--Svasq-Spectorindex-Whitepaper]] — Academic treatment
+- [[Performance Tuning|Operations--Performance-Tuning]] — Practical tuning advice

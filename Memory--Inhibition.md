@@ -141,6 +141,6 @@ graph TB
 
 ## Next Steps
 
-- :material-speedometer: [**Performance**](performance.md) — benchmark results and optimization techniques
-- :material-sleep: [**Habituation — Anti-Filter Bubble**](habituation.md) — automatic score attenuation
-- :material-brain: [**Architecture**](architecture.md) — where suppression fits in the pipeline
+- :material-speedometer: [[**Performance**|Memory--Performance]] — benchmark results and optimization techniques
+- :material-sleep: [[**Habituation — Anti-Filter Bubble**|Memory--Habituation]] — automatic score attenuation
+- :material-brain: [[**Architecture**|Memory--Architecture]] — where suppression fits in the pipeline

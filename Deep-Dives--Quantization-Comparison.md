@@ -257,10 +257,10 @@ Which quantization methods are available in each engine:
 
 ## 🔗 See Also
 
-- [Understanding Quantization](understanding-quantization.md) — Quantization from first principles
+- [[Understanding Quantization|Deep-Dives--Understanding-Quantization]] — Quantization from first principles
 
-- [Core Concepts](../architecture/core-concepts.md) — HNSW, IVF-PQ, BM25, and SIMD fundamentals
+- [[Core Concepts|Architecture--Core-Concepts]] — HNSW, IVF-PQ, BM25, and SIMD fundamentals
 
-- [Performance Tuning](../operations/performance-tuning.md) — How to tune nprobe, subspaces, and other parameters
+- [[Performance Tuning|Operations--Performance-Tuning]] — How to tune nprobe, subspaces, and other parameters
 
-- [Architecture Overview](../architecture/overview.md) — How Spector's storage layer is designed
+- [[Architecture Overview|Architecture--Overview]] — How Spector's storage layer is designed

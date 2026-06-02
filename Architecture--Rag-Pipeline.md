@@ -288,18 +288,18 @@ Answer:"""
 ```
 
 > [!TIP]
-> For Spring AI applications, use the `SpectorRagService` or `QuestionAnswerAdvisor` for automatic context retrieval. See [Spring AI Integration](../sdk-usage/spring-ai.md).
+> For Spring AI applications, use the `SpectorRagService` or `QuestionAnswerAdvisor` for automatic context retrieval. See [[Spring AI Integration|Sdk-Usage--Spring-Ai]].
 
 ---
 
 ## 🔗 See Also
 
-- [Ingestion Pipeline](ingestion-pipeline.md) — Document ingestion module
+- [[Ingestion Pipeline|Architecture--Ingestion-Pipeline]] — Document ingestion module
 
-- [Spring AI Integration](../sdk-usage/spring-ai.md) — Spring AI RAG service
+- [[Spring AI Integration|Sdk-Usage--Spring-Ai]] — Spring AI RAG service
 
-- [REST API Reference](../api-reference/rest-endpoints.md) — RAG endpoint details
+- [[REST API Reference|Api-Reference--Rest-Endpoints]] — RAG endpoint details
 
-- [Core Concepts](core-concepts.md) — Algorithms used in retrieval
+- [[Core Concepts|Architecture--Core-Concepts]] — Algorithms used in retrieval
 
-- [Configuration Guide](../configuration/parameters.md) — RAG pipeline parameters
+- [[Configuration Guide|Configuration--Parameters]] — RAG pipeline parameters

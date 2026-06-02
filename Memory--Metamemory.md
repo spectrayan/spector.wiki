@@ -75,5 +75,5 @@ An agent can use metamemory to self-optimize:
 
 ## Next Steps
 
-- :material-sync: [**Sync — Persistence & Replication**](sync.md) — WAL and CRDT merge
-- :material-brain: [**Architecture**](architecture.md) — system overview
+- :material-sync: [[**Sync — Persistence & Replication**|Memory--Sync]] — WAL and CRDT merge
+- :material-brain: [[**Architecture**|Memory--Architecture]] — system overview
