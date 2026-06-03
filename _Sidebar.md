@@ -57,6 +57,7 @@
 - **🧠 Cognitive Memory**
   - [[Overview|Memory]]
   - [[Getting Started|Memory--Getting-Started]]
+  - [[Use Cases & Configuration|Memory--Use-Cases]]
   - **Architecture**
     - [[System Architecture|Memory--Architecture]]
     - [[The 6-Phase Scoring Pipeline|Memory--Scoring-Pipeline]]
