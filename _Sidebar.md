@@ -23,7 +23,7 @@
     - [[Getting Started|Memory--Getting-Started]]
     - [[Use Cases & Configuration|Memory--Use-Cases]]
     - [[API Reference|Memory--Api-Reference]]
-- **Internals**
+- **Technical Reference**
   - **Architecture**
     - [[System Overview|Architecture--Overview]]
     - [[Core Concepts|Architecture--Core-Concepts]]
@@ -43,7 +43,7 @@
     - [[TurboQuant|Deep-Dives--Turbo-Quant]]
     - [[Real-Embedding Benchmarks|Deep-Dives--Real-Embedding-Benchmarks]]
     - [[Whitepaper: SVASQ + SpectorIndex|Deep-Dives--Svasq-Spectorindex-Whitepaper]]
-  - **Memory Internals**
+  - **Cognitive Memory**
     - [[Architecture|Memory--Architecture]]
     - [[The 6-Phase Scoring Pipeline|Memory--Scoring-Pipeline]]
     - **Biological Systems**
