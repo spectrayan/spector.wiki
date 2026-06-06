@@ -65,6 +65,7 @@
       - [[Focus Mode|Memory--Focus-Mode]]
       - [[Explorer — Lateral Retrieval|Memory--Lateral-Retrieval]]
       - [[Importance Fusion (ICNU)|Memory--Importance-Fusion]]
+    - [[Cognitive Evaluation|Memory--Evaluation]]
     - **Deep Dives**
       - [[Performance & SIMD|Memory--Performance]]
       - [[Off-Heap Panama Design|Memory--Panama-Design]]
