@@ -155,5 +155,5 @@ if (flashbulb.isFlashbulb()) {
 ## Next Steps
 
 - :material-emoticon: [[**Amygdala — Emotional Valence**|Memory--Amygdala]] — emotional coloring of memories
-- :material-flash: [[**Synapse — Tags & Scoring**|Memory--Synapse]] — the 32-byte header
+- :material-flash: [[**Synapse — Tags & Scoring**|Memory--Synapse]] — the 64-byte header
 - :material-sleep: [[**Hippocampus — Sleep Consolidation**|Memory--Hippocampus]] — what happens to important memories

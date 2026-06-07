@@ -152,5 +152,5 @@ This can be logged, monitored, or exposed via the `MemoryIntrospector` for obser
 ## Next Steps
 
 - :material-brain: [[**Cortex — Tier Stores**|Memory--Cortex]] — the 4-tier architecture
-- :material-flash: [[**Synapse — Tags & Scoring**|Memory--Synapse]] — the 32-byte header
+- :material-flash: [[**Synapse — Tags & Scoring**|Memory--Synapse]] — the 64-byte header
 - :material-head-cog: [[**Dopamine — Surprise Detection**|Memory--Dopamine]] — auto-importance scoring
