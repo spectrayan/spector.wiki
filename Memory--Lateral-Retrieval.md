@@ -1,3 +1,4 @@
+
 # Explorer — Lateral Retrieval
 
 The **Explorer** profile enables **lateral retrieval** — surfacing memories that are semantically distant from the query but share contextual tags. This is the computational equivalent of divergent thinking: connecting ideas across domains.

@@ -1,3 +1,4 @@
+
 # 🤖 MCP Integration Architecture
 
 > **Spector's built-in Model Context Protocol (MCP) server gives any AI agent instant, in-process access to SIMD-accelerated vector search — with zero network overhead.**

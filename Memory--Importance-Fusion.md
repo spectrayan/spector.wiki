@@ -1,3 +1,4 @@
+
 # Importance Fusion (ICNU)
 
 The **ICNU Importance Fusion** system computes a memory's importance score at ingestion time by blending four signals: **Interest**, **Challenge**, **Novelty**, and **Urgency**.

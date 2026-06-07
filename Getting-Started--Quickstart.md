@@ -1,3 +1,4 @@
+
 # 🚀 Getting Started
 
 > **Go from zero to your first search result in under 5 minutes.** This guide walks you through building Spector from source, starting the server, ingesting documents, and running your first hybrid search.

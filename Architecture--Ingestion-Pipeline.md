@@ -1,3 +1,4 @@
+
 # 📥 Ingestion Pipeline
 
 > **Unified ingestion: document → chunk → embed → target.** A single `IngestionPipeline` with builder configuration handles all ingestion — for both search engine and cognitive memory. The pipeline decides how to process content; the `IngestionTarget` decides where to store it.

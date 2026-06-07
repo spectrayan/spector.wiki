@@ -1,3 +1,4 @@
+
 # Focus Mode
 
 Focus Mode is a specialized cognitive scoring strategy that simulates **sustained attention** — the ability to deeply concentrate on a single topic while filtering out irrelevant information.

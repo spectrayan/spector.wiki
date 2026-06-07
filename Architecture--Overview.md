@@ -1,3 +1,4 @@
+
 # 🏗️ Architecture Overview
 
 > **Spector is a modular, JVM-native AI memory backbone organized as a Maven multi-module project.** This page covers the module structure, dependency graph, data flow, threading model, and memory architecture that make sub-millisecond, agent-native search possible.
