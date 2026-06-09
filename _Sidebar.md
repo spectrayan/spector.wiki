@@ -11,6 +11,7 @@
   - [[Installation|Getting-Started--Installation]]
   - [[MCP Server|Sdk-Usage--Mcp-Server]]
   - [[Java SDK|Sdk-Usage--Java-Client]]
+  - [[Python SDK|Sdk-Usage--Python-Sdk]]
   - [[Spring AI Integration|Sdk-Usage--Spring-Ai]]
   - [[CLI Reference|Cli-Reference--Spectorctl]]
   - [[REST API|Api-Reference--Rest-Endpoints]]
