@@ -35,6 +35,7 @@ Connect AI agents via the **built-in MCP server** (Claude Desktop, Cursor, custo
     | [[Configuration|Configuration--Parameters]] | All parameters with tuning advice |
     | [[REST API Reference|Api-Reference--Rest-Endpoints]] | All endpoints with curl examples |
     | [[Cognitive Memory|Memory]] | Getting started with AI agent memory |
+    | [[Cortex Dashboard|Cortex]] | Real-time neural visualization dashboard |
 
 ### 🧠 I want to understand how it works
 
@@ -44,6 +45,7 @@ Connect AI agents via the **built-in MCP server** (Claude Desktop, Cursor, custo
     | [[Core Concepts|Architecture--Core-Concepts]] | HNSW, IVF-PQ, BM25, RRF, SIMD deep-dives |
     | [[Memory Architecture|Memory--Architecture]] | How cognitive memory works under the hood |
     | [[6-Phase Scoring Pipeline|Memory--Scoring-Pipeline]] | Fused SIMD scoring across memory tiers |
+    | [[Cortex Dashboard|Cortex]] | Watch your AI's brain think — 12+ live panels |
     | [[SVASQ Quantization|Deep-Dives--Svasq-Deep-Dive]] | Our proprietary SIMD-first quantization engine |
     | [[Benchmarks|Deep-Dives--Real-Embedding-Benchmarks]] | Empirical sweeps on 4096-dim embeddings |
 
