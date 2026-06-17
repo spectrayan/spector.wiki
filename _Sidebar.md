@@ -58,6 +58,9 @@
   - [[Performance Tuning|Operations--Performance-Tuning]]
   - [[Test Framework & LLM Judge|Architecture--Test-Framework]]
   - [[JDK API Status|Getting-Started--Jdk-Api-Status]]
+  - **Security & Data**
+    - [[Encryption at Rest|Architecture--Encryption-At-Rest]]
+    - [[Salience & Importance|Architecture--Salience-Importance]]
   - **Deep Dives**
     - [[ANN Search Primer|Deep-Dives--Ann-Search-Primer]]
     - [[HNSW Explained|Deep-Dives--Hnsw-Explained]]
