@@ -54,6 +54,7 @@
   - [[RAG Pipeline|Architecture--Rag-Pipeline]]
   - [[MCP Integration|Architecture--Mcp-Integration]]
   - [[Distributed Mode|Architecture--Distributed-Mode]]
+  - [[Namespace Sharding|Architecture--Namespace-Sharding]]
   - [[GPU Acceleration|Architecture--Gpu-Acceleration]]
   - [[Performance Tuning|Operations--Performance-Tuning]]
   - [[Test Framework & LLM Judge|Architecture--Test-Framework]]
