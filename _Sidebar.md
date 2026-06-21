@@ -28,6 +28,8 @@
     - [[Focus Mode|Memory--Focus-Mode]]
     - [[Explorer — Lateral Retrieval|Memory--Lateral-Retrieval]]
     - [[Importance Fusion (ICNU)|Memory--Importance-Fusion]]
+  - **Salience & Importance**
+    - [[Salience & Persona Profiles|Memory--Salience-Importance]]
   - **Biological Systems**
     - [[Overview|Memory--Biological-Systems]]
     - [[Cortex — Tier Stores|Memory--Cortex]]
@@ -54,6 +56,7 @@
   - [[RAG Pipeline|Architecture--Rag-Pipeline]]
   - [[MCP Integration|Architecture--Mcp-Integration]]
   - [[Distributed Mode|Architecture--Distributed-Mode]]
+  - [[Event Notifications|Architecture--Event-Notifications]]
   - [[Namespace Sharding|Architecture--Namespace-Sharding]]
   - [[GPU Acceleration|Architecture--Gpu-Acceleration]]
   - [[Performance Tuning|Operations--Performance-Tuning]]
@@ -61,7 +64,6 @@
   - [[JDK API Status|Getting-Started--Jdk-Api-Status]]
   - **Security & Data**
     - [[Encryption at Rest|Architecture--Encryption-At-Rest]]
-    - [[Salience & Importance|Architecture--Salience-Importance]]
   - **Deep Dives**
     - [[ANN Search Primer|Deep-Dives--Ann-Search-Primer]]
     - [[HNSW Explained|Deep-Dives--Hnsw-Explained]]
