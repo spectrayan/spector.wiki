@@ -9,6 +9,7 @@
 - **Getting Started**
   - [[Quick Start|Getting-Started--Quickstart]]
   - [[Installation|Getting-Started--Installation]]
+  - [[Developer Guide|Getting-Started--Developer-Guide]]
   - [[MCP Server|Sdk-Usage--Mcp-Server]]
   - [[Java SDK|Sdk-Usage--Java-Client]]
   - [[Python SDK|Sdk-Usage--Python-Sdk]]
