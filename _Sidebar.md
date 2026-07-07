@@ -50,6 +50,9 @@
     - [[Off-Heap Panama Design|Memory--Panama-Design]]
     - [[WAL Design|Memory--Wal-Design]]
   - [[Cognitive Evaluation|Memory--Evaluation]]
+- **Synapse & Cortex**
+  - [[Synapse Overview|Synapse]]
+  - [[Cortex Dashboard & Chat|Cortex]]
 - **Architecture**
   - [[System Overview|Architecture--Overview]]
   - [[Core Concepts|Architecture--Core-Concepts]]
@@ -75,8 +78,6 @@
     - [[TurboQuant|Deep-Dives--Turbo-Quant]]
     - [[Real-Embedding Benchmarks|Deep-Dives--Real-Embedding-Benchmarks]]
     - [[Whitepaper: SVASQ + SpectorIndex|Deep-Dives--Svasq-Spectorindex-Whitepaper]]
-  - **Cortex Dashboard**
-    - [[Overview|Cortex]]
 - **Community**
   - [[Contributing|Operations--Contributing]]
   - [[FAQ|FAQ]]
