@@ -1,1 +1,1 @@
-> *See: spector-spring/README.md*
+> *See: synapse/spector-spring/README.md*

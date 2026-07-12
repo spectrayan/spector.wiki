@@ -63,10 +63,10 @@ Includes a built-in [Model Context Protocol](https://modelcontextprotocol.io/) s
 | Concurrent queries | Limited by Python GIL | **61,000 QPS** † |
 | Dependencies | Python framework stack | **Single JAR** |
 
-† *Measured. See [Benchmarks](../#-benchmarks).*
+† *Measured. See [[Benchmarks|Home#-benchmarks]].*
 
 > [!TIP]
-> See the [MCP Server Guide](../sdk-usage/mcp-server.md) to connect Claude Desktop, Cursor, or any MCP client in minutes.
+> See the [[MCP Server Guide|Sdk-Usage--Mcp-Server]] to connect Claude Desktop, Cursor, or any MCP client in minutes.
 
 ### 📦 Pure Java, Zero Dependencies
 

@@ -1,1 +1,1 @@
-> *See: spector-rag/README.md*
+> *See: memory/spector-rag/README.md*

@@ -1,1 +1,1 @@
-> *See: spector-bench/README.md*
+> *See: bench/spector-bench/README.md*

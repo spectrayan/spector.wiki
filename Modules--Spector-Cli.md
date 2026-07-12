@@ -1,1 +1,1 @@
-> *See: spector-cli/README.md*
+> *See: synapse/spector-cli/README.md*

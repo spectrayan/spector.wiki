@@ -1,1 +1,1 @@
-> *See: spector-gpu/README.md*
+> *See: memory/spector-gpu/README.md*

@@ -1,1 +1,1 @@
-> *See: spector-dist/README.md*
+> *See: synapse/spector-dist/README.md*

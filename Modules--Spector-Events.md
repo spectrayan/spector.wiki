@@ -1,1 +1,1 @@
-> *See: spector-events/README.md*
+> *See: nucleus/spector-events/README.md*

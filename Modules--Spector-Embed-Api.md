@@ -1,1 +1,1 @@
-> *See: spector-embed-api/README.md*
+> *See: memory/spector-embed-api/README.md*

@@ -1,1 +1,1 @@
-> *See: spector-ingestion/README.md*
+> *See: memory/spector-ingestion/README.md*

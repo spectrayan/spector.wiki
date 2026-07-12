@@ -1,1 +1,1 @@
-> *See: spector-embed-ollama/README.md*
+> *See: memory/spector-embed-ollama/README.md*

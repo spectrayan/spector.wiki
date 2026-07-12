@@ -1,1 +1,1 @@
-> *See: spector-query/README.md*
+> *See: memory/spector-query/README.md*
