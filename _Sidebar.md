@@ -26,6 +26,7 @@
   - [[The 6-Phase Scoring Pipeline|Memory--Scoring-Pipeline]]
   - **Cognitive Profiles**
     - [[Overview|Memory--Cognitive-Profiles]]
+    - [[Self-Tuning Adaptor|Memory--Profile-Adaptor]]
     - [[Focus Mode|Memory--Focus-Mode]]
     - [[Explorer — Lateral Retrieval|Memory--Lateral-Retrieval]]
     - [[Importance Fusion (ICNU)|Memory--Importance-Fusion]]
