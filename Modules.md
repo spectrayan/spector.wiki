@@ -23,8 +23,8 @@ graph TB
         index["spector-index<br/><i>HNSW + IVF-PQ + BM25</i>"]
         query["spector-query<br/><i>Hybrid + RRF + rerank</i>"]
         gpu["spector-gpu<br/><i>CUDA via Panama FFM</i>"]
-        embedApi["spector-embed-api<br/><i>Embedding SPI</i>"]
-        embedOllama["spector-embed-ollama<br/><i>Ollama provider</i>"]
+        providerApi["spector-provider-api<br/><i>Provider SPI</i>"]
+        providers["spector-providers<br/><i>AI Providers</i>"]
         ingestion["spector-ingestion<br/><i>File ingest pipeline</i>"]
         rag["spector-rag<br/><i>RAG pipeline</i>"]
     end
@@ -170,8 +170,8 @@ graph TD
 
 | Module | Description |
 |:---|:---|
-| [[spector-embed-api|Modules--Spector-Embed-Api]] | Embedding provider SPI — model-agnostic interface |
-| [[spector-embed-ollama|Modules--Spector-Embed-Ollama]] | Ollama embedding implementation |
+| [[spector-provider-api|Modules--Spector-Provider-Api]] | LLM and embedding provider SPI — model-agnostic interfaces |
+| [[spector-providers|Modules--Spector-Providers]] | Out-of-the-box LLM and embedding providers (Ollama, OpenAI, Google, Anthropic, Mistral, Azure) |
 
 ### Search Layer
 
