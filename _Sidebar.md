@@ -24,6 +24,11 @@
   - [[API Reference|Memory--Api-Reference]]
   - [[Architecture|Memory--Architecture]]
   - [[The 6-Phase Scoring Pipeline|Memory--Scoring-Pipeline]]
+  - **Retrieval Stack**
+    - [[Overview|Memory--Retrieval-Overview]]
+    - [[Keyword Retrieval (BM25)|Memory--Bm25]]
+    - [[Learned Sparse Search (SPLADE)|Memory--Splade]]
+    - [[Late-Interaction Reranking (ColBERT v2)|Memory--Colbert]]
   - **Cognitive Profiles**
     - [[Overview|Memory--Cognitive-Profiles]]
     - [[Self-Tuning Adaptor|Memory--Profile-Adaptor]]
@@ -39,7 +44,7 @@
     - [[Synapse — Tags & Scoring|Memory--Synapse]]
     - [[Dopamine — Surprise Detection|Memory--Dopamine]]
     - [[Amygdala — Emotional Valence|Memory--Amygdala]]
-    - [[3-Layer Cognitive Graph|Memory--Hebbian]]
+    - [[4-Layer Cognitive Graph|Memory--Hebbian]]
     - [[Habituation — Anti-Filter Bubble|Memory--Habituation]]
     - [[Inhibition — Suppression|Memory--Inhibition]]
     - [[Interference — Deduplication|Memory--Interference]]
@@ -58,7 +63,6 @@
   - [[System Overview|Architecture--Overview]]
   - [[Core Concepts|Architecture--Core-Concepts]]
   - [[Ingestion Pipeline|Architecture--Ingestion-Pipeline]]
-  - [[RAG Pipeline|Architecture--Rag-Pipeline]]
   - [[MCP Integration|Architecture--Mcp-Integration]]
   - [[Distributed Mode|Architecture--Distributed-Mode]]
   - [[Event Notifications|Architecture--Event-Notifications]]

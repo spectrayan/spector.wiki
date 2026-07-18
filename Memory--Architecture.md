@@ -273,6 +273,6 @@ After the header, the quantized vector payload follows immediately:
 ## Next Steps
 
 - :material-lightning-bolt: [[**6-Phase Scoring Pipeline**|Memory--Scoring-Pipeline]] — the SIMD hot-loop that makes it fast
-- :material-share-variant: [[**3-Layer Cognitive Graph**|Memory--Hebbian]] — Hebbian, Entity, and Temporal graphs
+- :material-share-variant: [[**4-Layer Cognitive Graph**|Memory--Hebbian]] — Hebbian, Entity, Temporal, and HyperEntity graphs
 - :material-brain: [[**Cortex — Tier Stores**|Memory--Cortex]] — the 4-tier memory architecture
 - :material-memory: [[**Off-Heap Panama Design**|Memory--Panama-Design]] — zero-GC binary layout

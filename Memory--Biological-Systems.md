@@ -26,7 +26,7 @@ graph TB
     end
 
     subgraph "Association & Learning"
-        HE["🔗 3-Layer Cognitive Graph<br/>Hebbian + Entity + Temporal<br/><i>Off-heap graph structures</i>"]
+        HE["🔗 4-Layer Cognitive Graph<br/>Hebbian + Entity + Temporal + Hyperedge<br/><i>Off-heap graph structures</i>"]
     end
 
     subgraph "Consolidation & Planning"
@@ -56,7 +56,7 @@ graph TB
 | [[**Synapse**|Memory--Synapse]] | Synaptic junction | Synaptic tagging & capture | 64-bit Bloom filter tag encoding, 32B binary header | Frey & Morris, 1997[^2] |
 | [[**Dopamine**|Memory--Dopamine]] | Ventral tegmental area | Prediction error signaling | Welford Z-score surprise detection, flashbulb encoding | Schultz, 1997[^3] |
 | [[**Amygdala**|Memory--Amygdala]] | Amygdala | Emotional memory modulation | Signed valence byte (-128 to +127), emotional filtering | McGaugh, 2004[^4] |
-| [[**3-Layer Graph**|Memory--Hebbian]] | Cortical networks, Hippocampus | Hebbian learning, STDP, episodic sequences | Off-heap HebbianGraph, EntityGraph, TemporalChain | Hebb, 1949[^5]; Bi & Poo, 2001[^6] |
+| [[**4-Layer Graph**|Memory--Hebbian]] | Cortical networks, Hippocampus | Hebbian learning, STDP, episodic sequences | Off-heap HebbianGraph, EntityGraph, TemporalChain, HyperEntityGraph | Hebb, 1949[^5]; Bi & Poo, 2001[^6] |
 | [[**Habituation**|Memory--Habituation]] | Sensory cortex | Response decrement to repetition | Exponential penalty on repeated recall | Thompson & Spencer, 1966[^7] |
 | [[**Inhibition**|Memory--Inhibition]] | Prefrontal cortex | Inhibition of return | SuppressionSet with TTL-based suppression windows | Klein, 2000[^8] |
 | [[**Interference**|Memory--Interference]] | Hippocampus | Proactive/retroactive interference | Similarity-based deduplication during ingestion | Underwood, 1957[^9] |
@@ -194,11 +194,11 @@ Where $n$ is the number of times the memory appeared in recent results and $\gam
 
     [[:octicons-arrow-right-24: Amygdala|Memory--Amygdala]]
 
--   :material-share-variant:{ .lg .middle } **3-Layer Cognitive Graph**
+-   :material-share-variant:{ .lg .middle } **4-Layer Cognitive Graph**
 
     ---
 
-    Hebbian, Entity-Relationship, and Temporal Causal graphs
+    Hebbian, Entity-Relationship, Temporal Causal, and Event-Episode graphs
 
     [[:octicons-arrow-right-24: Cognitive Graph|Memory--Hebbian]]
 

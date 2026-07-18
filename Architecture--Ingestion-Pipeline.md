@@ -254,7 +254,6 @@ Extracting ingestion from `SpectorEngine`:
 
 ## 🔗 See Also
 
-- [[RAG Pipeline|Architecture--Rag-Pipeline]] — Retrieval and context assembly
 - [[Architecture Overview|Architecture--Overview]] — Module dependency graph
 - [[REST API Reference|Api-Reference--Rest-Endpoints]] — Ingest endpoints
 - [[Configuration Guide|Configuration--Parameters]] — Chunking and embedding parameters
