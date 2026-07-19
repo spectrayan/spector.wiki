@@ -209,6 +209,6 @@ graph TD
 |:---|:---|
 | [[spector-events|Modules--Spector-Events]] | Telemetry — decoupled event bus (`TelemetryBus`, `TelemetryScope`, 12 event types) |
 | [[spector-metrics|Modules--Spector-Metrics]] | Metrics — Micrometer + TelemetryBus instrumentation |
-| [[spector-cortex|Modules--Spector-Cortex]] | ⚠️ **Moved to [spector-enterprise](https://github.com/spectrayan/spector-enterprise)** — Angular 22 neural dashboard |
+| [[spector-cortex|Modules--Spector-Cortex]] | Angular 22 neural dashboard & chat UI |
 | [[spector-bench|Modules--Spector-Bench]] | Benchmarks — JMH performance testing |
 | [[spector-dist|Modules--Spector-Dist]] | Distribution — single fat JAR packaging |
