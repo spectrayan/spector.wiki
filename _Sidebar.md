@@ -90,3 +90,4 @@
   - **🔬 Labs**
     - [[Labs]]
     - [[Research Roadmap|Labs--Roadmap]]
+    - [[Hyperdimensional Computing|Labs--Hdc]]
