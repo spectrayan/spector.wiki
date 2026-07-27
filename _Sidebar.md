@@ -14,7 +14,9 @@
   - [[Java SDK|Sdk-Usage--Java-Client]]
   - [[Python SDK|Sdk-Usage--Python-Sdk]]
   - [[Spring AI Integration|Sdk-Usage--Spring-Ai]]
-  - [[CLI Reference|Cli-Reference--Spectorctl]]
+  - **CLI Reference**
+    - [[spectorctl|Cli-Reference--Spectorctl]]
+    - [[spector-inspect|Cli-Reference--Spector-Inspect]]
   - [[REST API|Api-Reference--Rest-Endpoints]]
   - [[Configuration|Configuration--Parameters]]
 - **Cognitive Memory**
