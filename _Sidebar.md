@@ -12,6 +12,7 @@
   - [[Developer Guide|Getting-Started--Developer-Guide]]
   - [[MCP Server|Sdk-Usage--Mcp-Server]]
   - [[Java SDK|Sdk-Usage--Java-Client]]
+  - [[Java API Reference|Apidocs--Index.html]]
   - [[Python SDK|Sdk-Usage--Python-Sdk]]
   - [[Spring AI Integration|Sdk-Usage--Spring-Ai]]
   - **CLI Reference**
