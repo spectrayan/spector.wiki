@@ -60,7 +60,7 @@ graph TB
 | [[**Habituation**|Memory--Habituation]] | Sensory cortex | Response decrement to repetition | Exponential penalty on repeated recall | Thompson & Spencer, 1966[^7] |
 | [[**Inhibition**|Memory--Inhibition]] | Prefrontal cortex | Inhibition of return | SuppressionSet with TTL-based suppression windows | Klein, 2000[^8] |
 | [[**Interference**|Memory--Interference]] | Hippocampus | Proactive/retroactive interference | Similarity-based deduplication during ingestion | Underwood, 1957[^9] |
-| [[**Hippocampus**|Memory--Hippocampus]] | Hippocampus | Sleep consolidation & replay | ReflectDaemon: decay, compaction, episodic→semantic promotion | Rasch & Born, 2013[^10] |
+| [[**Hippocampus**|Memory--Hippocampus]] | Hippocampus | Sleep consolidation & replay | ReflectPathway: 9-relay sleep cycle, soul-drift re-fusion, episodic log consolidation | Rasch & Born, 2013[^10] |
 | [[**Prospective**|Memory--Prospective]] | Prefrontal cortex | Prospective memory | Scheduled future intent reminders | Einstein & McDaniel, 1990[^11] |
 | [[**Metamemory**|Memory--Metamemory]] | Prefrontal cortex | Metacognitive monitoring | Confidence calibration, recall quality estimation | Nelson & Narens, 1990[^12] |
 | [[**Sync**|Memory--Sync]] | — (engineering) | Persistence & replication | WAL + mmap-backed partitions | — |
