@@ -1,1 +1,1 @@
-> *See: memory/spector-index/README.md*
+> *See: nucleus/spector-index/README.md*

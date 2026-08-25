@@ -150,12 +150,12 @@ graph TD
 
 | Module | Description |
 |:---|:---|
-| [spector-bom](spector-bom.md) | Bill of Materials POM managing dependency versions across all 27 modules |
+| [[spector-bom|Modules--Spector-Bom]] | Bill of Materials POM managing dependency versions across all 27 modules |
 | [[spector-commons|Modules--Spector-Commons]] | Shared utilities, concurrent queues, base exceptions, `ErrorCode` registry |
 | [[spector-core|Modules--Spector-Core]] | Core compute SPIs (Similarity, HNSW, SVASQ, MaxSim) and quantization algorithms |
-| [spector-cpu](spector-cpu.md) | Java 25 Panama Vector SIMD acceleration kernel implementations |
+| [[spector-cpu|Modules--Spector-Cpu]] | Java 25 Panama Vector SIMD acceleration kernel implementations |
 | [[spector-gpu|Modules--Spector-Gpu]] | Java 25 Panama FFM + CUDA GPU hardware acceleration kernels |
-| [spector-hdc](spector-hdc.md) | Hyperdimensional computing vector algebra and operations |
+| [[spector-hdc|Modules--Spector-Hdc]] | Hyperdimensional computing vector algebra and operations |
 | [[spector-index|Modules--Spector-Index]] | In-memory vector indexes (HNSW, SpectorIndex) and keyword indexes (BM25, Splade) |
 | [[spector-config|Modules--Spector-Config]] | Configuration — `SpectorProperties`, `SpectorConfigFactory`, YAML parsing |
 | [[spector-events|Modules--Spector-Events]] | Decoupled telemetry event bus (`TelemetryBus`, `TelemetryScope`) |
@@ -169,7 +169,7 @@ graph TD
 | [[spector-provider-api|Modules--Spector-Provider-Api]] | Model-agnostic LLM and embedding provider SPI |
 | [[spector-providers|Modules--Spector-Providers]] | Out-of-the-box LLM/embedding providers (Ollama, OpenAI, Google, Anthropic, ONNX) |
 | [[spector-ingestion|Modules--Spector-Ingestion]] | Unified ingestion pipeline — chunking, sensory extractors (PDF, audio, images), metadata extraction |
-| [spector-inspect](spector-inspect.md) | Binary inspection tool for partition bundles and runtime bundles |
+| [[spector-inspect|Modules--Spector-Inspect]] | Binary inspection tool for partition bundles and runtime bundles |
 | [[spector-metrics|Modules--Spector-Metrics]] | Micrometer + Prometheus telemetry and distributed tracing instrumentation |
 
 ### Nervous System & Gateways (`/synapse`)
@@ -178,12 +178,12 @@ graph TD
 |:---|:---|
 | [[spector-runtime|Modules--Spector-Runtime]] | Composition root — wires cognitive memory and ingestion into unified handlers |
 | [[spector-synapse|Modules--Spector-Synapse]] | API gateway and central nervous system — Armeria REST/gRPC/SSE server and agentic chat graph |
-| [spector-connector](spector-connector.md) | Enterprise data connector subsystem powered by Apache Camel |
+| [[spector-connector|Modules--Spector-Connector]] | Enterprise data connector subsystem powered by Apache Camel |
 | [[spector-mcp|Modules--Spector-Mcp]] | Model Context Protocol server exposing Spector memory via stdio and SSE |
 | [[spector-cli|Modules--Spector-Cli]] | `spectorctl` CLI with remote HTTP and local runtime modes |
 | [[spector-client|Modules--Spector-Client]] | Java client SDK for programmatic REST/SSE API access |
 | [[spector-spring|Modules--Spector-Spring]] | Spring AI VectorStore integration and auto-configuration |
-| [spector-batch](spector-batch.md) | Batch migration and re-indexing engine |
+| [[spector-batch|Modules--Spector-Batch]] | Batch migration and re-indexing engine |
 | [[spector-dist|Modules--Spector-Dist]] | Distribution packaging for standalone single-jar deployments |
 
 ### Benchmarks (`/bench`)
