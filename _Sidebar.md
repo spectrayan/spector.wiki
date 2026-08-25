@@ -73,7 +73,6 @@
   - [[GPU Acceleration|Architecture--Gpu-Acceleration]]
   - [[Performance Tuning|Operations--Performance-Tuning]]
   - [[Test Framework & LLM Judge|Architecture--Test-Framework]]
-  - [[JDK API Status|Getting-Started--Jdk-Api-Status]]
   - **Security & Data**
     - [[Encryption at Rest|Architecture--Encryption-At-Rest]]
   - **Deep Dives**
