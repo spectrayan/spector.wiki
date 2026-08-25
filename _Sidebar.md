@@ -27,6 +27,9 @@
   - [[API Reference|Memory--Api-Reference]]
   - [[Architecture|Memory--Architecture]]
   - [[The 6-Phase Scoring Pipeline|Memory--Scoring-Pipeline]]
+  - [[Scoring Regimes & Fusion Modes|Memory--Scoring-Regimes]]
+  - [[Autonomous Identity & AISME|Memory--Aisme]]
+  - [[Constructive Simulation & Provenance|Memory--Constructive-Memory]]
   - **Retrieval Stack**
     - [[Overview|Memory--Retrieval-Overview]]
     - [[Keyword Retrieval (BM25)|Memory--Bm25]]
