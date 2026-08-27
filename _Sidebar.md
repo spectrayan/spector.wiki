@@ -29,6 +29,7 @@
   - [[The 6-Phase Scoring Pipeline|Memory--Scoring-Pipeline]]
   - [[Scoring Regimes & Fusion Modes|Memory--Scoring-Regimes]]
   - [[Autonomous Identity & AISME|Memory--Aisme]]
+  - [[Generative Dreaming & Thought Experiments|Memory--Dreaming]]
   - [[Constructive Simulation & Provenance|Memory--Constructive-Memory]]
   - **Retrieval Stack**
     - [[Overview|Memory--Retrieval-Overview]]
