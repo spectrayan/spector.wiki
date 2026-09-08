@@ -237,6 +237,6 @@ Memory tier counts, partition info, and persistence status.
 
 - [[Java SDK Guide|Sdk-Usage--Java-Client]] — Type-safe programmatic access
 
-- [[CLI Reference|Cli-Reference--Spectorctl]] — Command-line access to the API
+- [[CLI Reference|Cli-Reference--Spector]] — Command-line access to the API
 
 - [[Configuration Guide|Configuration--Parameters]] — Server and auth configuration

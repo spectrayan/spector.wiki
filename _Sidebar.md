@@ -14,12 +14,17 @@
   - [[Java SDK|Sdk-Usage--Java-Client]]
   - [[Java API Reference|Apidocs--Index.html]]
   - [[Python SDK|Sdk-Usage--Python-Sdk]]
+  - [[TypeScript SDK|Sdk-Usage--Typescript-Sdk]]
   - [[Spring AI Integration|Sdk-Usage--Spring-Ai]]
   - **CLI Reference**
-    - [[spectorctl|Cli-Reference--Spectorctl]]
+    - [[spector|Cli-Reference--Spector]]
     - [[spector-inspect|Cli-Reference--Spector-Inspect]]
   - [[REST API|Api-Reference--Rest-Endpoints]]
   - [[Configuration|Configuration--Parameters]]
+  - **Deployment**
+    - [[Docker & Compose|Deployment--Docker]]
+    - [[Kubernetes & Helm|Deployment--Helm]]
+    - [[Terraform Cloud Modules|Deployment--Terraform]]
 - **Cognitive Memory**
   - [[Overview|Memory]]
   - [[Getting Started|Memory--Getting-Started]]
