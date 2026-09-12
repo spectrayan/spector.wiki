@@ -15,10 +15,10 @@ Integrate Spector Memory as the **primary long-term memory backend** for [OpenCl
 
 **Why OpenClaw + Spector:**
 
-OpenClaw provides the agentic loop (observe → reason → act) and multi-channel interface, but lacks a biologically-inspired long-term memory system. Currently, OpenClaw agents lose context across sessions or rely on simple key-value stores. Spector Memory gives OpenClaw agents:
+OpenClaw provides the agentic loop (observe → reason → act) and multi-channel interface, but lacks a principled cognitive memory system. Currently, OpenClaw agents lose context across sessions or rely on simple key-value stores. Spector Memory gives OpenClaw agents:
 
 - **Cross-session persistence** — memories survive across conversations and channels
-- **Cognitive recall** — biologically-inspired scoring (decay, importance, valence) instead of naive vector search
+- **Cognitive recall** — multi-factor cognitive scoring (decay, importance, valence) instead of naive vector search
 - **Emotional context** — valence-filtered recall for empathetic responses
 - **Anti-repetition** — habituation prevents the agent from repeating the same responses
 - **Associative recall** — Hebbian + Temporal + Entity graphs surface connected memories
@@ -203,14 +203,14 @@ Ship actual CUDA compute kernels for batch cosine similarity and HNSW neighbor s
 ### 🔄 Project Valhalla Value Classes {#valhalla}
 
 > **tip:** Status: Prepared — Awaiting JDK 28+
-    Migration TODOs added to all 5 hot-path records. Manual flat-array optimizations serve as bridge patterns until value classes are available.
+    Migration TODOs added to all 5 hot-path records. Manual flat-array optimizations serve as intermediate solutions until value classes are available.
 
 Migrate hot-path intermediate records to `value class` (or `value record`). JDK 25 does not include JEP 401 — Valhalla value classes are expected in JDK 28+.
 
 **Current preparation:**
 
 - **Javadoc TODOs** added to all 5 hot-path records: `EncodingHeader`, `ScoredRecord`, `HebbianEdge`, `EntityEdge`, `TraversalResult`
-- **Manual flat-array optimization** (`FlatMinHeap`) serves as the bridge pattern — will be replaceable with `PriorityQueue<value ScoredRecord>` once specialized generics land
+- **Manual flat-array optimization** (`FlatMinHeap`) serves as an intermediate solution — will be replaceable with `PriorityQueue<value ScoredRecord>` once specialized generics land
 - **Performance optimizations** implemented as stop-gap: autoboxing elimination (`int[]` vs `List<Integer>`), `boolean[]` vs `HashSet<Integer>`, LUT-based `Math.pow` replacement
 
 **Benefits (when JDK 28+ lands):**
@@ -253,7 +253,7 @@ Replay recall from a frozen point-in-time state by reconstructing memory state f
 1. User calls `memory_recall` with `recall_mode=REPLAY` and a target `replay_timestamp`
 2. System reads WAL events (ingestions, reinforcements, suppressions) up to the target timestamp
 3. Reconstructs a temporary off-heap `MemorySegment` representing the memory state at time T
-4. Runs the standard recall pipeline against the frozen snapshot (no mutations)
+4. Runs the standard Recall Pathway against the frozen snapshot (no mutations)
 5. Returns results with a `[REPLAY @ 2025-06-02T14:00:00Z]` provenance marker
 
 **Implementation options:**
@@ -305,7 +305,7 @@ Native ColBERT reranking using Panama FMA loops. ColBERT stores a vector for eve
 - `TokenEmbeddingResult`: Wraps `float[][]` token-level embeddings
 - Integration in `RecallPipeline` Step 6b: Reranks top-N first-stage candidates after sort
 - Scoring: `combinedScore = α·maxSimScore + (1-α)·firstStageScore`
-- Nullable SPI pattern: silently skips if `TokenEmbeddingProvider` is not configured
+- Nullable SPI: silently skips if `TokenEmbeddingProvider` is not configured
 
 **Configuration:**
 
@@ -532,7 +532,7 @@ HTTP-based MCP transport for remote/cloud deployments. Same 6 tools exposed over
 > **success:** Completed
     All four phases implemented and merged. 357 tests pass, 0 failures.
 
-Full graph augmentation layer for `spector-memory` — three biologically-inspired graph structures that augment vector recall with associative, temporal, and hyperedge signals.
+Full graph augmentation layer for `spector-memory` — three associative graph structures that augment vector recall with associative, temporal, and hyperedge signals.
 
 **Architecture:**
 ```
@@ -791,7 +791,7 @@ Layer 1: Dense Vector           (HNSW semantic similarity, SQ8/SQ4 quantized)
 - `CognitiveIngestionTarget` Step 9a-splade: SPLADE encoding + indexing at ingestion
 - `RecallPipeline` Step 3c: SPLADE sparse search (parallel to BM25, fused via RRF)
 - `RecallPipeline` Step 6b: ColBERT reranking (top-N candidates after first-stage sort)
-- All features follow the **nullable SPI pattern** — graceful degradation when providers are absent
+- All features follow the **nullable SPI design** — graceful degradation when providers are absent
 
 **Configuration:**
 

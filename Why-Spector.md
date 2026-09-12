@@ -24,7 +24,7 @@ This is fundamentally different from `SELECT * FROM memories WHERE topic = 'X' O
 | **Search latency** | Low milliseconds (ms) | Microseconds (µs) — **100-1000× faster** |
 
 > **quote:** The Key Insight
-    Spector is not a database with vector search bolted on. It's a **cognitive scoring engine** where every byte of the storage layout, every SIMD instruction, and every decay function is co-designed for a single purpose: ranking memories the way biological brains do.
+    Spector is not a database with vector search bolted on. It's a **cognitive scoring engine** where every byte of the storage layout, every SIMD instruction, and every decay function is co-designed for a single purpose: signal-complete recall without the truncation trap, evaluating relevance, decay, valence, and associative reach simultaneously.
 
 ### Why Not a Vector Database?
 
@@ -46,18 +46,18 @@ Systems like Mem0, Zep, and Letta add a thin layer over existing databases. They
 
 ## What Makes Spector Different
 
-### 1. Biologically-Inspired Cognitive Architecture
+### 1. Formal Cognitive Memory Architecture (MF-001)
 
-Spector models memory the way brains do — based on peer-reviewed cognitive science:
+Spector grounds its architecture in formal cognitive science and the [Memory Fundamentals Specification](https://github.com/spectrayan/memory-fundamentals) — modeling decay, associative networks, and two-factor retention as computational solutions to retrieval failure modes:
 
-| Biological System | Spector Implementation | Effect |
+| Cognitive Principle | Spector Implementation | Operational Effect |
 |---|---|---|
-| **Dopamine prediction error** | Adaptive surprise detection (z-score) | Novel memories get higher importance automatically |
+| **Prediction Error (Surprise)** | Adaptive surprise detection (z-score) | Novel memories get higher importance automatically |
 | **Ebbinghaus forgetting curve** | Power-law temporal decay (12-bucket table) | Memories fade naturally, frequently-recalled ones persist |
 | **Bjork Two-Factor theory** | Storage strength × retrieval strength | Recalled memories become progressively easier to surface |
 | **Hebb's rule** | Co-activation graph with spreading activation | Related memories cluster and reinforce each other |
-| **Amygdala** | Emotional valence + arousal modulation | High-arousal events resist decay — like flashbulb memories |
-| **Hippocampal replay** | Sleep consolidation cycles | Background process promotes important memories, prunes weak ones |
+| **Emotional modulation (Valence)** | Affective valence + arousal modulation | High-arousal events resist decay — like flashbulb memories |
+| **Consolidation & Replay** | Sleep consolidation cycles | Background process promotes important memories, prunes weak ones |
 
 ### 2. Sub-Millisecond Recall at Scale
 
@@ -81,7 +81,7 @@ Spector needs no Docker, no external database, and no extra services. Reach it f
 
 ### 4. Built-In MCP Server
 
-Spector includes a 16-tool MCP server for AI agent integration — Claude Desktop, Cursor, and custom agents can use cognitive memory out of the box. No wrapper libraries needed.
+Spector includes a 37+ tool MCP server for AI agent integration — Claude Desktop, Cursor, and custom agents can use cognitive memory, graph recall, and namespace RBAC out of the box. No wrapper libraries needed.
 
 ### 5. Enterprise-Grade Security
 
@@ -104,10 +104,10 @@ Every tenant gets physically separate files with independent encryption keys:
 | **Language** | Java 25 | Managed | Go | Rust | Go/C++ | Python | C |
 | **Dependencies** | Zero (JDK only) | N/A (SaaS) | Docker | Docker | Docker + etcd + MinIO | Python packages | PostgreSQL |
 | **SIMD acceleration** | ✅ AVX2/AVX-512/NEON | ✅ (internal) | ✅ | ✅ | ✅ | ❌ | ✅ (pgvector 0.5+) |
-| **Off-heap / Zero GC** | ✅ Panama FFM | N/A | Partial | ✅ (Rust) | Partial | ❌ | N/A |
-| **Fused cognitive scoring** | ✅ 6-phase pipeline | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
+| **Off-heap / Zero GC** | ✅ Panama FFM & V4 Bundles | N/A | Partial | ✅ (Rust) | Partial | ❌ | N/A |
+| **Fused cognitive scoring** | ✅ 6-Phase SIMD Recall Pathway | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
 | **Hybrid search** | ✅ HNSW + BM25 + RRF | ✅ | ✅ | ✅ | ✅ | ❌ | ❌ |
-| **Built-in MCP server** | ✅ 16 tools | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
+| **Built-in MCP server** | ✅ 37+ tools | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
 | **Cognitive memory** | ✅ 4-tier, bio-inspired | ❌ | ❌ | ❌ | ❌ | ❌ | ❌ |
 | **Quantization** | SVASQ-8/4, IVF-PQ | ✅ | ✅ BQ | ✅ SQ/PQ | ✅ IVF-PQ/SQ | ❌ | ❌ |
 | **GPU acceleration** | ✅ CUDA via Panama | ✅ | ❌ | ❌ | ✅ | ❌ | ❌ |
@@ -117,17 +117,19 @@ Every tenant gets physically separate files with independent encryption keys:
 
 | Feature | Spector Memory | Mem0 | Letta (MemGPT) | Zep | Stanford Generative Agents |
 |---|:---:|:---:|:---:|:---:|:---:|
+| **Benchmark Accuracy** | **MindSpan: 100%<br>LongMemEval: 94%<br>LoCoMo: 85%** | LoCoMo: 62–68%<br>LongMemEval: 62–68% | LoCoMo: ~65% | LoCoMo: 75–80%<br>LongMemEval: 75–80% | N/A (Research) |
+| **Recall latency** | **3–12ms** (in-process SIMD) | 50–200ms (API) / 657ms (Graph) | 100ms+ | 50–150ms (API) / 632ms (Graph) | N/A |
+| **Context injected** | **1,257–1,731 tokens** (compact) | 1,764 tokens | 2,000+ tokens | 3,911 tokens | Unbounded |
 | **Temporal decay** | ✅ Power-law (configurable) | ❌ None | ❌ Agent-managed | ✅ Limited | ✅ Exponential |
-| **Recall latency** | **Ultra-low** | 50–200ms | 100ms+ | 50–150ms | N/A (research) |
 | **Scoring model** | ACT-R inspired | Vector similarity | Agent-managed | Hybrid | Additive |
-| **Two-Factor strengthening** | ✅ Bjork model | ❌ | ❌ | ❌ | ❌ |
+| **Two-Factor strengthening** | ✅ Bjork model (Strength Region) | ❌ | ❌ | ❌ | ❌ |
 | **Emotional valence** | ✅ Amygdala model | ❌ | ❌ | ❌ | ❌ |
 | **Salience profiles** | ✅ Persona + interest-based | ❌ | ❌ | ❌ | ❌ |
 | **Sleep consolidation** | ✅ Hippocampus model | ❌ | ❌ | ❌ | ❌ |
 | **Hebbian associations** | ✅ Co-activation graph | ❌ | ❌ | ❌ | ❌ |
-| **Entity knowledge graph** | ✅ LLM-powered, open-schema | ❌ | ❌ | ❌ | ❌ |
+| **Entity knowledge graph** | ✅ HyperEntityGraph | ❌ | ❌ | ❌ | ❌ |
 | **GC pressure** | 0.01% (off-heap) | High (Python) | High (Python) | Moderate | N/A |
-| **MCP integration** | ✅ Built-in | ❌ | ❌ | ❌ | ❌ |
+| **MCP integration** | ✅ Built-in (37+ tools) | ❌ | ❌ | ❌ | ❌ |
 | **Infrastructure** | Zero (embedded JVM) | Redis + API | PostgreSQL + API | PostgreSQL + API | Research code |
 
 ---

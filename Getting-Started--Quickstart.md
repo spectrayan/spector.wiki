@@ -9,7 +9,7 @@
 
 If you are connecting Spector to **Claude Desktop**, **Cursor**, **Windsurf**, or **Claude Code**, run the zero-install launcher:
 
-```bash
+```bash title="Terminal"
 npx -y @spectrayan/spector mcp
 ```
 
@@ -21,13 +21,13 @@ This connects directly to your local Spector node on `:7070` if running, or auto
 
 Install the lightweight client SDK:
 
-```bash
+```bash title="Terminal"
 pip install spector-client
 ```
 
 Store and recall memories with authentic cognitive verbs:
 
-```python
+```python title="quickstart.py" hl_lines="10-16 20"
 from spector_client import SpectorClient, MemoryTier
 
 # Connect to running daemon or local test instance
@@ -55,13 +55,13 @@ for memory in memories:
 
 Install via npm:
 
-```bash
+```bash title="Terminal"
 npm install @spectrayan/spector-client
 ```
 
 Run in Node.js 18+, Bun, or Deno:
 
-```typescript
+```typescript title="quickstart.ts" hl_lines="7-11 14-16"
 import { SpectorClient, MemoryTier } from '@spectrayan/spector-client';
 
 const client = SpectorClient.createDefault('http://localhost:7070');
@@ -87,11 +87,45 @@ main();
 
 ---
 
-## Path 4: Instant Local Server (Docker Compose)
+## Path 4: Java Client SDK (`spector-client`)
+
+Add the dependency to your `pom.xml`:
+
+```xml title="pom.xml"
+<dependency>
+    <groupId>com.spectrayan</groupId>
+    <artifactId>spector-client</artifactId>
+    <version>0.1.0-alpha</version>
+</dependency>
+```
+
+Connect and query with standard Java (no vector flags or preview options needed):
+
+```java title="SpectorClientDemo.java" hl_lines="6-9 13"
+import com.spectrayan.spector.client.SpectorClient;
+import java.util.List;
+
+try (var client = SpectorClient.builder().baseUri("http://localhost:7070").build()) {
+    // 1. Remember
+    var record = client.memory().store(
+        "User prefers concise responses with architectural diagrams",
+        List.of("preferences", "formatting")
+    );
+    System.out.println("Stored engram: " + record.getId());
+
+    // 2. Recall
+    var results = client.memory().recall("user formatting preferences", 5);
+    results.forEach(m -> System.out.println(m.getText()));
+}
+```
+
+---
+
+## Path 5: Instant Local Server (Docker Compose)
 
 Start the Spector memory daemon with a single command:
 
-```bash
+```bash title="Terminal"
 # Clone the repository
 git clone https://github.com/spectrayan/spector.git
 cd spector
@@ -108,22 +142,22 @@ curl http://localhost:7070/actuator/health
 
 ---
 
-## Path 5: One-Line CLI Installers
+## Path 6: One-Line CLI Installers
 
 Install the standalone `spector` CLI binary on your machine:
 
 ### Linux / macOS (POSIX)
-    ```bash
+    ```bash title="Terminal"
     curl -fsSL https://raw.githubusercontent.com/spectrayan/spector/main/scripts/install.sh | sh
     ```
 
 ### Windows (PowerShell)
-    ```powershell
+    ```powershell title="Terminal"
     irm https://raw.githubusercontent.com/spectrayan/spector/main/scripts/install.ps1 | iex
     ```
 
 Verify your environment:
-```bash
+```bash title="Terminal"
 spector doctor
 ```
 

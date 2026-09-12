@@ -1,7 +1,7 @@
 
-# 🧬 Biological Systems — Overview
+# 🧬 Cognitive Subsystems — Overview
 
-Spector Memory draws on computational neuroscience research to implement **simplified, performance-optimized approximations** of biological memory mechanisms. Each package in `spector-memory` maps to a neuroscience concept, implementing mathematical models inspired by peer-reviewed cognitive science — particularly Anderson's ACT-R architecture (1993) — and optimized for microsecond-scale agent memory operations.
+Spector Memory draws on cognitive science and computational memory research to implement performance-optimized mathematical formulations. As formalized in the [Memory Fundamentals Specification (MF-001)](https://github.com/spectrayan/memory-fundamentals), these subsystems address concrete operational failure modes of naive retrieval rather than asserting biological substrate identity. Each package in `spector-memory` addresses a specific retrieval or retention requirement (e.g., surprise detection, interference, habituation, consolidation), implementing models inspired by peer-reviewed research (Anderson's ACT-R[^16], Bjork & Bjork[^14], Park et al., 2023[^18], Hu et al., 2025[^19]) optimized for microsecond-scale agent memory operations.
 
 ---
 
@@ -52,8 +52,8 @@ graph TB
 
 | System | Brain Region | Key Concept | Spector Implementation | Reference |
 |---|---|---|---|---|
-| [[**Cortex**|Memory--Cortex]] | Prefrontal, Hippocampus, Neocortex, Basal Ganglia | Multi-store memory model | 4-tier off-heap stores (Working, Episodic, Semantic, Procedural) | Atkinson & Shiffrin, 1968[^1] |
-| [[**Synapse**|Memory--Synapse]] | Synaptic junction | Synaptic tagging & capture | 64-bit Bloom filter tag encoding, 32B binary header | Frey & Morris, 1997[^2] |
+| [[**Cortex**|Memory--Cortex]] | Prefrontal, Hippocampus, Neocortex, Basal Ganglia | Multi-store memory model | 4-tier off-heap stores (Working, Episodic, Semantic, Procedural) | Atkinson & Shiffrin, 1968[^1]; Baddeley, 2000[^21]; McClelland et al., 1995[^20] |
+| [[**Synapse**|Memory--Synapse]] | Synaptic junction | Synaptic tagging & capture | 128-bit Bloom filter tag encoding, 64B binary EncodingHeader | Frey & Morris, 1997[^2] |
 | [[**Dopamine**|Memory--Dopamine]] | Ventral tegmental area | Prediction error signaling | Welford Z-score surprise detection, flashbulb encoding | Schultz, 1997[^3] |
 | [[**Amygdala**|Memory--Amygdala]] | Amygdala | Emotional memory modulation | Signed valence byte (-128 to +127), emotional filtering | McGaugh, 2004[^4] |
 | [[**4-Layer Graph**|Memory--Hebbian]] | Cortical networks, Hippocampus | Hebbian learning, STDP, episodic sequences | Off-heap HebbianGraph, EntityGraph, TemporalChain, HyperEntityGraph | Hebb, 1949[^5]; Bi & Poo, 2001[^6] |
@@ -75,7 +75,7 @@ Spector approximates the **power law of forgetting** using precomputed decay buc
 
 $$R(t) = a \cdot t^{-d}$$
 
-Where $R(t)$ is retrieval strength, $t$ is time since encoding, and $d$ is the configurable decay exponent (default: 0.15). Research since Wixted (2004) has established that forgetting follows a power law, not the exponential curve originally proposed by Ebbinghaus (1885). Spector discretizes this into 12 buckets spanning 5+ years, with a configurable permastore floor (default: 0.10) — see [[Scoring Pipeline|Memory--Scoring-Pipeline]]).
+Where $R(t)$ is retrieval strength, $t$ is time since encoding, and $d$ is the configurable decay exponent (default: 0.15). Research since Wixted (2004) has established that forgetting follows a power law, not the exponential curve originally proposed by Ebbinghaus (1885). Spector discretizes this into 12 buckets spanning 5+ years, with a configurable permastore floor (default: 0.10, Bahrick, 1984[^22]) — see [[Scoring Pipeline|Memory--Scoring-Pipeline]]).
 
 > **References**: Wixted, J.T. (2004). *The psychology and neuroscience of forgetting*[^15]; Ebbinghaus, H. (1885). *Über das Gedächtnis*[^13]
 
@@ -154,7 +154,7 @@ Where $n$ is the number of times the memory appeared in recent results and $\gam
 
 3. **Graceful degradation**: Every system is optional. Disabling surprise detection, habituation, or graph augmentation produces a functional (if less intelligent) memory system.
 
-4. **Performance-first biology**: Biological accuracy is constrained by microsecond latency requirements. Where exact models are too expensive (e.g., continuous exponential decay), we use precomputed approximations (decay buckets, Bloom filter tags).
+4. **Performance-first cognitive engineering**: Theoretical models are constrained by microsecond latency requirements. Where exact models are too expensive (e.g., continuous exponential decay), we use precomputed approximations (12-bucket decay tables, 128-bit Bloom filter tags).
 
 ---
 

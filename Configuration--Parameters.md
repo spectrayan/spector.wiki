@@ -1,16 +1,63 @@
-# ⚙️ Configuration Guide
+# 🎛️ Engine & Algorithmic Tuning
 
-> **Every knob, dial, and lever in Spector — with sensible defaults and expert tuning advice.** Whether you're optimizing for recall, latency, throughput, or memory, this page has you covered.
+> **Deep tuning guide for Spector's programmatic Java engine, HNSW graph parameters, quantization profiles, and hybrid search weights.** Learn how to optimize for recall, latency, throughput, or memory footprint using the `SpectorConfig` builder API.
+
+<div class="grid cards" markdown>
+
+-   :material-layers-outline: **Configuration Architecture**
+
+    ---
+
+    6-layer resolution hierarchy, precedence order, and profile mechanism.
+
+    [[View Architecture Guide ↗|Configuration]]{ .md-button }
+
+-   :material-file-document-outline: **spector.yml Master Reference**
+
+    ---
+
+    Exhaustive dictionary of all 32 configuration domains and 150+ YAML keys.
+
+    [[Explore spector.yml ↗|Configuration--Spector-Yml]]{ .md-button }
+
+-   :material-variable: **Environment Variables & Secrets**
+
+    ---
+
+    Canonical screaming snake_case mappings, short aliases, and Docker secrets.
+
+    [[Browse Environment Guide ↗|Configuration--Environment-Variables]]{ .md-button }
+
+-   :material-cloud-outline: **Deployment & Cloud Config**
+
+    ---
+
+    Docker container matrices, Helm `values.yaml`, and multi-cloud Terraform modules.
+
+    [[View Cloud Config ↗|Configuration--Deployment-Config]]{ .md-button }
+
+-   :material-api: **REST API & Runtime Parameters**
+
+    ---
+
+    Complete request schemas, headers, query parameters, and cognitive modifiers.
+
+    [[Explore API Parameters ↗|Configuration--Api-Parameters]]{ .md-button }
+
+</div>
 
 ---
 
-## 🎯 Core Parameters
+## 🎯 Programmatic Core Parameters
+
+When initializing Spector via the Java API, `SpectorConfig` provides the foundational builder for vector memory:
 
 | Parameter | Default | Range | Description |
-|-----------|---------|-------|-------------|
-| `dimensions` | 384 | 1–2048 | Vector dimensionality (must match your embedding model) |
+|:---|:---|:---|:---|
+| `dimensions` | 384 | 1–4096 | Vector dimensionality (must match your embedding model) |
 | `capacity` | 100,000 | 1–10,000,000 | Maximum document count |
 | `similarityFunction` | COSINE | COSINE, DOT_PRODUCT, EUCLIDEAN | Distance metric |
+
 
 > [!TIP]
 > **Quick model reference:**
@@ -204,7 +251,7 @@ SPECTOR_API_KEY=my-secret-key mvn -Psynapse -pl synapse/spector-synapse spring-b
 
 | Parameter | Default | Range | Description |
 |-----------|---------|-------|-------------|
-| `spector.memory.strength.enabled` | `true` | true/false | Enable the dedicated strength and recall audit memory region (`RegionId.STRENGTH`) |
+| `spector.memory.strength.enabled` | `true` | true/false | Enable the dedicated off-heap strength memory region (`RegionId.STRENGTH`) |
 | `spector.memory.strength.stride-bytes` | `96` | 64–256 | Record stride in bytes for each strength entry (`DEFAULT_MEMORY_STRENGTH_STRIDE_BYTES`) |
 | `spector.memory.strength.auto-ltp-cooldown-ms` | `300000` (5 min) | ≥ 0 | Cooldown window in ms between passive Auto-LTP reinforcement passes |
 | `spector.memory.strength.auto-ltp-storage-increment` | `0.05` | 0.0–1.0 | Storage strength $S(t)$ increment applied during Auto-LTP passes |

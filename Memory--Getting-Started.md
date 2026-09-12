@@ -125,7 +125,7 @@ try (SpectorMemory memory = SpectorMemory.builder()
 
 ## Core Operations
 
-### Remember (Ingestion)
+### Remember (Remember Pathway)
 
 ```java
 // Async — returns CompletableFuture
@@ -139,7 +139,7 @@ CompletableFuture<Void> future = memory.remember(
 future.get(); // Block if needed
 ```
 
-### Recall (Retrieval)
+### Recall (Recall Pathway)
 
 ```java
 List<CognitiveResult> results = memory.recall("query text",
@@ -221,5 +221,5 @@ With `memory.enabled: true`, the MCP server registers all 16 cognitive memory to
 
 - :material-brain: [[**System Architecture**|Memory--Architecture]] — understand the full package hierarchy
 - :material-lightning-bolt: [[**6-Phase Scoring Pipeline**|Memory--Scoring-Pipeline]] — how recall actually works under the hood
-- :material-head-cog: [[**Biological Systems**|Memory--Cortex]] — explore each brain region
+- :material-head-cog: [[**Cognitive Subsystems**|Memory--Cortex]] — explore each cognitive subsystem
 - :material-speedometer: [[**Performance**|Memory--Performance]] — benchmarks and optimization techniques

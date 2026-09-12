@@ -314,6 +314,6 @@ When using the MCP tools, importance fusion happens automatically if the ingesti
 ## Next Steps
 
 - :material-star-shooting: [[**Salience & Persona Profiles**|Memory--Salience-Importance]] — topic interests, persona modulation, hierarchical merge
-- :material-flash: [[**Dopamine — Surprise Detection**|Memory--Dopamine]] — the biological novelty model
+- :material-flash: [[**Dopamine — Surprise Detection**|Memory--Dopamine]] — adaptive surprise detection
 - :material-brain: [[**Scoring Pipeline**|Memory--Scoring-Pipeline]] — the 6-phase SIMD scoring engine
 - :material-tag: [[**Cognitive Profiles**|Memory--Cognitive-Profiles]] — how profiles interact with importance

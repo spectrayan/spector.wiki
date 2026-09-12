@@ -21,7 +21,8 @@ graph TB
     end
 
     subgraph memory["memory/ (Cognitive Memory Engine)"]
-        spectormemory["spector-memory<br/><i>Bundle Kernel, Recall Pipeline & Daemons</i>"]
+        spectorkernel["spector-kernel<br/><i>Zero-GC Panama FFM, Bundles & Shapes</i>"]
+        spectormemory["spector-memory<br/><i>Cognitive Pathways & Daemons</i>"]
         providerApi["spector-provider-api<br/><i>Provider SPI</i>"]
         providers["spector-providers<br/><i>AI Providers (Ollama, OpenAI, ONNX)</i>"]
         ingestion["spector-ingestion<br/><i>File & sensory ingest pipeline</i>"]
@@ -65,11 +66,15 @@ graph TD
     cli --> mcp
     cli --> ingestion
 
+    memory --> kernel["🛡️ kernel"]
     memory --> index["📊 index"]
     memory --> core["🔬 core"]
     memory --> cpu["⚡ cpu"]
     memory --> config["⚙️ config"]
     memory --> providerApi["🧬 provider-api"]
+
+    kernel --> commons["📄 commons"]
+    inspect --> kernel
 
     index --> core
     index --> config
@@ -115,7 +120,7 @@ graph TD
     mcp --> memory
     synapseapp --> memory
 
-    memory --> recall["Recall Pipeline<br/><i>Dense + Sparse + Graph + Metamemory</i>"]
+    memory --> recall["Recall Pathway<br/><i>Dense + Sparse + Graph + Metamemory</i>"]
     memory --> daemons["Consolidation Daemons<br/><i>Eager, Synaptic, Circadian</i>"]
     memory --> storage["Bundle Kernel<br/><i>Off-Heap Memory Mapped</i>"]
 ```
@@ -143,7 +148,8 @@ graph TD
 
 | Module | Description |
 |:---|:---|
-| [[spector-memory|Modules--Spector-Memory]] | Flagship cognitive memory engine — 4-tier memory, bundle kernel, recall pipeline, consolidation daemons |
+| [[spector-kernel|Modules--Spector-Kernel]] | Sealed off-heap memory-mapped kernel — Java 25 Panama FFM, bundle containers, memory shapes, zero-GC |
+| [[spector-memory|Modules--Spector-Memory]] | Flagship cognitive memory engine — 4-tier memory, cognitive pathways (Remember, Recall, Reflect), consolidation daemons |
 | [[spector-provider-api|Modules--Spector-Provider-Api]] | Model-agnostic LLM and embedding provider SPI |
 | [[spector-providers|Modules--Spector-Providers]] | Out-of-the-box LLM/embedding providers (Ollama, OpenAI, Google, Anthropic, ONNX) |
 | [[spector-ingestion|Modules--Spector-Ingestion]] | Unified ingestion pipeline — chunking, sensory extractors (PDF, audio, images), metadata extraction |

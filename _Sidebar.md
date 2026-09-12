@@ -10,6 +10,7 @@
   - [[Quick Start|Getting-Started--Quickstart]]
   - [[Installation|Getting-Started--Installation]]
   - [[Developer Guide|Getting-Started--Developer-Guide]]
+  - [[JDK API Status|Getting-Started--Jdk-Api-Status]]
   - [[MCP Server|Sdk-Usage--Mcp-Server]]
   - [[Java SDK|Sdk-Usage--Java-Client]]
   - [[Java API Reference|Apidocs--Index.html]]
@@ -20,7 +21,15 @@
     - [[spector|Cli-Reference--Spector]]
     - [[spector-inspect|Cli-Reference--Spector-Inspect]]
   - [[REST API|Api-Reference--Rest-Endpoints]]
-  - [[Configuration|Configuration--Parameters]]
+  - [[API Playground|Api-Reference--Playground]]
+  - [[Error Codes|Api-Reference--Error-Codes]]
+  - **Configuration**
+    - [[Overview & Precedence|Configuration]]
+    - [[spector.yml Reference|Configuration--Spector-Yml]]
+    - [[Environment Variables & Secrets|Configuration--Environment-Variables]]
+    - [[Deployment & Cloud Config|Configuration--Deployment-Config]]
+    - [[REST API & Runtime Parameters|Configuration--Api-Parameters]]
+    - [[Engine & Algorithmic Tuning|Configuration--Parameters]]
   - **Deployment**
     - [[Docker & Compose|Deployment--Docker]]
     - [[Kubernetes & Helm|Deployment--Helm]]
@@ -36,6 +45,7 @@
   - [[Autonomous Identity & AISME|Memory--Aisme]]
   - [[Generative Dreaming & Thought Experiments|Memory--Dreaming]]
   - [[Constructive Simulation & Provenance|Memory--Constructive-Memory]]
+  - [[Theoretical Foundations|Memory--Theoretical-Foundations]]
   - **Retrieval Stack**
     - [[Overview|Memory--Retrieval-Overview]]
     - [[Keyword Retrieval (BM25)|Memory--Bm25]]
@@ -49,9 +59,9 @@
     - [[Importance Fusion (ICNU)|Memory--Importance-Fusion]]
   - **Salience & Importance**
     - [[Salience & Persona Profiles|Memory--Salience-Importance]]
-  - **Biological Systems**
-    - [[Overview|Memory--Biological-Systems]]
-    - [[Cortex — Tier Stores|Memory--Cortex]]
+  - **Cognitive Subsystems**
+    - [[Overview|Memory--Cognitive-Systems]]
+    - [[Cortex — 4-Tier Memory|Memory--Cortex]]
     - [[Hippocampus — Sleep Consolidation|Memory--Hippocampus]]
     - [[Synapse — Tags & Scoring|Memory--Synapse]]
     - [[Dopamine — Surprise Detection|Memory--Dopamine]]
@@ -68,6 +78,12 @@
     - [[Off-Heap Panama Design|Memory--Panama-Design]]
     - [[WAL Design|Memory--Wal-Design]]
   - [[Cognitive Evaluation|Memory--Evaluation]]
+- **Memory Kernel**
+  - [[Overview|Kernel]]
+  - [[Bundle Architecture|Kernel--Bundles]]
+  - [[Memory Shapes|Kernel--Shapes]]
+  - [[Binary Layouts & Tags|Kernel--Layouts]]
+  - [[WAL & Durability|Kernel--Wal-Recovery]]
 - **Synapse & Cortex**
   - [[Synapse Overview|Synapse]]
   - [[Cortex Dashboard & Chat|Cortex]]
@@ -79,15 +95,48 @@
   - [[Distributed Mode|Architecture--Distributed-Mode]]
   - [[Event Notifications|Architecture--Event-Notifications]]
   - [[Namespace Sharding|Architecture--Namespace-Sharding]]
+  - [[Salience & Importance Architecture|Architecture--Salience-Importance]]
   - [[GPU Acceleration|Architecture--Gpu-Acceleration]]
   - [[Performance Tuning|Operations--Performance-Tuning]]
   - [[Test Framework & LLM Judge|Architecture--Test-Framework]]
   - **Security & Data**
     - [[Encryption at Rest|Architecture--Encryption-At-Rest]]
+  - **Modules Registry**
+    - [[Overview|Modules]]
+    - **Foundation Layer (/nucleus)**
+      - [[spector-bom|Modules--Spector-Bom]]
+      - [[spector-commons|Modules--Spector-Commons]]
+      - [[spector-core|Modules--Spector-Core]]
+      - [[spector-cpu|Modules--Spector-Cpu]]
+      - [[spector-gpu|Modules--Spector-Gpu]]
+      - [[spector-hdc|Modules--Spector-Hdc]]
+      - [[spector-index|Modules--Spector-Index]]
+      - [[spector-config|Modules--Spector-Config]]
+      - [[spector-events|Modules--Spector-Events]]
+      - [[spector-test-support|Modules--Spector-Test-Support]]
+    - **Cognitive Layer (/memory)**
+      - [[spector-kernel|Modules--Spector-Kernel]]
+      - [[spector-memory|Modules--Spector-Memory]]
+      - [[spector-provider-api|Modules--Spector-Provider-Api]]
+      - [[spector-providers|Modules--Spector-Providers]]
+      - [[spector-ingestion|Modules--Spector-Ingestion]]
+      - [[spector-inspect|Modules--Spector-Inspect]]
+      - [[spector-metrics|Modules--Spector-Metrics]]
+    - **Gateway Layer (/synapse)**
+      - [[spector-synapse|Modules--Spector-Synapse]]
+      - [[spector-connector|Modules--Spector-Connector]]
+      - [[spector-mcp|Modules--Spector-Mcp]]
+      - [[spector-cli|Modules--Spector-Cli]]
+      - [[spector-spring|Modules--Spector-Spring]]
+      - [[spector-batch|Modules--Spector-Batch]]
+    - **Benchmarks & UI**
+      - [[spector-bench|Modules--Spector-Bench]]
+      - [[spector-cortex|Modules--Spector-Cortex]]
   - **Deep Dives**
     - [[ANN Search Primer|Deep-Dives--Ann-Search-Primer]]
     - [[HNSW Explained|Deep-Dives--Hnsw-Explained]]
     - [[SpectorIndex Architecture|Deep-Dives--Spector-Index-Architecture]]
+    - [[Provenance Region|Deep-Dives--Provenance-Region]]
     - [[SVASQ Quantization|Deep-Dives--Svasq-Deep-Dive]]
     - [[Understanding Quantization|Deep-Dives--Understanding-Quantization]]
     - [[Quantization Comparison|Deep-Dives--Quantization-Comparison]]
@@ -102,3 +151,7 @@
     - [[Labs]]
     - [[Research Roadmap|Labs--Roadmap]]
     - [[Hyperdimensional Computing|Labs--Hdc]]
+  - **Third-Party Legal**
+    - [[DejaVu Fonts|Apidocs--Legal--Dejavufonts]]
+    - [[jQuery|Apidocs--Legal--Jquery]]
+    - [[jQuery UI|Apidocs--Legal--Jqueryui]]

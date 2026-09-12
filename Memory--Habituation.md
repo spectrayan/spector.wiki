@@ -94,4 +94,4 @@ flowchart TD
 
 - :material-cancel: [[**Inhibition — Suppression**|Memory--Inhibition]] — explicit memory blocking
 - :material-link: [[**Hebbian — Association Learning**|Memory--Hebbian]] — how co-activation creates associations
-- :material-lightning-bolt: [[**6-Phase Scoring Pipeline**|Memory--Scoring-Pipeline]] — the full recall pipeline
+- :material-lightning-bolt: [[**6-Phase Scoring Engine**|Memory--Scoring-Pipeline]] — the fused SIMD kernel inside the Recall Pathway

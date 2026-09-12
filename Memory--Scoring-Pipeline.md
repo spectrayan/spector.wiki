@@ -1,7 +1,7 @@
 
 # The 6-Phase Scoring Pipeline
 
-The `CognitiveScorer` is the performance-critical inner loop of Spector Memory. It scans off-heap `MemorySegment` data using **six sequential phases**, each eliminating candidates before the expensive SIMD vector math. This design is inspired by the brain's **sensory gating** — the auditory cortex filters out background noise before the prefrontal cortex evaluates it.
+The `CognitiveScorer` is the performance-critical inner loop of Spector Memory's **Recall Pathway**. It scans off-heap `MemorySegment` data using **six sequential phases**, each eliminating candidates before the expensive SIMD vector math. This design is inspired by the brain's **sensory gating** — the auditory cortex filters out background noise before the prefrontal cortex evaluates it.
 
 ---
 
@@ -43,16 +43,17 @@ Spector fuses temporal decay and importance directly into the scoring loop — *
 
 For complete coverage of scoring regimes, see [[Scoring Regimes & Fusion Modes|Memory--Scoring-Regimes]].
 
-#### `MULTIPLICATIVE` Mode (Default)
-$$\text{FinalScore} = \text{BaseScore} \cdot (1.0 + \text{TagOverlap} \cdot \text{TagBoost})$$
+???+ note "📐 View Mathematical Derivation (MULTIPLICATIVE & ADDITIVE Scoring Modes)"
+    #### `MULTIPLICATIVE` Mode (Default)
+    $$\text{FinalScore} = \text{BaseScore} \cdot (1.0 + \text{TagOverlap} \cdot \text{TagBoost})$$
 
-Where $\text{BaseScore} = \text{Similarity} \cdot (1.0 + \text{Importance} \cdot \text{DecayFactor}) \cdot \text{ValenceMultiplier}$.
+    Where $\text{BaseScore} = \text{Similarity} \cdot (1.0 + \text{Importance} \cdot \text{DecayFactor}) \cdot \text{ValenceMultiplier}$.
 
-#### `ADDITIVE` Mode
-$$\text{BaseSimilarity} = \alpha \cdot \text{Similarity} + (1.0 - \alpha) \cdot \text{TagOverlap}$$
-$$\text{FinalScore} = \text{BaseSimilarity} \cdot (1.0 + \text{Importance} \cdot \text{DecayFactor}) \cdot \text{ValenceMultiplier}$$
+    #### `ADDITIVE` Mode
+    $$\text{BaseSimilarity} = \alpha \cdot \text{Similarity} + (1.0 - \alpha) \cdot \text{TagOverlap}$$
+    $$\text{FinalScore} = \text{BaseSimilarity} \cdot (1.0 + \text{Importance} \cdot \text{DecayFactor}) \cdot \text{ValenceMultiplier}$$
 
-Where $\alpha \in [0.0, 1.0]$ is the user-configurable weight.
+    Where $\alpha \in [0.0, 1.0]$ is the user-configurable weight balancing vector proximity with exact metadata tag intersection.
 
 ---
 
@@ -297,7 +298,7 @@ graph TD
 
 ## Parallel Tier Scanning
 
-The `RecallPipeline` scans all tiers in parallel using Virtual Threads:
+The `RecallPathway` scans all tiers in parallel using Virtual Threads:
 
 ```mermaid
 gantt

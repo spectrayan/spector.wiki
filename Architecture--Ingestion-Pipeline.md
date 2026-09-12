@@ -17,7 +17,7 @@ CLI/MCP/Server → IngestionPipeline
              (CognitiveIngestionTarget)
 ```
 
-- **`IngestionPipeline`** (in `spector-ingestion`) — unified chunk → embed → store orchestrator with builder pattern
+- **`IngestionPipeline`** (in `spector-ingestion`) — unified chunk → embed → store orchestrator
 - **`IngestionTarget`** (in `spector-ingestion`) — abstraction for storage backends (e.g. `memory.target()`)
 - **`FileDiscoveryService`** (in `spector-ingestion`) — pure file discovery + title extraction utility
 
@@ -29,7 +29,7 @@ The ingestion module is a **low-level utility** with no dependency on engine, ru
 
 | Class | Purpose |
 |-------|---------|
-| `IngestionPipeline` | Builder-configured orchestrator — chunk → embed → store |
+| `IngestionPipeline` | Configured orchestrator — chunk → embed → store |
 | `IngestionTarget` | Interface for storage backends (`ingest(id, text, vector)`) |
 | `IngestionResult` | Outcome with chunk counts, failures, timing |
 | `FileDiscoveryService` | File discovery, title extraction, config-driven filtering |
@@ -51,7 +51,7 @@ flowchart LR
 
 ---
 
-## 🏗️ Builder Pattern
+## 🏗️ Pipeline Configuration
 
 The pipeline is configured once via a builder, then reused for all ingestion in a session:
 
@@ -201,18 +201,18 @@ IngestionPipeline                        CognitiveIngestionTarget
     │                                           │
     │  ingest(id, text, vector)                 │
     ├──────────────────────────────────────────► │
-    │                                           ├── 2. Encode synaptic tags (Bloom filter)
+    │                                           ├── 2. Encode synaptic tags (128-bit Bloom filter)
     │                                           ├── 3. Compute surprise (Dopamine)
     │                                           ├── 3b. ICNU fusion (if hints provided)
     │                                           ├── 4. Flashbulb check (extreme surprise)
     │                                           ├── 5. Quantize to INT8
-    │                                           ├── 6. Build cognitive header
-    │                                           ├── 7. Write to tier store
+    │                                           ├── 6. Build 64-byte encoding header & strength entry
+    │                                           ├── 7. Write to bundle partition via NamespaceKernel
     │                                           ├── 8. Register in MemoryIndex
     │                                           └── 9. WAL append
 ```
 
-`SpectorMemory.remember()` calls `CognitiveIngestionTarget.ingestCognitive()` directly with full cognitive parameters (type, tags, source, ICNU hints).
+`SpectorMemory.remember()` routes directly to the Remember Pathway with full cognitive parameters (type, tags, source, ICNU hints).
 
 ---
 
