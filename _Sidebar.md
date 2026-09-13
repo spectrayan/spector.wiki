@@ -147,6 +147,7 @@
 - **Community**
   - [[Contributing|Operations--Contributing]]
   - [[FAQ|FAQ]]
+  - [[Glossary|Glossary]]
   - [[Roadmap|Roadmap]]
   - **🔬 Labs**
     - [[Labs]]
