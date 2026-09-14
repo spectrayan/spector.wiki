@@ -35,6 +35,7 @@
     - [[Kubernetes & Helm|Deployment--Helm]]
     - [[Terraform Cloud Modules|Deployment--Terraform]]
     - [[Disaster Recovery Runbook|Operations--Disaster-Recovery]]
+    - [[Observability & Metrics|Operations--Observability]]
 - **Cognitive Memory**
   - [[Overview|Memory]]
   - [[Getting Started|Memory--Getting-Started]]
