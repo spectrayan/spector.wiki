@@ -43,7 +43,7 @@
   - [[Architecture|Memory--Architecture]]
   - [[The 6-Phase Scoring Pipeline|Memory--Scoring-Pipeline]]
   - [[Scoring Regimes & Fusion Modes|Memory--Scoring-Regimes]]
-  - [[Autonomous Identity & AISME|Memory--Aisme]]
+  - [[Active Inference Self-Model Engine (AISME)|Memory--Aisme]]
   - [[Generative Dreaming & Thought Experiments|Memory--Dreaming]]
   - [[Constructive Simulation & Provenance|Memory--Constructive-Memory]]
   - [[Theoretical Foundations|Memory--Theoretical-Foundations]]
