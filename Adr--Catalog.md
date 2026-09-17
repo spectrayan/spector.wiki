@@ -1,11 +1,11 @@
 # Architecture Decision Records (ADRs) — Master Catalog
 
-> **Authoritative registry of all 80 Architecture Decision Records governing Spector.** Every record tracks architectural rationale, options evaluated, trade-offs accepted, and code verification against `main`.
+> **Authoritative registry of all 82 Architecture Decision Records governing Spector.** Every record tracks architectural rationale, options evaluated, trade-offs accepted, and code verification against `main`.
 
 > [!NOTE]
 > The Active Inference Self-Model Engine verification report has graduated to the architecture audit section: [[Architecture Verification Report: Active Inference Self-Model Engine (AISME)|Architecture--Aisme-Completeness-Verification-Report]].
 
-## Master Registry (0001–0080)
+## Master Registry (0001–0082)
 
 | ADR | Title | Status | Date | Target File |
 |:---|:---|:---:|:---:|:---|
@@ -89,6 +89,8 @@
 | **ADR-0078** | [[Salience Network and Thalamic Cognitive Profiles Architecture|Adr--0078-Salience-Network-And-Thalamic-Cognitive-Profiles]] | `Accepted (Implemented)` | 2026-08-23 | [[`0078-salience-network-and-thalamic-cognitive-profiles.md`|Adr--0078-Salience-Network-And-Thalamic-Cognitive-Profiles]] |
 | **ADR-0079** | [[Asynchronous Memory Event and Telemetry Notification Bus|Adr--0079-Memory-Event-And-Telemetry-Notification-Bus]] | `Accepted (Implemented)` | 2026-08-25 | [[`0079-memory-event-and-telemetry-notification-bus.md`|Adr--0079-Memory-Event-And-Telemetry-Notification-Bus]] |
 | **ADR-0080** | [[Observed Memory and Pathway Metrics Telemetry Architecture|Adr--0080-Observed-Memory-And-Pathway-Metrics-Telemetry]] | `Accepted (Implemented)` | 2026-08-28 | [[`0080-observed-memory-and-pathway-metrics-telemetry.md`|Adr--0080-Observed-Memory-And-Pathway-Metrics-Telemetry]] |
+| **ADR-0081** | [[Dedicated Reactive Cell Ingress Router|Adr--0081-Dedicated-Reactive-Cell-Ingress-Router]] | `Accepted` | 2026-09-15 | [[`0081-dedicated-reactive-cell-ingress-router.md`|Adr--0081-Dedicated-Reactive-Cell-Ingress-Router]] |
+| **ADR-0082** | [[Index Plane Lifecycle, Derived Views, and Reconciliation|Adr--0082-Index-Plane-Lifecycle-And-Derived-View-Reconciliation]] | `Proposed` | 2026-09-17 | [[`0082-index-plane-lifecycle-and-derived-view-reconciliation.md`|Adr--0082-Index-Plane-Lifecycle-And-Derived-View-Reconciliation]] |
 
 ---
 
@@ -110,6 +112,7 @@ Low-level memory alignment, zero-GC layouts, entity graphs, off-heap bundles, an
 - **[[ADR-0047: Episodic Memory and Engram Model Hierarchy|Adr--0047-Episodic-Memory-And-Engram-Model]]** (`Accepted (Implemented)`)
 - **[[ADR-0057: Remediation of Hardcoded Memory Offsets and Alignment Constants|Adr--0057-Hardcoded-Memory-Offsets-And-Alignment-Constants]]** (`Accepted (Implemented)`)
 - **[[ADR-0062: Spector Memory Organization — Three-Plane Architecture|Adr--0062-Memory-Organization-Three-Plane-Architecture]]** (`Accepted (Implemented)`)
+- **[[ADR-0082: Index Plane Lifecycle, Derived Views, and Reconciliation|Adr--0082-Index-Plane-Lifecycle-And-Derived-View-Reconciliation]]** (`Proposed`)
 
 ### 2. Cognitive Neuroscience, Active Inference & Dynamic Mind Simulation
 Biological memory pathways, free-energy active inference, dynamic dreaming, associative manifolds, and speech prosody:
@@ -185,3 +188,4 @@ Hardware Abstraction Layer (HAL), actor concurrency, clustering & cell HA, REST/
 - **[[ADR-0077: Model B Asynchronous Task Queue and Context-Propagated Concurrency|Adr--0077-Model-B-Asynchronous-Task-Queue-Concurrency]]** (`Accepted (Implemented)`)
 - **[[ADR-0079: Asynchronous Memory Event and Telemetry Notification Bus|Adr--0079-Memory-Event-And-Telemetry-Notification-Bus]]** (`Accepted (Implemented)`)
 - **[[ADR-0080: Observed Memory and Pathway Metrics Telemetry Architecture|Adr--0080-Observed-Memory-And-Pathway-Metrics-Telemetry]]** (`Accepted (Implemented)`)
+- **[[ADR-0081: Dedicated Reactive Cell Ingress Router|Adr--0081-Dedicated-Reactive-Cell-Ingress-Router]]** (`Accepted`)

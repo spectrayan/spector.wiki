@@ -107,7 +107,7 @@
   - **Architecture Decision Records (ADRs)**
     - [[Overview|Adr--Readme]]
     - [[Template|Adr--0000-Template]]
-    - [[Master Catalog (0001-0080)|Adr--Catalog]]
+    - [[Master Catalog (0001-0082)|Adr--Catalog]]
     - **Memory Kernel & Storage Formats**
       - [[ADR-0001: Graph Compression Strategy for Entity Graph|Adr--0001-Graph-Compression-Strategy]]
       - [[ADR-0002: Multi-Partition Recall Fan-Out & Frozen Reten...|Adr--0002-Multi-Partition-Recall-Fanout]]
@@ -122,6 +122,7 @@
       - [[ADR-0047: Episodic Memory and Engram Model Hierarchy|Adr--0047-Episodic-Memory-And-Engram-Model]]
       - [[ADR-0057: Remediation of Hardcoded Memory Offsets and Alignment Constants|Adr--0057-Hardcoded-Memory-Offsets-And-Alignment-Constants]]
       - [[ADR-0062: Spector Memory Organization — Three-Plane Architecture|Adr--0062-Memory-Organization-Three-Plane-Architecture]]
+      - [[ADR-0082: Index Plane Lifecycle, Derived Views, and Reconciliation|Adr--0082-Index-Plane-Lifecycle-And-Derived-View-Reconciliation]]
     - **Active Inference Self-Model Engine (AISME)**
       - [[ADR-0006: Episodic Conversation Architecture|Adr--0006-Episodic-Conversation-Architecture]]
       - [[ADR-0007: ReflectPathway — Biological Sleep Consolidation|Adr--0007-Reflect-Pathway-Sleep-Consolidation]]
