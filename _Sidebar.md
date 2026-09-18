@@ -192,6 +192,7 @@
       - [[ADR-0077: Model B Asynchronous Task Queue and Concurrency|Adr--0077-Model-B-Asynchronous-Task-Queue-Concurrency]]
       - [[ADR-0079: Asynchronous Memory Event and Telemetry Notification Bus|Adr--0079-Memory-Event-And-Telemetry-Notification-Bus]]
       - [[ADR-0080: Observed Memory and Pathway Metrics Telemetry Architecture|Adr--0080-Observed-Memory-And-Pathway-Metrics-Telemetry]]
+      - [[ADR-0081: Dedicated Reactive Ingress and In-Process Path Router|Adr--0081-Dedicated-Reactive-Cell-Ingress-Router]]
   - **Modules Registry**
     - [[Overview|Modules]]
     - **Foundation Layer (/nucleus)**
