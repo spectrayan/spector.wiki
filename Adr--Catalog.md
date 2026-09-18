@@ -1,11 +1,11 @@
 # Architecture Decision Records (ADRs) — Master Catalog
 
-> **Authoritative registry of all 82 Architecture Decision Records governing Spector.** Every record tracks architectural rationale, options evaluated, trade-offs accepted, and code verification against `main`.
+> **Authoritative registry of all 83 Architecture Decision Records governing Spector.** Every record tracks architectural rationale, options evaluated, trade-offs accepted, and code verification against `main`.
 
 > [!NOTE]
 > The Active Inference Self-Model Engine verification report has graduated to the architecture audit section: [[Architecture Verification Report: Active Inference Self-Model Engine (AISME)|Architecture--Aisme-Completeness-Verification-Report]].
 
-## Master Registry (0001–0082)
+## Master Registry (0001–0083)
 
 | ADR | Title | Status | Date | Target File |
 |:---|:---|:---:|:---:|:---|
@@ -91,6 +91,7 @@
 | **ADR-0080** | [[Observed Memory and Pathway Metrics Telemetry Architecture|Adr--0080-Observed-Memory-And-Pathway-Metrics-Telemetry]] | `Accepted (Implemented)` | 2026-08-28 | [[`0080-observed-memory-and-pathway-metrics-telemetry.md`|Adr--0080-Observed-Memory-And-Pathway-Metrics-Telemetry]] |
 | **ADR-0081** | [[Dedicated Reactive Cell Ingress Router|Adr--0081-Dedicated-Reactive-Cell-Ingress-Router]] | `Accepted` | 2026-09-15 | [[`0081-dedicated-reactive-cell-ingress-router.md`|Adr--0081-Dedicated-Reactive-Cell-Ingress-Router]] |
 | **ADR-0082** | [[Index Plane Lifecycle, Derived Views, and Reconciliation|Adr--0082-Index-Plane-Lifecycle-And-Derived-View-Reconciliation]] | `Proposed` | 2026-09-17 | [[`0082-index-plane-lifecycle-and-derived-view-reconciliation.md`|Adr--0082-Index-Plane-Lifecycle-And-Derived-View-Reconciliation]] |
+| **ADR-0083** | [[Namespace-Isolated Memory Analytics and Stats Telemetry|Adr--0083-Namespace-Isolated-Memory-Analytics-Telemetry]] | `Proposed` | 2026-09-18 | [[`0083-namespace-isolated-memory-analytics-telemetry.md`|Adr--0083-Namespace-Isolated-Memory-Analytics-Telemetry]] |
 
 ---
 
@@ -189,3 +190,4 @@ Hardware Abstraction Layer (HAL), actor concurrency, clustering & cell HA, REST/
 - **[[ADR-0079: Asynchronous Memory Event and Telemetry Notification Bus|Adr--0079-Memory-Event-And-Telemetry-Notification-Bus]]** (`Accepted (Implemented)`)
 - **[[ADR-0080: Observed Memory and Pathway Metrics Telemetry Architecture|Adr--0080-Observed-Memory-And-Pathway-Metrics-Telemetry]]** (`Accepted (Implemented)`)
 - **[[ADR-0081: Dedicated Reactive Cell Ingress Router|Adr--0081-Dedicated-Reactive-Cell-Ingress-Router]]** (`Accepted`)
+- **[[ADR-0083: Namespace-Isolated Memory Analytics and Stats Telemetry|Adr--0083-Namespace-Isolated-Memory-Analytics-Telemetry]]** (`Proposed`)
