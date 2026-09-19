@@ -107,7 +107,7 @@
   - **Architecture Decision Records (ADRs)**
     - [[Overview|Adr--Readme]]
     - [[Template|Adr--0000-Template]]
-    - [[Master Catalog (0001-0083)|Adr--Catalog]]
+    - [[Master Catalog (0001-0085)|Adr--Catalog]]
     - **Memory Kernel & Storage Formats**
       - [[ADR-0001: Graph Compression Strategy for Entity Graph|Adr--0001-Graph-Compression-Strategy]]
       - [[ADR-0002: Multi-Partition Recall Fan-Out & Frozen Reten...|Adr--0002-Multi-Partition-Recall-Fanout]]
@@ -194,6 +194,8 @@
       - [[ADR-0080: Observed Memory and Pathway Metrics Telemetry Architecture|Adr--0080-Observed-Memory-And-Pathway-Metrics-Telemetry]]
       - [[ADR-0081: Dedicated Reactive Ingress and In-Process Path Router|Adr--0081-Dedicated-Reactive-Cell-Ingress-Router]]
       - [[ADR-0083: Namespace-Isolated Memory Analytics & Telemetry|Adr--0083-Namespace-Isolated-Memory-Analytics-Telemetry]]
+      - [[ADR-0084: Dual-Plane Conversation Persistence|Adr--0084-Dual-Plane-Conversation-Persistence]]
+      - [[ADR-0085: Dynamic Synapse Configuration Overrides and Runtime Propagation|Adr--0085-Dynamic-Synapse-Configuration-And-Runtime-Propagation]]
   - **Modules Registry**
     - [[Overview|Modules]]
     - **Foundation Layer (/nucleus)**

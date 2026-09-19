@@ -92,6 +92,8 @@
 | **ADR-0081** | [[Dedicated Reactive Cell Ingress Router|Adr--0081-Dedicated-Reactive-Cell-Ingress-Router]] | `Accepted` | 2026-09-15 | [[`0081-dedicated-reactive-cell-ingress-router.md`|Adr--0081-Dedicated-Reactive-Cell-Ingress-Router]] |
 | **ADR-0082** | [[Index Plane Lifecycle, Derived Views, and Reconciliation|Adr--0082-Index-Plane-Lifecycle-And-Derived-View-Reconciliation]] | `Proposed` | 2026-09-17 | [[`0082-index-plane-lifecycle-and-derived-view-reconciliation.md`|Adr--0082-Index-Plane-Lifecycle-And-Derived-View-Reconciliation]] |
 | **ADR-0083** | [[Namespace-Isolated Memory Analytics and Stats Telemetry|Adr--0083-Namespace-Isolated-Memory-Analytics-Telemetry]] | `Proposed` | 2026-09-18 | [[`0083-namespace-isolated-memory-analytics-telemetry.md`|Adr--0083-Namespace-Isolated-Memory-Analytics-Telemetry]] |
+| **ADR-0084** | [[Dual-Plane Conversation Persistence|Adr--0084-Dual-Plane-Conversation-Persistence]] | `Proposed` | 2026-09-19 | [[`0084-dual-plane-conversation-persistence.md`|Adr--0084-Dual-Plane-Conversation-Persistence]] |
+| **ADR-0085** | [[Dynamic Synapse Configuration Overrides and SpectorMemory Runtime Propagation Architecture|Adr--0085-Dynamic-Synapse-Configuration-And-Runtime-Propagation]] | `Proposed` | 2026-09-19 | [[`0085-dynamic-synapse-configuration-and-runtime-propagation.md`|Adr--0085-Dynamic-Synapse-Configuration-And-Runtime-Propagation]] |
 
 ---
 
@@ -191,3 +193,5 @@ Hardware Abstraction Layer (HAL), actor concurrency, clustering & cell HA, REST/
 - **[[ADR-0080: Observed Memory and Pathway Metrics Telemetry Architecture|Adr--0080-Observed-Memory-And-Pathway-Metrics-Telemetry]]** (`Accepted (Implemented)`)
 - **[[ADR-0081: Dedicated Reactive Cell Ingress Router|Adr--0081-Dedicated-Reactive-Cell-Ingress-Router]]** (`Accepted`)
 - **[[ADR-0083: Namespace-Isolated Memory Analytics and Stats Telemetry|Adr--0083-Namespace-Isolated-Memory-Analytics-Telemetry]]** (`Proposed`)
+- **[[ADR-0084: Dual-Plane Conversation Persistence|Adr--0084-Dual-Plane-Conversation-Persistence]]** (`Proposed`)
+- **[[ADR-0085: Dynamic Synapse Configuration Overrides and SpectorMemory Runtime Propagation Architecture|Adr--0085-Dynamic-Synapse-Configuration-And-Runtime-Propagation]]** (`Proposed`)
