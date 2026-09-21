@@ -32,6 +32,7 @@ graph TD
 ```
 
 1. **Pure Encoding Identity**: The primary engram record contains only immutable or read-mostly attributes established during memory ingestion. It remains static during search operations.
+
 2. **Strength Region**: All mutable metrics—including Bjork storage strength, explicit agent reinforcement counts, passive auto-LTP retrieval counts, and ACT-R recall timestamp history—are relocated to an independent 96-byte record within the dedicated **Strength Region** (`RegionId.STRENGTH`).
 
 ---
@@ -201,11 +202,52 @@ The **Insular Sub-Header** (`InsularLayout`, identifier `0x494E534C` / `'INSL'`)
 | `0x08` | 8B | `updated_at` | int64 | Epoch milliseconds timestamp when the self-model was last written. |
 | `0x10` | 4B | `checksum` | int32 | CRC-32C checksum computed over the UTF-8 JSON payload bytes. |
 | `0x14` | 4B | `flags` | int32 | Presence indicator: `0` = `FLAG_EMPTY` (no model), `1` = `FLAG_PRESENT`. |
-| `0x18` | 8B | `_reserved` | bytes | Zero-padded reserved block for future interoceptive telemetry fields. |
+| `0x18` | 8B | `_reserved` | bytes | Zero-padded reserved block for future self-model telemetry fields. |
 | `0x20` | Var | `payload` | bytes | Raw UTF-8 JSON payload containing the active self-model and dynamic salience markers. |
 
 ### Data Integrity & Reentrant Protection
 
 1. **Hardware CRC-32C Integrity**: Every write calculates a castagnoli CRC-32C checksum over the JSON payload. On read, the checksum is verified before decoding to guarantee corruption-free state recovery.
+
 2. **Atomic Region Synchronization**: Upon updating the insular sub-header, the enclosing `RegionPreamble` item count and timestamp are atomically refreshed, and the underlying memory-mapped file slice is flushed (`force()`).
+
 3. **Capacity Guardrails**: Payloads larger than the allocated region capacity (typically 512 KB in standard namespaces) are rejected immediately to protect contiguous bundle alignment.
+
+---
+
+## Region Layout Index
+
+Every memory region has a dedicated documentation page with full wire diagrams, field specifications, and access patterns. See the [[Region Reference|Kernel--Regions]] for the complete index.
+
+| Region | ID | Bundle | Layout Class | Shape | Page |
+|:---|:---:|:---|:---|:---|:---|
+| **Semantic** | 0 | partition | `SemanticLayout` | Record | [[→|Kernel--Regions--Semantic]] |
+| **Episodic** | 1 | partition | `EpisodicLayout` | Record | [[→|Kernel--Regions--Episodic]] |
+| **Procedural** | 2 | partition | `ProceduralLayout` | Record | [[→|Kernel--Regions--Procedural]] |
+| **Text** | 3 | partition | `TextBlobLayout` | Append | [[→|Kernel--Regions--Text]] |
+| **Strength** | 4 | partition | `StrengthLayout` | Record | [[→|Kernel--Regions--Strength]] |
+| **Working** | 10 | runtime | `WorkingLayout` | Record | [[→|Kernel--Regions--Working]] |
+| **CoActivation** | 11 | runtime | `CoActivationLayout` | HashTable | [[→|Kernel--Regions--Coactivation]] |
+| **Index MIDX** | 12 | runtime | `IndexEntryLayout` | Record | [[→|Kernel--Regions--Index-Midx]] |
+| **Index IDPL** | 13 | runtime | `IdBlobLayout` | Append | [[→|Kernel--Regions--Index-Idpl]] |
+| **Hebbian** | 14 | runtime | `HebbianLayout` | Graph | [[→|Kernel--Regions--Hebbian]] |
+| **Temporal Chain** | 15 | runtime | `TemporalLayout` | Chain | [[→|Kernel--Regions--Temporal-Chain]] |
+| **Temporal Facts** | 16 | runtime | `TemporalFactLayout` | Append | [[→|Kernel--Regions--Temporal-Facts]] |
+| **Entity Directory** | 17 | runtime | `EntityDirectoryLayout` | Record | [[→|Kernel--Regions--Entity-Directory]] |
+| **Entity Names** | 18 | runtime | `RegistryLayout` | Registry | [[→|Kernel--Regions--Entity-Names]] |
+| **HyperGraph** | 19 | runtime | `HyperEntityLayout` | Graph | [[→|Kernel--Regions--Hypergraph]] |
+| **Entity Types** | 20 | runtime | `RegistryLayout` | Registry | [[→|Kernel--Regions--Entity-Types]] |
+| **Relation Types** | 21 | runtime | `RegistryLayout` | Registry | [[→|Kernel--Regions--Relation-Types]] |
+| **BM25** | 22 | runtime | — | Append | [[→|Kernel--Regions--Bm25]] |
+| **Checkpoint** | 23 | runtime | — | — | [[→|Kernel--Regions--Checkpoint]] |
+| **Insula** | 24 | runtime | `InsularLayout` | Insular | [[→|Kernel--Regions--Insula]] |
+| **Continuity** | 25 | runtime | `ContinuityLayout` | Record | [[→|Kernel--Regions--Continuity]] |
+| **Provenance** | 26 | runtime | `ProvenanceLayout` | Record | [[→|Kernel--Regions--Provenance]] |
+| **SPLADE** | 27 | runtime | — | Append | [[→|Kernel--Regions--Splade]] |
+| **Entity Reverse** | 28 | runtime | — | — | [[→|Kernel--Regions--Entity-Reverse-Index]] |
+| **Header** | 0 | identity | `BundleFileLayout` | Bundle | [[→|Kernel--Regions--Identity-Header]] |
+| **Soul** | 1 | identity | `InsularLayout` | Insular | [[→|Kernel--Regions--Soul]] |
+| **Salience** | 2 | identity | — | Record | [[→|Kernel--Regions--Salience]] |
+| **Continuity** | 3 | identity | `ContinuityLayout` | Record | [[→|Kernel--Regions--Identity-Continuity]] |
+| **Policy** | 4 | identity | — | Record | [[→|Kernel--Regions--Policy]] |
+| **Org Directory** | 5 | identity | — | Record | [[→|Kernel--Regions--Org-Dir]] |
