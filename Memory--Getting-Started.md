@@ -221,5 +221,5 @@ With `memory.enabled: true`, the MCP server registers all 16 cognitive memory to
 
 - :material-brain: [[**System Architecture**|Memory--Architecture]] — understand the full package hierarchy
 - :material-lightning-bolt: [[**6-Phase Scoring Pipeline**|Memory--Scoring-Pipeline]] — how recall actually works under the hood
-- :material-head-cog: [[**Cognitive Subsystems**|Memory--Cortex]] — explore each cognitive subsystem
+- :material-head-cog: [[**Cognitive Subsystems**|Memory--Tiers]] — explore each cognitive subsystem
 - :material-speedometer: [[**Performance**|Memory--Performance]] — benchmarks and optimization techniques

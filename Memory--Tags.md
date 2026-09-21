@@ -1,13 +1,11 @@
 
-# 🔗 Synapse — Tags & Cognitive Scoring
-
-> **Biological Analog**: In neuroscience, the **Synaptic Tagging and Capture (STC)** hypothesis (Frey & Morris, 1997) describes how synapses are "tagged" during learning with lightweight chemical markers. These tags identify *what* the memory is about and *when* it was formed, enabling the brain to route consolidation activity efficiently.
+# Tags and Bloom Gating
 
 ---
 
 ## 64-Byte Pure Encoding Header (V2)
 
-Every cognitive memory record begins with a synaptic header — the digital equivalent of a biological synaptic tag. The header is strictly aligned to a full **CPU cache line** (64 bytes) for optimal sequential scan performance.
+Every cognitive memory record begins with an encoding header. The header is strictly aligned to a full **CPU cache line** (64 bytes) for optimal sequential scan performance.
 
 ```mermaid
 graph LR
@@ -203,5 +201,5 @@ Every time a memory is explicitly reinforced by an agent or user (`client.memory
 
 - :material-lightning-bolt: [[**The 6-Phase Scoring Pipeline**|Memory--Scoring-Pipeline]] — hot-loop SIMD scoring
 - :material-memory: [[**Memory Kernel Layouts**|Kernel--Layouts]] — byte-level layout specifications
-- :material-head-cog: [[**Dopamine — Surprise Detection**|Memory--Dopamine]] — Bayesian surprise and flashbulb memories
-- :material-brain: [[**Cortex — 4-Tier Memory**|Memory--Cortex]] — 4 cognitive memory tiers
+- :material-head-cog: [[**Dopamine — Surprise Detection**|Memory--Novelty]] — Bayesian surprise and flashbulb memories
+- :material-brain: [[**Cortex — 4-Tier Memory**|Memory--Tiers]] — 4 cognitive memory tiers

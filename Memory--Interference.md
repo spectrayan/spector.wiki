@@ -1,7 +1,5 @@
 
-# 🔀 Interference — Deduplication
-
-> **Biological Analog**: **Proactive interference** occurs when old memories interfere with new learning. If you move to a new city, your old address "interferes" when you try to recall the new one. The brain resolves this by strengthening the newer trace and weakening the old one.
+# Dedup and Interference
 
 ---
 

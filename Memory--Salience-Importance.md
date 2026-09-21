@@ -480,9 +480,9 @@ flowchart TD
 
 ## Next Steps
 
-- :material-flash: [[**Dopamine — Surprise Detection**|Memory--Dopamine]] — the biological model in detail
+- :material-flash: [[**Dopamine — Surprise Detection**|Memory--Novelty]] — the biological model in detail
 - :material-chart-bar: [[**Importance Fusion (ICNU)**|Memory--Importance-Fusion]] — the four-signal fusion
-- :material-sleep: [[**Hippocampus — Sleep Consolidation**|Memory--Hippocampus]] — how importance decays
+- :material-sleep: [[**Hippocampus — Sleep Consolidation**|Memory--Consolidation]] — how importance decays
 - :material-shield-lock: [[**Encryption at Rest**|Architecture--Encryption-At-Rest]] — how encrypted data interacts with importance
 - :material-brain: [[**Cognitive Profiles**|Memory--Cognitive-Profiles]] — how profiles interact with importance
 - :material-bell-ring: [[**Event Notifications**|Architecture--Event-Notifications]] — how importance changes trigger events

@@ -501,7 +501,7 @@ Dr. Jones querying the same hospital's Spector instance **cannot see Dr. Smith's
 - [[Cognitive Profiles|Memory--Cognitive-Profiles]] — Deep dive on all 12 profiles with biological analogs
 - [[Salience & Persona Profiles|Memory--Salience-Importance]] — Personalized importance with persona-based modulation
 - [[Scoring Pipeline|Memory--Scoring-Pipeline]] — The 6-phase SIMD scoring engine
-- [[Hebbian Association|Memory--Hebbian]] — Co-activation learning and spreading activation
+- [[Hebbian Association|Memory--Association-Graph]] — Co-activation learning and spreading activation
 - [[Lateral Retrieval|Memory--Lateral-Retrieval]] — Cross-domain dual-heap mechanics
 - [[Encryption at Rest|Architecture--Encryption-At-Rest]] — Per-tenant/per-user encryption architecture
 - [[API Reference|Memory--Api-Reference]] — Full Java API documentation

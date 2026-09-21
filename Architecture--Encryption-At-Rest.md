@@ -479,7 +479,7 @@ In strict security mode (`SPECTOR_STRICT_SECURITY=true`), P0 failures block star
 
 ## Next Steps
 
-- :material-flash: [[**Dopamine — Surprise Detection**|Memory--Dopamine]] — how importance is computed
+- :material-flash: [[**Dopamine — Surprise Detection**|Memory--Novelty]] — how importance is computed
 - :material-brain: [[**Salience & Importance**|Architecture--Salience-Importance]] — personalized importance via salience profiles
-- :material-tag: [[**Synapse — Tags & Scoring**|Memory--Synapse]] — the 64-byte header where encrypted tags live
+- :material-tag: [[**Synapse — Tags & Scoring**|Memory--Tags]] — the 64-byte header where encrypted tags live
 - :material-database: [[**WAL Design**|Memory--Wal-Design]] — write-ahead log internals

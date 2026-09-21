@@ -7,7 +7,7 @@ The **ICNU Importance Fusion** system computes a memory's importance score at in
 
 ## The Problem
 
-Without ICNU, importance is determined solely by the [[Surprise Detector|Memory--Dopamine]] — a statistical outlier test based on how "surprising" a memory's embedding is relative to recent memories. This works well for detecting unusual information, but has blind spots:
+Without ICNU, importance is determined solely by the [[Surprise Detector|Memory--Novelty]] — a statistical outlier test based on how "surprising" a memory's embedding is relative to recent memories. This works well for detecting unusual information, but has blind spots:
 
 - A memory about a user's **urgent deadline** might not be statistically surprising
 - A memory about a **challenging technical problem** might have a common embedding
@@ -314,6 +314,6 @@ When using the MCP tools, importance fusion happens automatically if the ingesti
 ## Next Steps
 
 - :material-star-shooting: [[**Salience & Persona Profiles**|Memory--Salience-Importance]] — topic interests, persona modulation, hierarchical merge
-- :material-flash: [[**Dopamine — Surprise Detection**|Memory--Dopamine]] — adaptive surprise detection
+- :material-flash: [[**Dopamine — Surprise Detection**|Memory--Novelty]] — adaptive surprise detection
 - :material-brain: [[**Scoring Pipeline**|Memory--Scoring-Pipeline]] — the 6-phase SIMD scoring engine
 - :material-tag: [[**Cognitive Profiles**|Memory--Cognitive-Profiles]] — how profiles interact with importance

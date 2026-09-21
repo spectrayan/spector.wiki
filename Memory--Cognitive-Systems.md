@@ -52,15 +52,15 @@ graph TB
 
 | System | Brain Region | Key Concept | Spector Implementation | Reference |
 |---|---|---|---|---|
-| [[**Cortex**|Memory--Cortex]] | Prefrontal, Hippocampus, Neocortex, Basal Ganglia | Multi-store memory model | 4-tier off-heap stores (Working, Episodic, Semantic, Procedural) | Atkinson & Shiffrin, 1968[^1]; Baddeley, 2000[^21]; McClelland et al., 1995[^20] |
-| [[**Synapse**|Memory--Synapse]] | Synaptic junction | Synaptic tagging & capture | 128-bit Bloom filter tag encoding, 64B binary EncodingHeader | Frey & Morris, 1997[^2] |
-| [[**Dopamine**|Memory--Dopamine]] | Ventral tegmental area | Prediction error signaling | Welford Z-score surprise detection, flashbulb encoding | Schultz, 1997[^3] |
-| [[**Amygdala**|Memory--Amygdala]] | Amygdala | Emotional memory modulation | Signed valence byte (-128 to +127), emotional filtering | McGaugh, 2004[^4] |
-| [[**4-Layer Graph**|Memory--Hebbian]] | Cortical networks, Hippocampus | Hebbian learning, STDP, episodic sequences | Off-heap HebbianGraph, EntityGraph, TemporalChain, HyperEntityGraph | Hebb, 1949[^5]; Bi & Poo, 2001[^6] |
+| [[**Cortex**|Memory--Tiers]] | Prefrontal, Hippocampus, Neocortex, Basal Ganglia | Multi-store memory model | 4-tier off-heap stores (Working, Episodic, Semantic, Procedural) | Atkinson & Shiffrin, 1968[^1]; Baddeley, 2000[^21]; McClelland et al., 1995[^20] |
+| [[**Synapse**|Memory--Tags]] | Synaptic junction | Synaptic tagging & capture | 128-bit Bloom filter tag encoding, 64B binary EncodingHeader | Frey & Morris, 1997[^2] |
+| [[**Dopamine**|Memory--Novelty]] | Ventral tegmental area | Prediction error signaling | Welford Z-score surprise detection, flashbulb encoding | Schultz, 1997[^3] |
+| [[**Amygdala**|Memory--Valence]] | Amygdala | Emotional memory modulation | Signed valence byte (-128 to +127), emotional filtering | McGaugh, 2004[^4] |
+| [[**4-Layer Graph**|Memory--Association-Graph]] | Cortical networks, Hippocampus | Hebbian learning, STDP, episodic sequences | Off-heap HebbianGraph, EntityGraph, TemporalChain, HyperEntityGraph | Hebb, 1949[^5]; Bi & Poo, 2001[^6] |
 | [[**Habituation**|Memory--Habituation]] | Sensory cortex | Response decrement to repetition | Exponential penalty on repeated recall | Thompson & Spencer, 1966[^7] |
 | [[**Inhibition**|Memory--Inhibition]] | Prefrontal cortex | Inhibition of return | SuppressionSet with TTL-based suppression windows | Klein, 2000[^8] |
 | [[**Interference**|Memory--Interference]] | Hippocampus | Proactive/retroactive interference | Similarity-based deduplication during ingestion | Underwood, 1957[^9] |
-| [[**Hippocampus**|Memory--Hippocampus]] | Hippocampus | Sleep consolidation & replay | ReflectPathway: 9-relay sleep cycle, soul-drift re-fusion, episodic log consolidation | Rasch & Born, 2013[^10] |
+| [[**Hippocampus**|Memory--Consolidation]] | Hippocampus | Sleep consolidation & replay | ReflectPathway: 9-relay sleep cycle, soul-drift re-fusion, episodic log consolidation | Rasch & Born, 2013[^10] |
 | [[**Prospective**|Memory--Prospective]] | Prefrontal cortex | Prospective memory | Scheduled future intent reminders | Einstein & McDaniel, 1990[^11] |
 | [[**Metamemory**|Memory--Metamemory]] | Prefrontal cortex | Metacognitive monitoring | Confidence calibration, recall quality estimation | Nelson & Narens, 1990[^12] |
 | [[**Sync**|Memory--Sync]] | — (engineering) | Persistence & replication | WAL + mmap-backed partitions | — |
@@ -168,7 +168,7 @@ Where $n$ is the number of times the memory appeared in recent results and $\gam
 
     Working, Episodic, Semantic, and Procedural memory tiers
 
-    [[:octicons-arrow-right-24: Cortex|Memory--Cortex]]
+    [[:octicons-arrow-right-24: Cortex|Memory--Tiers]]
 
 -   :material-flash:{ .lg .middle } **Synapse — Tags & Scoring**
 
@@ -176,7 +176,7 @@ Where $n$ is the number of times the memory appeared in recent results and $\gam
 
     Bloom filter encoding, binary layout, 6-phase scorer
 
-    [[:octicons-arrow-right-24: Synapse|Memory--Synapse]]
+    [[:octicons-arrow-right-24: Synapse|Memory--Tags]]
 
 -   :material-head-lightning-bolt:{ .lg .middle } **Dopamine — Surprise**
 
@@ -184,7 +184,7 @@ Where $n$ is the number of times the memory appeared in recent results and $\gam
 
     Welford Z-score, flashbulb encoding, importance scoring
 
-    [[:octicons-arrow-right-24: Dopamine|Memory--Dopamine]]
+    [[:octicons-arrow-right-24: Dopamine|Memory--Novelty]]
 
 -   :material-heart:{ .lg .middle } **Amygdala — Valence**
 
@@ -192,7 +192,7 @@ Where $n$ is the number of times the memory appeared in recent results and $\gam
 
     Emotional coloring, valence-based filtering
 
-    [[:octicons-arrow-right-24: Amygdala|Memory--Amygdala]]
+    [[:octicons-arrow-right-24: Amygdala|Memory--Valence]]
 
 -   :material-share-variant:{ .lg .middle } **4-Layer Cognitive Graph**
 
@@ -200,7 +200,7 @@ Where $n$ is the number of times the memory appeared in recent results and $\gam
 
     Hebbian, Entity-Relationship, Temporal Causal, and Event-Episode graphs
 
-    [[:octicons-arrow-right-24: Cognitive Graph|Memory--Hebbian]]
+    [[:octicons-arrow-right-24: Cognitive Graph|Memory--Association-Graph]]
 
 -   :material-sleep:{ .lg .middle } **Hippocampus — Consolidation**
 
@@ -208,7 +208,7 @@ Where $n$ is the number of times the memory appeared in recent results and $\gam
 
     Sleep cycles, decay, episodic-to-semantic promotion
 
-    [[:octicons-arrow-right-24: Hippocampus|Memory--Hippocampus]]
+    [[:octicons-arrow-right-24: Hippocampus|Memory--Consolidation]]
 
 </div>
 

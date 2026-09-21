@@ -1,7 +1,5 @@
 
-# ⚡ Dopamine — Surprise Detection
-
-> **Biological Analog**: The **dopaminergic system** signals prediction error — the difference between what the brain expected and what actually happened. When a stimulus is surprising (high prediction error), dopamine release strengthens memory encoding. This is why we vividly remember surprising events (flashbulb memories) but quickly forget routine ones.
+# Novelty Detection
 
 ---
 
@@ -101,6 +99,6 @@ flowchart LR
 
 ## Next Steps
 
-- :material-emoticon: [[**Amygdala — Emotional Valence**|Memory--Amygdala]] — emotional coloring of memories
-- :material-flash: [[**Synapse — Tags & Scoring**|Memory--Synapse]] — the 64-byte header
-- :material-sleep: [[**Hippocampus — Sleep Consolidation**|Memory--Hippocampus]] — what happens to important memories
+- :material-emoticon: [[**Amygdala — Emotional Valence**|Memory--Valence]] — emotional coloring of memories
+- :material-flash: [[**Synapse — Tags & Scoring**|Memory--Tags]] — the 64-byte header
+- :material-sleep: [[**Hippocampus — Sleep Consolidation**|Memory--Consolidation]] — what happens to important memories

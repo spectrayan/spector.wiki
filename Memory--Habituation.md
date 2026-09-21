@@ -1,7 +1,5 @@
 
-# 😴 Habituation — Anti-Filter Bubble
-
-> **Biological Analog**: **Habituation** is the simplest form of learning — a decrease in response to a stimulus after repeated presentations. You stop hearing the ticking clock after a few minutes. The brain allocates attention to *novel* stimuli, not repeated ones. This prevents sensory overload and enables adaptation.
+# Habituation
 
 ---
 
@@ -93,5 +91,5 @@ flowchart TD
 ## Next Steps
 
 - :material-cancel: [[**Inhibition — Suppression**|Memory--Inhibition]] — explicit memory blocking
-- :material-link: [[**Hebbian — Association Learning**|Memory--Hebbian]] — how co-activation creates associations
+- :material-link: [[**Hebbian — Association Learning**|Memory--Association-Graph]] — how co-activation creates associations
 - :material-lightning-bolt: [[**6-Phase Scoring Engine**|Memory--Scoring-Pipeline]] — the fused SIMD kernel inside the Recall Pathway

@@ -198,5 +198,5 @@ The entire data path from persistent storage to CPU computation operates on **ra
 - :material-speedometer: [[**Performance**|Memory--Performance]] — benchmark results
 - :material-brain: [[**Architecture**|Memory--Architecture]] — system design
 - :material-lightning-bolt: [[**6-Phase Scoring Pipeline**|Memory--Scoring-Pipeline]] — the SIMD hot-loop
-- :material-tag: [[**Synapse — Tags & Scoring**|Memory--Synapse]] — versioned header byte maps, arousal decay, Bloom filter
+- :material-tag: [[**Synapse — Tags & Scoring**|Memory--Tags]] — versioned header byte maps, arousal decay, Bloom filter
 - :material-flask: [[**Labs — Research Roadmap**|Labs--Roadmap]] — Dynamic Quantization (SQ4), Two-Factor Memory

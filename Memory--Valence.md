@@ -1,7 +1,5 @@
 
-# 😱 Amygdala — Emotional Valence
-
-> **Biological Analog**: The **amygdala** is the brain's emotional processor. It assigns emotional significance to experiences — fear, joy, anger, relief — which profoundly influences how memories are encoded, stored, and retrieved. Emotionally charged memories are remembered more vividly and last longer.
+# Valence — Emotional Weighting
 
 ---
 
@@ -104,6 +102,6 @@ This costs exactly **1 byte per memory** — negligible overhead for a powerful 
 
 ## Next Steps
 
-- :material-link: [[**Hebbian — Association Learning**|Memory--Hebbian]] — "neurons that fire together wire together"
-- :material-head-cog: [[**Dopamine — Surprise Detection**|Memory--Dopamine]] — auto-importance scoring
+- :material-link: [[**Hebbian — Association Learning**|Memory--Association-Graph]] — "neurons that fire together wire together"
+- :material-head-cog: [[**Dopamine — Surprise Detection**|Memory--Novelty]] — auto-importance scoring
 - :material-lightning-bolt: [[**6-Phase Scoring Pipeline**|Memory--Scoring-Pipeline]] — where valence filtering happens

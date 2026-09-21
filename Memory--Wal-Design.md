@@ -1,7 +1,5 @@
 
-# 📝 WAL Design — Write-Ahead Log
-
-> **Biological Analog**: The hippocampus doesn't write memories directly to the neocortex. It first records a transient "replay buffer" — a sequential log of experiences — and consolidates them during sleep. The WAL is the digital equivalent: an ordered, append-only log of every memory mutation that can be replayed to reconstruct state.
+# WAL Design
 
 ---
 
@@ -498,6 +496,6 @@ Planned implementations:
 ## Next Steps
 
 - :material-memory: [[**Off-Heap Panama Design**|Memory--Panama-Design]] — how mmap partitions store cognitive records
-- :material-sleep: [[**Hippocampus — Sleep Consolidation**|Memory--Hippocampus]] — the consolidation daemon that triggers snapshot + truncation
+- :material-sleep: [[**Hippocampus — Sleep Consolidation**|Memory--Consolidation]] — the consolidation daemon that triggers snapshot + truncation
 - :material-brain: [[**Architecture**|Memory--Architecture]] — system overview
-- :material-lightning-bolt: [[**Synapse — Tags & Scoring**|Memory--Synapse]] — the synaptic header that WAL events serialize
+- :material-lightning-bolt: [[**Synapse — Tags & Scoring**|Memory--Tags]] — the synaptic header that WAL events serialize
