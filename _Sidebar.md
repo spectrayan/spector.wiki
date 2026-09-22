@@ -261,6 +261,7 @@
       - [[spector-synapse|Modules--Spector-Synapse]]
       - [[spector-connector|Modules--Spector-Connector]]
       - [[spector-mcp|Modules--Spector-Mcp]]
+      - [[spector-mel|Modules--Spector-Mel]]
       - [[spector-cli|Modules--Spector-Cli]]
       - [[spector-spring|Modules--Spector-Spring]]
       - [[spector-batch|Modules--Spector-Batch]]
