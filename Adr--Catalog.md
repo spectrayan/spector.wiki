@@ -1,11 +1,11 @@
 # Architecture Decision Records (ADRs) — Master Catalog
 
-> **Authoritative registry of all 83 Architecture Decision Records governing Spector.** Every record tracks architectural rationale, options evaluated, trade-offs accepted, and code verification against `main`.
+> **Authoritative registry of all 86 Architecture Decision Records governing Spector.** Every record tracks architectural rationale, options evaluated, trade-offs accepted, and code verification against `main`.
 
 > [!NOTE]
 > The Active Inference Self-Model Engine verification report has graduated to the architecture audit section: [[Architecture Verification Report: Active Inference Self-Model Engine (AISME)|Architecture--Aisme-Completeness-Verification-Report]].
 
-## Master Registry (0001–0083)
+## Master Registry (0001–0086)
 
 | ADR | Title | Status | Date | Target File |
 |:---|:---|:---:|:---:|:---|
@@ -94,6 +94,7 @@
 | **ADR-0083** | [[Namespace-Isolated Memory Analytics and Stats Telemetry|Adr--0083-Namespace-Isolated-Memory-Analytics-Telemetry]] | `Proposed` | 2026-09-18 | [[`0083-namespace-isolated-memory-analytics-telemetry.md`|Adr--0083-Namespace-Isolated-Memory-Analytics-Telemetry]] |
 | **ADR-0084** | [[Dual-Plane Conversation Persistence|Adr--0084-Dual-Plane-Conversation-Persistence]] | `Proposed` | 2026-09-19 | [[`0084-dual-plane-conversation-persistence.md`|Adr--0084-Dual-Plane-Conversation-Persistence]] |
 | **ADR-0085** | [[Dynamic Synapse Configuration Overrides and SpectorMemory Runtime Propagation Architecture|Adr--0085-Dynamic-Synapse-Configuration-And-Runtime-Propagation]] | `Proposed` | 2026-09-19 | [[`0085-dynamic-synapse-configuration-and-runtime-propagation.md`|Adr--0085-Dynamic-Synapse-Configuration-And-Runtime-Propagation]] |
+| **ADR-0086** | [[Procedural Skill Crystallization|Adr--0086-Procedural-Skill-Crystallization]] | `Accepted (Implemented)` | 2026-09-22 | [[`0086-procedural-skill-crystallization.md`|Adr--0086-Procedural-Skill-Crystallization]] |
 
 ---
 
@@ -155,6 +156,7 @@ Biological memory pathways, free-energy active inference, dynamic dreaming, asso
 - **[[ADR-0073: Recall Cognitive Pathway and Multi-Phase Retrieval Architecture|Adr--0073-Recall-Cognitive-Pathway-Multi-Phase-Retrieval]]** (`Accepted (Implemented)`)
 - **[[ADR-0074: Reflect Cognitive Pathway and Sleep Consolidation Architecture|Adr--0074-Reflect-Cognitive-Pathway-Sleep-Consolidation]]** (`Accepted (Implemented)`)
 - **[[ADR-0078: Salience Network and Thalamic Cognitive Profiles Architecture|Adr--0078-Salience-Network-And-Thalamic-Cognitive-Profiles]]** (`Accepted (Implemented)`)
+- **[[ADR-0086: Procedural Skill Crystallization|Adr--0086-Procedural-Skill-Crystallization]]** (`Accepted (Implemented)`)
 
 ### 3. Platform, Hardware Abstraction, Security & Synapse Services
 Hardware Abstraction Layer (HAL), actor concurrency, clustering & cell HA, REST/gRPC gateways, MCP server integration, and client SDKs:
