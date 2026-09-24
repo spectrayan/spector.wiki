@@ -53,7 +53,7 @@
 | **ADR-0042** | [[Graph Recall Architecture and Cognitive Traversals|Adr--0042-Graph-Recall-Architecture-And-Cognitive-Traversals]] | `Accepted (Implemented)` | 2026-08-20 | [[`0042-graph-recall-architecture-and-cognitive-traversals.md`|Adr--0042-Graph-Recall-Architecture-And-Cognitive-Traversals]] |
 | **ADR-0043** | [[Single-VMA Bundle Layout Specification|Adr--0043-Single-Vma-Bundle-Layout-Specification]] | `Superseded by ADR-0004` | 2026-08-04 | [[`0043-single-vma-bundle-layout-specification.md`|Adr--0043-Single-Vma-Bundle-Layout-Specification]] |
 | **ADR-0044** | [[Memory Kernel Isolation, Composition, and Layout|Adr--0044-Memory-Kernel-Isolation-And-Layout]] | `Accepted (Implemented)` | 2026-09-09 | [[`0044-memory-kernel-isolation-and-layout.md`|Adr--0044-Memory-Kernel-Isolation-And-Layout]] |
-| **ADR-0045** | [[Spector Memory Import & Export Pipeline|Adr--0045-Spector-Memory-Import-Export-Pipeline]] | `Accepted (Implemented)` | 2026-08-13 | [[`0045-spector-memory-import-export-pipeline.md`|Adr--0045-Spector-Memory-Import-Export-Pipeline]] |
+| **ADR-0045** | [[Spector Memory Import & Export Pipeline|Adr--0045-Spector-Memory-Import-Export-Pipeline]] | `Proposed` | 2026-08-13 | [[`0045-spector-memory-import-export-pipeline.md`|Adr--0045-Spector-Memory-Import-Export-Pipeline]] |
 | **ADR-0046** | [[Single Engram, Four Stores Storage Architecture|Adr--0046-Single-Engram-Storage-Architecture]] | `Accepted (Implemented)` | 2026-09-03 | [[`0046-single-engram-storage-architecture.md`|Adr--0046-Single-Engram-Storage-Architecture]] |
 | **ADR-0047** | [[Episodic Memory and Engram Model Hierarchy|Adr--0047-Episodic-Memory-And-Engram-Model]] | `Accepted (Implemented)` | 2026-09-03 | [[`0047-episodic-memory-and-engram-model.md`|Adr--0047-Episodic-Memory-And-Engram-Model]] |
 | **ADR-0048** | [[Cross-Capture Graph & CoActivation Kernel|Adr--0048-Cross-Capture-Graph-Coactivation-Kernel]] | `Accepted (Implemented)` | 2026-08-23 | [[`0048-cross-capture-graph-coactivation-kernel.md`|Adr--0048-Cross-Capture-Graph-Coactivation-Kernel]] |
@@ -111,7 +111,7 @@ Low-level memory alignment, zero-GC layouts, entity graphs, off-heap bundles, an
 - **[[ADR-0042: Graph Recall Architecture and Cognitive Traversals|Adr--0042-Graph-Recall-Architecture-And-Cognitive-Traversals]]** (`Accepted (Implemented)`)
 - **[[ADR-0043: Single-VMA Bundle Layout Specification|Adr--0043-Single-Vma-Bundle-Layout-Specification]]** (`Superseded by ADR-0004`)
 - **[[ADR-0044: Memory Kernel Isolation, Composition, and Layout|Adr--0044-Memory-Kernel-Isolation-And-Layout]]** (`Accepted (Implemented)`)
-- **[[ADR-0045: Spector Memory Import & Export Pipeline|Adr--0045-Spector-Memory-Import-Export-Pipeline]]** (`Accepted (Implemented)`)
+- **[[ADR-0045: Spector Memory Import & Export Pipeline|Adr--0045-Spector-Memory-Import-Export-Pipeline]]** (`Proposed` — not implemented; see ADR §0 and issue #981)
 - **[[ADR-0046: Single Engram, Four Stores Storage Architecture|Adr--0046-Single-Engram-Storage-Architecture]]** (`Accepted (Implemented)`)
 - **[[ADR-0047: Episodic Memory and Engram Model Hierarchy|Adr--0047-Episodic-Memory-And-Engram-Model]]** (`Accepted (Implemented)`)
 - **[[ADR-0057: Remediation of Hardcoded Memory Offsets and Alignment Constants|Adr--0057-Hardcoded-Memory-Offsets-And-Alignment-Constants]]** (`Accepted (Implemented)`)
