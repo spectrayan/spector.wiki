@@ -83,6 +83,7 @@
     - [[Performance and SIMD|Memory--Performance]]
     - [[Off-heap Panama|Memory--Panama-Design]]
     - [[WAL|Memory--Wal-Design]]
+    - [[Bundle format compatibility|Memory--Bundle-Format-Compatibility]]
     - [[Sync and replication|Memory--Sync]]
     - [[Evaluation|Memory--Evaluation]]
   - [[Design ancestry|Memory--Theoretical-Foundations]]
