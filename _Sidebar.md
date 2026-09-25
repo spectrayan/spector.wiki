@@ -139,6 +139,8 @@
   - [[Distributed Mode|Architecture--Distributed-Mode]]
   - [[Event Notifications|Architecture--Event-Notifications]]
   - [[Namespace Sharding|Architecture--Namespace-Sharding]]
+  - [[Single-Namespace Scale & Capacity Limits|Capacity--Single-Namespace-Scale]]
+  - [[Scale Benchmark Empirical Results|Capacity--Scale-Benchmark-Results]]
   - [[Salience & Importance Architecture|Architecture--Salience-Importance]]
   - [[GPU Acceleration|Architecture--Gpu-Acceleration]]
   - [[Performance Tuning|Operations--Performance-Tuning]]
