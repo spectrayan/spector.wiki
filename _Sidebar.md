@@ -145,6 +145,7 @@
   - [[GPU Acceleration|Architecture--Gpu-Acceleration]]
   - [[Performance Tuning|Operations--Performance-Tuning]]
   - [[Test Framework & LLM Judge|Architecture--Test-Framework]]
+  - [[Chat & Visual Test Infrastructure|Architecture--Test-Infrastructure]]
   - **Security & Data**
     - [[Encryption at Rest|Architecture--Encryption-At-Rest]]
   - **Architecture Decision Records (ADRs)**
