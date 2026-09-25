@@ -141,6 +141,7 @@
   - [[Namespace Sharding|Architecture--Namespace-Sharding]]
   - [[Single-Namespace Scale & Capacity Limits|Capacity--Single-Namespace-Scale]]
   - [[Scale Benchmark Empirical Results|Capacity--Scale-Benchmark-Results]]
+  - [[Writer Quiesce Pause Empirical Results|Capacity--Quiesce-Pause-Benchmark-Results]]
   - [[Salience & Importance Architecture|Architecture--Salience-Importance]]
   - [[GPU Acceleration|Architecture--Gpu-Acceleration]]
   - [[Performance Tuning|Operations--Performance-Tuning]]
