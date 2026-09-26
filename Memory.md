@@ -182,7 +182,7 @@ Spector Memory collapses the entire cognitive stack onto a **zero-overhead, off-
 
 <div class="grid cards" markdown>
 
--   :material-brain:{ .lg .middle } **System Architecture**
+- :material-brain:{ .lg .middle } **System Architecture**
 
     ---
 
@@ -190,7 +190,7 @@ Spector Memory collapses the entire cognitive stack onto a **zero-overhead, off-
 
     [[:octicons-arrow-right-24: Architecture|Memory--Architecture]]
 
--   :material-lightning-bolt:{ .lg .middle } **Recall Pathway & 6-Phase Scoring**
+- :material-lightning-bolt:{ .lg .middle } **Recall Pathway & 6-Phase Scoring**
 
     ---
 
@@ -198,7 +198,7 @@ Spector Memory collapses the entire cognitive stack onto a **zero-overhead, off-
 
     [[:octicons-arrow-right-24: Scoring Engine|Memory--Scoring-Pipeline]]
 
--   :material-share-variant:{ .lg .middle } **3-Layer Cognitive Graph**
+- :material-share-variant:{ .lg .middle } **3-Layer Cognitive Graph**
 
     ---
 
@@ -206,7 +206,7 @@ Spector Memory collapses the entire cognitive stack onto a **zero-overhead, off-
 
     [[:octicons-arrow-right-24: Cognitive Graph|Memory--Association-Graph]]
 
--   :material-head-cog:{ .lg .middle } **Cognitive Subsystems**
+- :material-head-cog:{ .lg .middle } **Cognitive Subsystems**
 
     ---
 
@@ -214,7 +214,7 @@ Spector Memory collapses the entire cognitive stack onto a **zero-overhead, off-
 
     [[:octicons-arrow-right-24: Start with Cortex|Memory--Tiers]]
 
--   :material-speedometer:{ .lg .middle } **Performance & SIMD**
+- :material-speedometer:{ .lg .middle } **Performance & SIMD**
 
     ---
 
@@ -222,7 +222,7 @@ Spector Memory collapses the entire cognitive stack onto a **zero-overhead, off-
 
     [[:octicons-arrow-right-24: Performance|Memory--Performance]]
 
--   :material-memory:{ .lg .middle } **Off-Heap Panama Design**
+- :material-memory:{ .lg .middle } **Off-Heap Panama Design**
 
     ---
 
@@ -230,7 +230,7 @@ Spector Memory collapses the entire cognitive stack onto a **zero-overhead, off-
 
     [[:octicons-arrow-right-24: Panama Design|Memory--Panama-Design]]
 
--   :material-chart-bar:{ .lg .middle } **Cognitive Evaluation**
+- :material-chart-bar:{ .lg .middle } **Cognitive Evaluation**
 
     ---
 
@@ -238,7 +238,7 @@ Spector Memory collapses the entire cognitive stack onto a **zero-overhead, off-
 
     [[:octicons-arrow-right-24: Evaluation & Results|Memory--Evaluation]]
 
--   :material-api:{ .lg .middle } **API Reference**
+- :material-api:{ .lg .middle } **API Reference**
 
     ---
 

@@ -4,7 +4,7 @@
 
 <div class="grid cards" markdown>
 
--   :material-file-document-outline: **spector.yml Master Reference**
+- :material-file-document-outline: **spector.yml Master Reference**
 
     ---
 
@@ -12,7 +12,7 @@
 
     [[Explore YAML Reference ↗|Configuration--Spector-Yml]]{ .md-button .md-button--primary }
 
--   :material-variable: **Environment Variables & Secrets**
+- :material-variable: **Environment Variables & Secrets**
 
     ---
 
@@ -20,7 +20,7 @@
 
     [[View Environment Guide ↗|Configuration--Environment-Variables]]{ .md-button }
 
--   :material-cloud-outline: **Deployment & Cloud Config**
+- :material-cloud-outline: **Deployment & Cloud Config**
 
     ---
 
@@ -28,7 +28,7 @@
 
     [[Explore Cloud Config ↗|Configuration--Deployment-Config]]{ .md-button }
 
--   :material-api: **REST API & Runtime Parameters**
+- :material-api: **REST API & Runtime Parameters**
 
     ---
 
@@ -36,7 +36,7 @@
 
     [[Browse API Parameters ↗|Configuration--Api-Parameters]]{ .md-button }
 
--   :material-tune: **Engine & Algorithmic Tuning**
+- :material-tune: **Engine & Algorithmic Tuning**
 
     ---
 

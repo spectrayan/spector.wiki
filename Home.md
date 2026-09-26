@@ -136,7 +136,7 @@ Connect your agent or application to Spector in seconds:
 
 <div class="grid cards" markdown>
 
--   :material-memory:{ .lg .middle } **Sealed Memory Kernel**
+- :material-memory:{ .lg .middle } **Sealed Memory Kernel**
 
     ---
 
@@ -144,7 +144,7 @@ Connect your agent or application to Spector in seconds:
 
     [[:octicons-arrow-right-24: Memory Kernel Guide|Kernel]]
 
--   :material-brain:{ .lg .middle } **Cognitive Pathways**
+- :material-brain:{ .lg .middle } **Cognitive Pathways**
 
     ---
 
@@ -152,7 +152,7 @@ Connect your agent or application to Spector in seconds:
 
     [[:octicons-arrow-right-24: Cognitive Memory|Memory]]
 
--   :material-robot:{ .lg .middle } **37+ Agent MCP Tools**
+- :material-robot:{ .lg .middle } **37+ Agent MCP Tools**
 
     ---
 
@@ -160,7 +160,7 @@ Connect your agent or application to Spector in seconds:
 
     [[:octicons-arrow-right-24: MCP Server Guide|Sdk-Usage--Mcp-Server]]
 
--   :material-code-tags:{ .lg .middle } **Multi-SDK Ecosystem**
+- :material-code-tags:{ .lg .middle } **Multi-SDK Ecosystem**
 
     ---
 
@@ -168,7 +168,7 @@ Connect your agent or application to Spector in seconds:
 
     [[:octicons-arrow-right-24: Quick Start|Getting-Started--Quickstart]]
 
--   :material-lightning-bolt:{ .lg .middle } **Spector Synapse**
+- :material-lightning-bolt:{ .lg .middle } **Spector Synapse**
 
     ---
 
@@ -176,7 +176,7 @@ Connect your agent or application to Spector in seconds:
 
     [[:octicons-arrow-right-24: Synapse Overview|Synapse]]
 
--   :material-eye:{ .lg .middle } **Cortex Dashboard**
+- :material-eye:{ .lg .middle } **Cortex Dashboard**
 
     ---
 
@@ -184,7 +184,7 @@ Connect your agent or application to Spector in seconds:
 
     [[:octicons-arrow-right-24: Cortex Dashboard|Cortex]]
 
--   :material-speedometer:{ .lg .middle } **Vector Nucleus**
+- :material-speedometer:{ .lg .middle } **Vector Nucleus**
 
     ---
 
@@ -192,7 +192,7 @@ Connect your agent or application to Spector in seconds:
 
     [[:octicons-arrow-right-24: Architecture Overview|Architecture--Overview]]
 
--   :material-shield-lock:{ .lg .middle } **Physical Isolation & Security**
+- :material-shield-lock:{ .lg .middle } **Physical Isolation & Security**
 
     ---
 

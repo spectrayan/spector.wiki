@@ -162,7 +162,7 @@ Where $n$ is the number of times the memory appeared in recent results and $\gam
 
 <div class="grid cards" markdown>
 
--   :material-brain:{ .lg .middle } **Cortex — Tier Stores**
+- :material-brain:{ .lg .middle } **Cortex — Tier Stores**
 
     ---
 
@@ -170,7 +170,7 @@ Where $n$ is the number of times the memory appeared in recent results and $\gam
 
     [[:octicons-arrow-right-24: Cortex|Memory--Tiers]]
 
--   :material-flash:{ .lg .middle } **Synapse — Tags & Scoring**
+- :material-flash:{ .lg .middle } **Synapse — Tags & Scoring**
 
     ---
 
@@ -178,7 +178,7 @@ Where $n$ is the number of times the memory appeared in recent results and $\gam
 
     [[:octicons-arrow-right-24: Synapse|Memory--Tags]]
 
--   :material-head-lightning-bolt:{ .lg .middle } **Dopamine — Surprise**
+- :material-head-lightning-bolt:{ .lg .middle } **Dopamine — Surprise**
 
     ---
 
@@ -186,7 +186,7 @@ Where $n$ is the number of times the memory appeared in recent results and $\gam
 
     [[:octicons-arrow-right-24: Dopamine|Memory--Novelty]]
 
--   :material-heart:{ .lg .middle } **Amygdala — Valence**
+- :material-heart:{ .lg .middle } **Amygdala — Valence**
 
     ---
 
@@ -194,7 +194,7 @@ Where $n$ is the number of times the memory appeared in recent results and $\gam
 
     [[:octicons-arrow-right-24: Amygdala|Memory--Valence]]
 
--   :material-share-variant:{ .lg .middle } **4-Layer Cognitive Graph**
+- :material-share-variant:{ .lg .middle } **4-Layer Cognitive Graph**
 
     ---
 
@@ -202,7 +202,7 @@ Where $n$ is the number of times the memory appeared in recent results and $\gam
 
     [[:octicons-arrow-right-24: Cognitive Graph|Memory--Association-Graph]]
 
--   :material-sleep:{ .lg .middle } **Hippocampus — Consolidation**
+- :material-sleep:{ .lg .middle } **Hippocampus — Consolidation**
 
     ---
 
