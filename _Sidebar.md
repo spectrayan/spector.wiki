@@ -142,6 +142,7 @@
   - [[Single-Namespace Scale & Capacity Limits|Capacity--Single-Namespace-Scale]]
   - [[Scale Benchmark Empirical Results|Capacity--Scale-Benchmark-Results]]
   - [[Writer Quiesce Pause Empirical Results|Capacity--Quiesce-Pause-Benchmark-Results]]
+  - [[Kill-Owner Failover Empirical Results|Capacity--Kill-Owner-Recovery-Results]]
   - [[Salience & Importance Architecture|Architecture--Salience-Importance]]
   - [[GPU Acceleration|Architecture--Gpu-Acceleration]]
   - [[Performance Tuning|Operations--Performance-Tuning]]
