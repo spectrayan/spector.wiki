@@ -1,11 +1,11 @@
 # Architecture Decision Records (ADRs) — Master Catalog
 
-> **Authoritative registry of all 86 Architecture Decision Records governing Spector.** Every record tracks architectural rationale, options evaluated, trade-offs accepted, and code verification against `main`.
+> **Authoritative registry of all 87 Architecture Decision Records governing Spector.** Every record tracks architectural rationale, options evaluated, trade-offs accepted, and code verification against `main`.
 
 > [!NOTE]
 > The Active Inference Self-Model Engine verification report has graduated to the architecture audit section: [[Architecture Verification Report: Active Inference Self-Model Engine (AISME)|Architecture--Aisme-Completeness-Verification-Report]].
 
-## Master Registry (0001–0086)
+## Master Registry (0001–0087)
 
 | ADR | Title | Status | Date | Target File |
 |:---|:---|:---:|:---:|:---|
@@ -91,10 +91,11 @@
 | **ADR-0080** | [[Observed Memory and Pathway Metrics Telemetry Architecture|Adr--0080-Observed-Memory-And-Pathway-Metrics-Telemetry]] | `Accepted (Implemented)` | 2026-08-28 | [[`0080-observed-memory-and-pathway-metrics-telemetry.md`|Adr--0080-Observed-Memory-And-Pathway-Metrics-Telemetry]] |
 | **ADR-0081** | [[Dedicated Reactive Cell Ingress Router|Adr--0081-Dedicated-Reactive-Cell-Ingress-Router]] | `Accepted` | 2026-09-15 | [[`0081-dedicated-reactive-cell-ingress-router.md`|Adr--0081-Dedicated-Reactive-Cell-Ingress-Router]] |
 | **ADR-0082** | [[Index Plane Lifecycle, Derived Views, and Reconciliation|Adr--0082-Index-Plane-Lifecycle-And-Derived-View-Reconciliation]] | `Proposed` | 2026-09-17 | [[`0082-index-plane-lifecycle-and-derived-view-reconciliation.md`|Adr--0082-Index-Plane-Lifecycle-And-Derived-View-Reconciliation]] |
-| **ADR-0083** | [[Namespace-Isolated Memory Analytics and Stats Telemetry|Adr--0083-Namespace-Isolated-Memory-Analytics-Telemetry]] | `Proposed` | 2026-09-18 | [[`0083-namespace-isolated-memory-analytics-telemetry.md`|Adr--0083-Namespace-Isolated-Memory-Analytics-Telemetry]] |
+| **ADR-0083** | [[Namespace-Isolated Memory Analytics and Stats Telemetry|Adr--0083-Namespace-Isolated-Memory-Analytics-Telemetry]] | `Accepted (Amended by ADR-0087)` | 2026-09-18 | [[`0083-namespace-isolated-memory-analytics-telemetry.md`|Adr--0083-Namespace-Isolated-Memory-Analytics-Telemetry]] |
 | **ADR-0084** | [[Dual-Plane Conversation Persistence|Adr--0084-Dual-Plane-Conversation-Persistence]] | `Proposed` | 2026-09-19 | [[`0084-dual-plane-conversation-persistence.md`|Adr--0084-Dual-Plane-Conversation-Persistence]] |
 | **ADR-0085** | [[Dynamic Synapse Configuration Overrides and SpectorMemory Runtime Propagation Architecture|Adr--0085-Dynamic-Synapse-Configuration-And-Runtime-Propagation]] | `Proposed` | 2026-09-19 | [[`0085-dynamic-synapse-configuration-and-runtime-propagation.md`|Adr--0085-Dynamic-Synapse-Configuration-And-Runtime-Propagation]] |
 | **ADR-0086** | [[Procedural Skill Crystallization|Adr--0086-Procedural-Skill-Crystallization]] | `Accepted (Implemented)` | 2026-09-22 | [[`0086-procedural-skill-crystallization.md`|Adr--0086-Procedural-Skill-Crystallization]] |
+| **ADR-0087** | [[Admin Role Model, Content-Free Admin API Contract & Break-Glass Policy|Adr--0087-Admin-Role-Model-Content-Free-Contract-Break-Glass]] | `Proposed` | 2026-10-13 | [[`0087-admin-role-model-content-free-contract-break-glass.md`|Adr--0087-Admin-Role-Model-Content-Free-Contract-Break-Glass]] |
 
 ---
 
@@ -197,3 +198,4 @@ Hardware Abstraction Layer (HAL), actor concurrency, clustering & cell HA, REST/
 - **[[ADR-0083: Namespace-Isolated Memory Analytics and Stats Telemetry|Adr--0083-Namespace-Isolated-Memory-Analytics-Telemetry]]** (`Proposed`)
 - **[[ADR-0084: Dual-Plane Conversation Persistence|Adr--0084-Dual-Plane-Conversation-Persistence]]** (`Proposed`)
 - **[[ADR-0085: Dynamic Synapse Configuration Overrides and SpectorMemory Runtime Propagation Architecture|Adr--0085-Dynamic-Synapse-Configuration-And-Runtime-Propagation]]** (`Proposed`)
+- **[[ADR-0087: Admin Role Model, Content-Free Admin API Contract & Break-Glass Policy|Adr--0087-Admin-Role-Model-Content-Free-Contract-Break-Glass]]** (`Proposed`)
