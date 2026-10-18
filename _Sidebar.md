@@ -153,7 +153,7 @@
   - **Architecture Decision Records (ADRs)**
     - [[Overview|Adr--Readme]]
     - [[Template|Adr--0000-Template]]
-    - [[Master Catalog (0001-0087)|Adr--Catalog]]
+    - [[Master Catalog (0001-0088)|Adr--Catalog]]
     - **Memory Kernel & Storage Formats**
       - [[ADR-0001: Graph Compression Strategy for Entity Graph|Adr--0001-Graph-Compression-Strategy]]
       - [[ADR-0002: Multi-Partition Recall Fan-Out & Frozen Reten...|Adr--0002-Multi-Partition-Recall-Fanout]]
@@ -244,6 +244,7 @@
       - [[ADR-0085: Dynamic Synapse Configuration Overrides and Runtime Propagation|Adr--0085-Dynamic-Synapse-Configuration-And-Runtime-Propagation]]
       - [[ADR-0086: Procedural Skill Crystallization|Adr--0086-Procedural-Skill-Crystallization]]
       - [[ADR-0087: Admin Role Model, Content-Free Admin API Contract & Break-Glass Policy|Adr--0087-Admin-Role-Model-Content-Free-Contract-Break-Glass]]
+      - [[ADR-0088: Bring Your Own Key (BYOK) & Per-Tenant Envelope Encryption|Adr--0088-Byok-Envelope-Encryption-Memory-Store]]
   - **Modules Registry**
     - [[Overview|Modules]]
     - **Foundation Layer (/nucleus)**
